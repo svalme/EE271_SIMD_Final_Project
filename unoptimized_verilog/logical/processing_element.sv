@@ -21,6 +21,22 @@ module processing_element(
 );
 
     // START IMPLEMENTATION
+    function automatic logic signed [`PE_ACCUMULATION_BITWIDTH-1:0] rnd_half_even(
+        input logic signed [`PE_ACCUMULATION_BITWIDTH-1:0] a,
+        input logic        [4:0]                           s
+    );
+        logic signed [`PE_ACCUMULATION_BITWIDTH-1:0] q;
+        logic        [`PE_ACCUMULATION_BITWIDTH-1:0] r, half;
+        if (s == 0) return a;
+        q          = a >>> s;                                        // floor(a / 2^s)
+        r          = a & ~({`PE_ACCUMULATION_BITWIDTH{1'b1}} << s);  // low s bits = remainder
+        half       = '0;
+        half[s-1]  = 1'b1;                                           // 2^(s-1)
+        if (r > half || (r == half && q[0]))                         // above half, or a tie with q odd
+            return q + 1;
+        return q;
+    endfunction
+
     logic signed [`PE_ACCUMULATION_BITWIDTH-1:0] accumulator;
 
     always_ff @(posedge clk, negedge rst_n) begin
@@ -126,122 +142,17 @@ module processing_element(
                 end
             end
             // RND
-            else if (pe_inst.opcode == `PE_RND_OPCODE) begin 
-                if (pe_inst.mode == `MODE_INT32) begin 
-                    logic signed [63:0] d;
-                    logic signed [63:0] q;
-                    logic signed [63:0] r;
-
-                    q = $signed(accumulator) >>> pe_inst.value;
-                    d = 64'sd1 << pe_inst.value;
-                    r = $signed(accumulator) - q * d;
-                    if (2 * r < d) begin
-                        accumulator <= q;
-                    end else if (2 * r > d) begin
-                        accumulator <= q + 1;
-                    end else begin
-                        if (q % 2 == 0) begin
-                            accumulator <= q;
-                        end else begin
-                            accumulator <= q + 1;
-                        end
-                    end
+            else if (pe_inst.opcode == `PE_RND_OPCODE) begin
+                if (pe_inst.mode == `MODE_INT32) begin
+                    accumulator <= rnd_half_even(accumulator, pe_inst.value);
                 end else if (pe_inst.mode == `MODE_INT16) begin
-                    logic signed [63:0] d;
-                    logic signed [31:0] q1, q2;
-                    logic signed [63:0] r1, r2;
-
-                    // upper lane
-                    d = 64'sd1 << pe_inst.value;
-                    q1 = $signed(accumulator[`PE_ACCUMULATION_BITWIDTH-1:`PE_ACCUMULATION_BITWIDTH/2]) >>> pe_inst.value;
-                    r1 = $signed(accumulator[`PE_ACCUMULATION_BITWIDTH-1:`PE_ACCUMULATION_BITWIDTH/2]) - q1 * d;
-                    if (2 * r1 < d) begin
-                        accumulator[`PE_ACCUMULATION_BITWIDTH-1:`PE_ACCUMULATION_BITWIDTH/2] <= q1;
-                    end else if (2 * r1 > d) begin
-                        accumulator[`PE_ACCUMULATION_BITWIDTH-1:`PE_ACCUMULATION_BITWIDTH/2] <= q1 + 1;
-                    end else begin
-                        if (q1 % 2 == 0) begin
-                            accumulator[`PE_ACCUMULATION_BITWIDTH-1:`PE_ACCUMULATION_BITWIDTH/2] <= q1;
-                        end else begin
-                            accumulator[`PE_ACCUMULATION_BITWIDTH-1:`PE_ACCUMULATION_BITWIDTH/2] <= q1 + 1;
-                        end
-                    end
-                    // lower lane
-                    q2 = $signed(accumulator[`PE_ACCUMULATION_BITWIDTH/2-1:0]) >>> pe_inst.value;
-                    r2 = $signed(accumulator[`PE_ACCUMULATION_BITWIDTH/2-1:0]) - q2 * d;
-                    if (2 * r2 < d) begin
-                        accumulator[`PE_ACCUMULATION_BITWIDTH/2-1:0] <= q2;
-                    end else if (2 * r2 > d) begin
-                        accumulator[`PE_ACCUMULATION_BITWIDTH/2-1:0] <= q2 + 1;
-                    end else begin
-                        if (q2 % 2 == 0) begin
-                            accumulator[`PE_ACCUMULATION_BITWIDTH/2-1:0] <= q2;
-                        end else begin
-                            accumulator[`PE_ACCUMULATION_BITWIDTH/2-1:0] <= q2 + 1;
-                        end
-                    end
+                    accumulator[`PE_ACCUMULATION_BITWIDTH-1:`PE_ACCUMULATION_BITWIDTH/2] <= rnd_half_even($signed(accumulator[`PE_ACCUMULATION_BITWIDTH-1:`PE_ACCUMULATION_BITWIDTH/2]), pe_inst.value);
+                    accumulator[`PE_ACCUMULATION_BITWIDTH/2-1:0] <= rnd_half_even($signed(accumulator[`PE_ACCUMULATION_BITWIDTH/2-1:0]), pe_inst.value);
                 end else if (pe_inst.mode == `MODE_INT8) begin
-                    logic signed [63:0] d;
-                    logic signed [15:0] q1, q2, q3, q4;
-                    logic signed [63:0] r1, r2, r3, r4;
-
-                    // upper lane
-                    d = 64'sd1 << pe_inst.value;
-                    q1 = $signed(accumulator[`PE_ACCUMULATION_BITWIDTH-1:`PE_ACCUMULATION_BITWIDTH*3/4]) >>> pe_inst.value;
-                    r1 = $signed(accumulator[`PE_ACCUMULATION_BITWIDTH-1:`PE_ACCUMULATION_BITWIDTH*3/4]) - q1 * d;
-                    if (2 * r1 < d) begin
-                        accumulator[`PE_ACCUMULATION_BITWIDTH-1:`PE_ACCUMULATION_BITWIDTH*3/4] <= q1;
-                    end else if (2 * r1 > d) begin
-                        accumulator[`PE_ACCUMULATION_BITWIDTH-1:`PE_ACCUMULATION_BITWIDTH*3/4] <= q1 + 1;
-                    end else begin
-                        if (q1 % 2 == 0) begin
-                            accumulator[`PE_ACCUMULATION_BITWIDTH-1:`PE_ACCUMULATION_BITWIDTH*3/4] <= q1;
-                        end else begin
-                            accumulator[`PE_ACCUMULATION_BITWIDTH-1:`PE_ACCUMULATION_BITWIDTH*3/4] <= q1 + 1;
-                        end
-                    end
-                    // lane three
-                    q2 = $signed(accumulator[`PE_ACCUMULATION_BITWIDTH*3/4-1:`PE_ACCUMULATION_BITWIDTH/2]) >>> pe_inst.value;
-                    r2 = $signed(accumulator[`PE_ACCUMULATION_BITWIDTH*3/4-1:`PE_ACCUMULATION_BITWIDTH/2]) - q2 * d;
-                    if (2 * r2 < d) begin
-                        accumulator[`PE_ACCUMULATION_BITWIDTH*3/4-1:`PE_ACCUMULATION_BITWIDTH/2] <= q2;
-                    end else if (2 * r2 > d) begin
-                        accumulator[`PE_ACCUMULATION_BITWIDTH*3/4-1:`PE_ACCUMULATION_BITWIDTH/2] <= q2 + 1;
-                    end else begin
-                        if (q2 % 2 == 0) begin
-                            accumulator[`PE_ACCUMULATION_BITWIDTH*3/4-1:`PE_ACCUMULATION_BITWIDTH/2] <= q2;
-                        end else begin
-                            accumulator[`PE_ACCUMULATION_BITWIDTH*3/4-1:`PE_ACCUMULATION_BITWIDTH/2] <= q2 + 1;
-                        end
-                    end
-                    // lane two
-                    q3 = $signed(accumulator[`PE_ACCUMULATION_BITWIDTH/2-1:`PE_ACCUMULATION_BITWIDTH/4]) >>> pe_inst.value;
-                    r3 = $signed(accumulator[`PE_ACCUMULATION_BITWIDTH/2-1:`PE_ACCUMULATION_BITWIDTH/4]) - q3 * d;
-                    if (2 * r3 < d) begin
-                        accumulator[`PE_ACCUMULATION_BITWIDTH/2-1:`PE_ACCUMULATION_BITWIDTH/4] <= q3;
-                    end else if (2 * r3 > d) begin
-                        accumulator[`PE_ACCUMULATION_BITWIDTH/2-1:`PE_ACCUMULATION_BITWIDTH/4] <= q3 + 1;
-                    end else begin
-                        if (q3 % 2 == 0) begin
-                            accumulator[`PE_ACCUMULATION_BITWIDTH/2-1:`PE_ACCUMULATION_BITWIDTH/4] <= q3;
-                        end else begin
-                            accumulator[`PE_ACCUMULATION_BITWIDTH/2-1:`PE_ACCUMULATION_BITWIDTH/4] <= q3 + 1;
-                        end
-                    end
-                    // lower lane
-                    q4 = $signed(accumulator[`PE_ACCUMULATION_BITWIDTH/4-1:0]) >>> pe_inst.value;
-                    r4 = $signed(accumulator[`PE_ACCUMULATION_BITWIDTH/4-1:0]) - q4 * d;
-                    if (2 * r4 < d) begin
-                        accumulator[`PE_ACCUMULATION_BITWIDTH/4-1:0] <= q4;
-                    end else if (2 * r4 > d) begin
-                        accumulator[`PE_ACCUMULATION_BITWIDTH/4-1:0] <= q4 + 1;
-                    end else begin
-                        if (q4 % 2 == 0) begin
-                            accumulator[`PE_ACCUMULATION_BITWIDTH/4-1:0] <= q4;
-                        end else begin
-                            accumulator[`PE_ACCUMULATION_BITWIDTH/4-1:0] <= q4 + 1;
-                        end
-                    end
+                    accumulator[`PE_ACCUMULATION_BITWIDTH-1:`PE_ACCUMULATION_BITWIDTH*3/4] <= rnd_half_even($signed(accumulator[`PE_ACCUMULATION_BITWIDTH-1:`PE_ACCUMULATION_BITWIDTH*3/4]), pe_inst.value);
+                    accumulator[`PE_ACCUMULATION_BITWIDTH*3/4-1:`PE_ACCUMULATION_BITWIDTH/2] <= rnd_half_even($signed(accumulator[`PE_ACCUMULATION_BITWIDTH*3/4-1:`PE_ACCUMULATION_BITWIDTH/2]), pe_inst.value);
+                    accumulator[`PE_ACCUMULATION_BITWIDTH/2-1:`PE_ACCUMULATION_BITWIDTH/4] <= rnd_half_even($signed(accumulator[`PE_ACCUMULATION_BITWIDTH/2-1:`PE_ACCUMULATION_BITWIDTH/4]), pe_inst.value);
+                    accumulator[`PE_ACCUMULATION_BITWIDTH/4-1:0] <= rnd_half_even($signed(accumulator[`PE_ACCUMULATION_BITWIDTH/4-1:0]), pe_inst.value);
                 end
             end
         end
