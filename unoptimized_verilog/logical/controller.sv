@@ -77,7 +77,7 @@ module controller(
                 EXECUTING: begin
                     lat_buf.mema_offset <= lat_buf.mema_offset + lat_mema_inc;
                     lat_buf.memb_offset <= lat_buf.memb_offset + lat_memb_inc;
-                    if (cnt == 1'b1) begin
+                    if (cnt == '0) begin
                         state <= IDLE;
                     end else begin
                         cnt <= cnt - 1'b1;
