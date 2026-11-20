@@ -115,9 +115,12 @@ module tb_buffer_wb;
     always @(posedge simulation_complete) begin
         #(`CLK_PERIOD)
         $display("Computation Complete, Ending Simulation.");
+        bchk_report();
         $assertkill();
         #2 $finish;
     end
+
+    `include "buffer_check.svh"
 
     // Timeout to help debug when something locks up
     integer TIMEOUT = 0;
