@@ -65,8 +65,10 @@ set_dont_touch_network $RST
 ##########################################
 # Synthesize Design (Optimize for Timing)
 ##########################################
-set_optimize_registers true -design ${DESIGN_TARGET}
-compile_ultra -retime -timing_high_effort_script
+# set_optimize_registers true -design ${DESIGN_TARGET}
+set_dont_touch [get_cells u_buffer/u_output_mem]
+compile_ultra
+# -retime -timing_high_effort_script
 
 
 ##########################
