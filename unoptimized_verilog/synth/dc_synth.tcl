@@ -67,7 +67,7 @@ set_dont_touch_network $RST
 ##########################################
 # set_optimize_registers true -design ${DESIGN_TARGET}
 set_dont_touch [get_cells u_buffer/u_output_mem]
-compile_ultra -gate_clock
+compile_ultra 
 # -retime -timing_high_effort_script
 
 
@@ -89,7 +89,6 @@ report_qor
 redirect "reports/qor_report" { report_qor }
 check_error
 redirect "reports/error_checking_report" { check_error }
-redirect "reports/clock_gating_report" { report_clock_gating }
 
 ###################################
 # Save the Design DataBase
