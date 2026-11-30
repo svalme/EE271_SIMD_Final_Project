@@ -76,6 +76,9 @@ cluster = '''module pe_cluster #(parameter NP = 8, parameter SW = 3) (
     input logic         ser_valid,
     input logic [SW-1:0] ser_slot,
     input logic [`PE_MODE_BITWIDTH-1:0] cs_mode,
+    input logic [NP-1:0] ser_sel,
+    input logic [2:0]   pe_mode_oh,
+    input logic [2:0]   pe_op_oh,
     input logic [`PE_INPUT_BITWIDTH-1:0] vector_input,
     input logic [NP*`PE_INPUT_BITWIDTH-1:0] matrix_input,
     output logic [NP*`PE_OUTPUT_BITWIDTH-1:0] vector_output
@@ -93,9 +96,9 @@ cluster = '''module pe_cluster #(parameter NP = 8, parameter SW = 3) (
         acc_sel_s = '0;
         acc_sel_c = '0;
         for (int j = 0; j < NP; j = j + 1) begin
-            if (ser_slot == j) begin
-                acc_sel_s = acc_s_out[j];
-                acc_sel_c = acc_c_out[j];
+            if (ser_sel[j]) begin
+                acc_sel_s = acc_sel_s | acc_s_out[j];
+                acc_sel_c = acc_sel_c | acc_c_out[j];
             end
         end
     end
@@ -124,6 +127,12 @@ cluster = '''module pe_cluster #(parameter NP = 8, parameter SW = 3) (
             .rst_n(rst_n),
             .pe_inst(pe_inst),
             .pe_inst_valid(pe_inst_valid),
+            .pe_inst_is8(pe_mode_oh[0]),
+            .pe_inst_is16(pe_mode_oh[1]),
+            .pe_inst_is32(pe_mode_oh[2]),
+            .pe_inst_mac(pe_op_oh[0]),
+            .pe_inst_clr(pe_op_oh[1]),
+            .pe_inst_pass(pe_op_oh[2]),
             .vector_input(vector_input),
             .matrix_input(matrix_input[j*`PE_INPUT_BITWIDTH +: `PE_INPUT_BITWIDTH]),
             .vector_output(vector_output[j*`PE_OUTPUT_BITWIDTH +: `PE_OUTPUT_BITWIDTH]),
@@ -150,6 +159,7 @@ seq = '''module ser_sequencer #(parameter K = 8, parameter SW = 3) (
     output logic         advance_imem,
     output logic         ser_valid,
     output logic [SW-1:0] ser_slot,
+    output logic [K-1:0]  ser_sel,
     output logic         busy,
     output pe_inst_t     ser_pe_inst,
     output logic [`PE_MODE_BITWIDTH-1:0] cs_mode_o
@@ -209,7 +219,7 @@ seq = '''module ser_sequencer #(parameter K = 8, parameter SW = 3) (
     end
 
     assign ser_valid = (st == Q_RUN) && (ph < K);
-    assign ser_slot  = ph[SW-1:0];
+    assign ser_slot  = ph[SW-1:0];   // ser_sel is the same slot as a registered one-hot vector (no decode in the cluster mux)
     assign busy      = (st != Q_PASS);
 
     always_ff @(posedge clk, negedge rst_n) begin
@@ -220,6 +230,7 @@ seq = '''module ser_sequencer #(parameter K = 8, parameter SW = 3) (
             dirty     <= 1'b0;
             cs_mode   <= '0;
             resolving <= 1'b0;
+            ser_sel   <= '0;
         end else begin
             case (st)
                 Q_PASS: begin
@@ -244,6 +255,7 @@ seq = '''module ser_sequencer #(parameter K = 8, parameter SW = 3) (
                     if (ctrl_begins) begin
                         st <= Q_RUN;
                         ph <= '0;
+                        ser_sel <= {{(K-1){1'b0}}, 1'b1};
                     end
                 end
                 Q_RUN: begin
@@ -252,6 +264,7 @@ seq = '''module ser_sequencer #(parameter K = 8, parameter SW = 3) (
                         ph <= '0;
                     end else begin
                         ph <= ph + 1'b1;
+                        ser_sel <= ser_sel << 1;
                     end
                 end
                 Q_ISSUE_W: begin
@@ -278,11 +291,12 @@ endmodule'''
 # ---- top: same as top.sv with the new sequencer ports and cluster ports
 top_mod = module_text(top, 'top')
 top_mod = sub(top_mod, '    wire          ser_busy;\n',
-              '    wire          ser_busy;\n    pe_inst_t     ser_pe_inst;\n    wire [`PE_MODE_BITWIDTH-1:0] cs_mode;\n')
-top_mod = sub(top_mod, '        .busy(ser_busy)\n', '        .busy(ser_busy),\n        .ser_pe_inst(ser_pe_inst),\n        .cs_mode_o(cs_mode)\n')
+              '    wire          ser_busy;\n    pe_inst_t     ser_pe_inst;\n    wire [`PE_MODE_BITWIDTH-1:0] cs_mode;\n    wire [K-1:0]  ser_sel;\n    wire [2:0]    pe_mode_oh;\n    wire [2:0]    pe_op_oh;\n')
+top_mod = sub(top_mod, '        .busy(ser_busy)\n', '        .ser_sel(ser_sel),\n        .busy(ser_busy),\n        .ser_pe_inst(ser_pe_inst),\n        .cs_mode_o(cs_mode)\n')
 top_mod = sub(top_mod, '            .ser_inst(inst.pe_instruction),\n', '            .ser_inst(ser_pe_inst),\n')
 top_mod = sub(top_mod, '            .ser_slot(ser_slot),\n            .vector_input(vector_data),',
-              '            .ser_slot(ser_slot),\n            .cs_mode(cs_mode),\n            .vector_input(vector_data),')
+              '            .ser_slot(ser_slot),\n            .cs_mode(cs_mode),\n            .ser_sel(ser_sel[NP-1:0]),\n            .pe_mode_oh(pe_mode_oh),\n            .pe_op_oh(pe_op_oh),\n            .vector_input(vector_data),')
+top_mod = sub(top_mod, '        .pe_inst(pe_inst),\n        .pe_inst_valid(pe_inst_valid_c),\n', '        .pe_inst(pe_inst),\n        .pe_inst_valid(pe_inst_valid_c),\n        .pe_mode_oh(pe_mode_oh),\n        .pe_op_oh(pe_op_oh),\n')
 
 out = ('`include "defines.sv"\n\n' + pe_comment + pe_text + '\n\n' + ru + '\n\n' + cluster + '\n\n' + seq + '\n\n' + top_mod + '\n')
 open(os.path.join(here, 'top_cs.sv'), 'w').write(out)

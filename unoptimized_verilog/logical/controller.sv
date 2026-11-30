@@ -14,6 +14,8 @@ module controller(
     // Output Instructions to PEs/Buffer
     output pe_inst_t     pe_inst,
     output logic         pe_inst_valid,
+    output logic [2:0]   pe_mode_oh,       // one-hot decode of pe_inst.mode {INT32, INT16, INT8}, registered, same timing as pe_inst
+    output logic [2:0]   pe_op_oh,         // one-hot decode of pe_inst {PASS, CLR, MAC}, registered, same timing as pe_inst
     output buf_inst_t    buf_inst,
     output logic         buf_inst_valid
 
@@ -30,6 +32,8 @@ module controller(
     logic [`CONTROLLER_COUNT_BITWIDTH-1:0]    cnt;
 
     pe_inst_t  pe_q;
+    pe_inst_t pe_inst_nxt;                      // value pe_inst will have in the next cycle
+    logic [2:0] mode_oh_r, op_oh_r;
     logic      pe_q_valid;
     buf_inst_t buf_q;
     logic      buf_q_valid;
@@ -41,6 +45,13 @@ module controller(
     assign inst_exec_begins = (state == IDLE) && inst_valid;
 
     assign pe_inst        = pe_q_valid ? pe_q : lat_pe;
+    assign pe_mode_oh     = mode_oh_r;
+    assign pe_op_oh       = op_oh_r;
+    always_comb begin
+        if (executing & is_read)              pe_inst_nxt = lat_pe;                 // next cycle pe_q_valid = 1: pe_inst = pe_q = lat_pe
+        else if ((state == IDLE) && inst_valid) pe_inst_nxt = inst.pe_instruction;   // instruction accepted now: lat_pe takes it
+        else                                  pe_inst_nxt = lat_pe;
+    end
     assign pe_inst_valid  = pe_q_valid | (executing & ~is_read);
     assign buf_inst       = buf_q_valid ? buf_q : lat_buf;
     assign buf_inst_valid = buf_q_valid | (executing & ~is_write);
@@ -54,11 +65,17 @@ module controller(
             lat_memb_inc <= '0;
             cnt          <= '0;
             pe_q         <= '0;
+            mode_oh_r    <= '0;
+            op_oh_r      <= '0;
             pe_q_valid   <= 1'b0;
             buf_q        <= '0;
             buf_q_valid  <= 1'b0;
         end else begin
             pe_q        <= lat_pe;
+            mode_oh_r   <= {pe_inst_nxt.mode == `MODE_INT32, pe_inst_nxt.mode == `MODE_INT16, pe_inst_nxt.mode == `MODE_INT8};
+            op_oh_r     <= {(pe_inst_nxt.opcode == `PE_PASS_OPCODE) && (pe_inst_nxt.value == `PE_PASS_VALUE),
+                            (pe_inst_nxt.opcode == `PE_CLR_OPCODE)  && (pe_inst_nxt.value == `PE_CLR_VALUE),
+                            (pe_inst_nxt.opcode == `PE_MAC_OPCODE)  && (pe_inst_nxt.value == `PE_MAC_VALUE)};
             pe_q_valid  <= executing & is_read;
             buf_q       <= lat_buf;
             buf_q_valid <= executing & is_write;

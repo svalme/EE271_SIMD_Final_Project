@@ -1,0 +1,1 @@
+v2 = the design of runs full_cs3_bu_1p0 and full_cs3_bu_86_1p1 (cs_design_v2_files.tar.gz, sha256 846cd839ffbde4f8c0ace5088c8eff777a74192235ddccf808c1c67b83f86ec6); install: top_cs_v2.sv -> logical/top.sv, controller_v2.sv -> logical/controller.sv

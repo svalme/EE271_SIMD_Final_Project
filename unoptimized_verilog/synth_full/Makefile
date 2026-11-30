@@ -43,6 +43,7 @@ synthesize:
 launch:
 	@test "$(origin RUN_NAME)" = "command line" || { echo "give a unique name: make launch RUN_NAME=<name> ..."; exit 1; }
 	@test ! -d $(RUN_DIR) || { echo "$(RUN_DIR) already exists; pick a new RUN_NAME"; exit 1; }
+	@bash record_manifest.sh $(RUN_DIR) "RUN_NAME=$(RUN_NAME) CLK_PERIOD=$(CLK_PERIOD) PE_COUNT=$(PE_COUNT) RETIME=$(RETIME) PROTECT_MEM=$(PROTECT_MEM) BOTTOM_UP=$(BOTTOM_UP) EFFORT=$(EFFORT) INCR=$(INCR) GATE_CLOCK=$(GATE_CLOCK) PE_FILE=$(PE_FILE)" > /dev/null
 	@nohup nice -n 10 $(MAKE) synthesize RUN_NAME=$(RUN_NAME) > /dev/null 2>&1 &
 	@echo "started $(RUN_NAME)  log: $(RUN_DIR)/compile.log  summary: $(RUN_DIR)/results.txt"
 

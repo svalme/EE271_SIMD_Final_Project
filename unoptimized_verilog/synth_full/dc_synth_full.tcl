@@ -35,7 +35,7 @@ if {[info exists BOTTOM_UP] && $BOTTOM_UP == 1} {
         set_wire_load_model -name 1K_hvratio_1_4
         set_wire_load_mode top
         # control inputs come from registers in the controller / sequencer; operands come from the untimed memories
-        set_input_delay -clock clk [expr $CLK_PERIOD*0.15] [get_ports -quiet {pe_inst* ser_* pe_inst_valid*}]
+        set_input_delay -clock clk [expr $CLK_PERIOD*0.15] [get_ports -quiet {pe_inst* ser_* pe_inst_valid* pe_mode_oh* pe_op_oh* cs_mode*}]
         set_false_path -from [get_ports -quiet {vector_input* matrix_input*}]
         set_output_delay -clock clk [expr $CLK_PERIOD*0.1] [all_outputs]
         set_driving_cell -lib_cell "INV_X1" -pin "ZN" [get_ports "*" -filter {@port_direction == in}]

@@ -45,6 +45,7 @@ Numbers are from Design Compiler runs with the supplied library at 16 PEs unless
 | Shorter clock (2.0 -> 1.4 ns) | adopted; 1.3 and 1.2 ns runs did not finish | `synth_full/` |
 | Two-step RND (arithmetic shift, then lane-masked increment) instead of the one-step comparator form | -14% area in the full design, meets 1.4 ns; needs a stall cycle | `synth_pe/variants/pe_rnd2.sv`, `controller_rnd2.sv` |
 | Shared rare-operation unit per cluster of 8 PEs (OUT, RND) | -11% area, -3.5% power, +3.4% flops, +1.65% cycles at 16 PEs (133,286 um2, 62.2 mW vs 149,691 um2, 64.5 mW); verified at 16/86/128 PEs | `variants_shared/top.sv`, `equivalence_testing/sys_tests/` |
+| 86 PEs with the shared design (flat compile, 1.4 ns) | 716,141 um2, 340.6 mW, slack -0.0003, cycle sum 5,553: **FoM 216.7** (first measured full-design FoM at 86 PEs; about 219 at 1.41 ns); per-PE area 8.3k, power 3.95 mW | run `full_shared_nr_86_1p4` |
 | 128 PEs with the shared design | 1,217,310 um2: over the area limit; area and power per PE grow with the PE count (about 8.1k to 9.5k um2) | run `full_shared_nr_128_1p4` |
 | Shared masked 32x32 multiplier array for INT8/16/32 (generated Dadda tree, lane carry kill) | correct (900,000-vector unit test) but +20% area and misses 1.4 ns by 0.6 ns in a single PE: the tool's own Booth multipliers are better. Rejected | `variants_shared/gen_mac.py`, `mac_core.sv`, `top_smac.sv`, `synth_pe/variants/pe_lite_*.sv`, `tb_mac_core.sv` |
 | Naive multiplier reuse (4 shared 17x17) | -7% area, clock 1.6 -> about 2.4 ns. Rejected | `synth_pe/variants/pe_reuse.sv` |
@@ -62,5 +63,5 @@ Staff answers (Ed): extra cycles and changed modules/ports are allowed if the te
 
 ## Open items
 - Carry-save design: VCS tests (`bash systest.sh 16|86|128`, equivalence tests), then cluster and full-design synthesis at 1.0 ns (the shared unit may need another pipeline stage; instruction fanout to 86 PEs is unmeasured).
-- Flat (running) and bottom-up synthesis at 86 PEs; 128 PEs is over the area limit for the current PE. Choose the final PE count and clock period (a reported run must meet timing; our flat 1.4 ns runs end with a slack miss under 0.001 ns, the bottom-up run met).
+- Bottom-up and carry-save synthesis at 64 and 86 PEs (the flat shared-design run at 86 PEs is done, FoM 216.7); 128 PEs is over the area limit. Choose the final PE count and clock period (a reported run must meet timing; our flat 1.4 ns runs end with a slack miss under 0.001 ns, the bottom-up run met).
 - Final FoM and the per-optimization FoM changes for the report; keep every reported run's `compile.log` and reports.
