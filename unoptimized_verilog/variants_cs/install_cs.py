@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Install a CS variant on a disposable checkout of nr-dev-v2.
-Reads the tracked controller from HEAD, not a previously modified working copy.
+Adapts the pristine controller from the checkout.
 Fails closed if its expected pipeline structure is missing.
 """
 import argparse
 import re
 import subprocess
 from pathlib import Path
+
+from render_cs import options, render
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -50,6 +52,7 @@ def adapt_controller(s):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('variant', choices=['pcs', 'nwb'])
+    p.add_argument('--opts', type=options, default='', help='none, A, B, C, AB, AC, BC or ABC')
     a = p.parse_args()
     status = subprocess.check_output(['git','status','--porcelain','--','unoptimized_verilog/logical/controller.sv','unoptimized_verilog/logical/top.sv'], cwd=ROOT, text=True)
     if status:
@@ -59,10 +62,10 @@ def main():
         ctrl = adapt_controller(orig)
     except ValueError as exc:
         raise SystemExit(str(exc))
-    top = (HERE/f'top_cs_v3_{a.variant}.sv').read_text()
+    top = render(a.variant, a.opts)
     (LOGICAL/'controller.sv').write_text(ctrl)
     (LOGICAL/'top.sv').write_text(top)
-    print(f'Installed {a.variant} + registered decode. Original processing_element.sv remains untouched.')
+    print(f'Installed {a.variant}/{a.opts or 'none'} + registered decode. Original processing_element.sv remains untouched.')
 
 if __name__ == '__main__':
     main()

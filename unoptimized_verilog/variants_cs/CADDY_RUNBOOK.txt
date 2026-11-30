@@ -1,0 +1,94 @@
+System timing variants for PCS and NWB
+=====================================
+
+Run from the repository root on nr-dev-v2. Use the course environment with
+ivd-gv, ivd-mg, ivd-cc, ivd-as, ivd-sim, VCS and Design Compiler on PATH.
+The portable comparison also needs timing-enabled Verilator 5.x.
+
+    cs=unoptimized_verilog/variants_cs
+
+A registers both serialized addresses. They load from the base before the
+first issue, advance at Q_NEXT, and hold across handshake stalls and the
+execute/write phases. The address widths preserve modulo wraparound.
+
+B registers decoded PE controls and rare-operation controls inside each
+cluster. A matching stage delays the buffer command stream, so the synchronous
+read still reaches the PE with its instruction and writes still follow the
+associated PE operation. The completion aliases include the raw and delayed
+commands until they drain. Synthesis preserves the boundary of each small
+control module, leaving the arithmetic and the rest of the cluster open to
+optimization. reports/control_registers records the mapped per-bank counts.
+
+C registers the selected sum, carry and metadata before resolve. The round
+metadata also follows the accumulator through the resolve register. The
+sequencer retains its original slot rate and can absorb both added stages:
+the last slot commits on the Q_NEXT or Q_ISSUE_W edge with B and C enabled.
+That edge precedes any following arithmetic or actual memory write.
+
+Generate standalone RTL (or install into a disposable checkout):
+
+    python3 "$cs/render_cs.py" nwb --opts ABC > /tmp/top_nwb_abc.sv
+    python3 "$cs/install_cs.py" nwb --opts ABC
+
+The generation flags are none, A, B, C, AB, AC, BC and ABC. "none" emits the
+corresponding unmodified original top. The renderer defaults also become the
+generated top's OPT_A, OPT_B and OPT_C parameters.
+
+Directed and randomized comparison with the corresponding original:
+
+    for n in 16 86; do
+      for arch in pcs nwb; do
+        for opt in A B C AB AC BC ABC; do
+          bash "$cs/run_validation_cs.sh" "$arch" "$opt" "$n" || exit 1
+        done
+      done
+    done
+
+Official VCS equivalence, three workloads per invocation:
+
+    for n in 16 86; do
+      for arch in pcs nwb; do
+        for opt in none A B C AB AC BC ABC; do
+          bash "$cs/run_equiv_cs.sh" "$arch" "$opt" "$n" || exit 1
+        done
+      done
+    done
+
+Each printed equivalence directory contains the original pass/fail logs and
+cycles.tsv. Set CS_EQ_INPUTS to an earlier successful equivalence directory with
+the same PE count to reuse its unmodified staff-generated inputs and reference
+outputs. RTL_SIM=verilator uses the same workloads, completion testbench and
+output comparison with the portable synchronous RAM model.
+
+Prepare synthesis inputs without using a license:
+
+    PREPARE_ONLY=1 PE_COUNT=16 CLK_PERIOD=1.1 TARGET_AREA=150000 \
+      VARIANTS='nwb:none nwb:A nwb:B nwb:C nwb:ABC' bash "$cs/batch_cs.sh"
+
+Launch only when ready to use a license. Change CLK_PERIOD for a separate
+timing sweep. Use the same settings within each comparison batch.
+
+    PE_COUNT=16 CLK_PERIOD=1.1 TARGET_AREA=150000 \
+      VARIANTS='nwb:none nwb:A nwb:B nwb:C nwb:ABC' bash "$cs/batch_cs.sh"
+
+    PE_COUNT=16 CLK_PERIOD=1.0 TARGET_AREA=150000 \
+      VARIANTS='nwb:none nwb:A nwb:B nwb:C nwb:ABC' bash "$cs/batch_cs.sh"
+
+    PE_COUNT=86 CLK_PERIOD=1.1 TARGET_AREA=1000000 \
+      VARIANTS='pcs:none pcs:A pcs:B pcs:C pcs:ABC nwb:none nwb:ABC' bash "$cs/batch_cs.sh"
+
+Use VARIANTS='pcs:AB nwb:AC' for a targeted run of other combinations. Set DC
+if the site's Design Compiler executable differs from the default dc_shell-t.
+Each batch has unique output directories, source snapshots and pre-created HDL
+work libraries. Its per-job reports include worst setup timing, up to 20 setup
+and hold paths, constraint violators, total and hierarchical area, sequential
+cell count, per-cluster control-bank registers and high-effort power.
+
+Combine one completed synthesis job and its matching successful RTL run:
+
+    python3 "$cs/summarize_cs.py" /path/to/batch/nwb_ABC_1.1ns_16pe /path/to/cs_equiv_run
+
+The FoM uses the sum of the three measured cycle counts, the specified clock,
+area, and net switching plus leakage power in mW. Inspect the setup and hold
+reports, constraint violations and control-bank counts before declaring a new
+configuration eligible or drawing conclusions about scalability.
