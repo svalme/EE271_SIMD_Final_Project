@@ -42,7 +42,7 @@ Numbers are from Design Compiler runs with the supplied library at 16 PEs unless
 
 | Idea | Result | Files |
 |---|---|---|
-| Retiming off, memory placeholders protected | -15% area, -19% power vs stock at 2.0 ns; without protection synthesis deletes the PEs (invalid runs) | `synth_full/dc_synth_full.tcl` (`PROTECT_MEM`) |
+| Retiming off, memory placeholders protected | -15% area, -9% power (switching + leakage; -19% with the original total power) vs stock at 2.0 ns, FoM 728 -> 563; without protection synthesis deletes the PEs (invalid runs) | `synth_full/dc_synth_full.tcl` (`PROTECT_MEM`) |
 | Shorter clock (2.0 -> 1.4 ns) | adopted; 1.3 and 1.2 ns runs did not finish | `synth_full/` |
 | Two-step RND (arithmetic shift, then lane-masked increment) instead of the one-step comparator form | -14% area in the full design, meets 1.4 ns; needs a stall cycle | `synth_pe/variants/pe_rnd2.sv`, `controller_rnd2.sv` |
 | Shared rare-operation unit per cluster of 8 PEs (OUT, RND) | -11% area, -3.5% power, +3.4% flops, +1.65% cycles at 16 PEs (133,286 um2, 62.2 mW vs 149,691 um2, 64.5 mW); verified at 16/86/128 PEs | `variants_shared/top.sv`, `equivalence_testing/sys_tests/` |
