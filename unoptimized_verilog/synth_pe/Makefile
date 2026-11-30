@@ -7,6 +7,7 @@ RETIME=1
 GATE_CLOCK=0
 EFFORT=timing
 INCR=0
+TIME_OPERANDS=0
 RUN_NAME=baseline
 
 RUN_DIR=runs/$(RUN_NAME)
@@ -19,7 +20,8 @@ SET_SYNTH_PARAMS = \
 	set RETIME $(RETIME); \
 	set GATE_CLOCK $(GATE_CLOCK); \
 	set EFFORT $(EFFORT); \
-	set INCR $(INCR);
+	set INCR $(INCR); \
+	set TIME_OPERANDS $(TIME_OPERANDS);
 
 DC_COMMAND_STRING = "$(SET_SYNTH_PARAMS) source -echo -verbose $(abspath dc_synth_pe.tcl)"
 
