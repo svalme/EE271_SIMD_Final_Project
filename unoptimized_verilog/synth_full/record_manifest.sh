@@ -21,6 +21,13 @@ OUT="$RUN_DIR/manifest.txt"
     echo "not a git repository: $REPO"
   fi
   echo "--- sha256 of the design and flow files (compare with the committed files to reproduce this run)"
-  cd "$REPO/unoptimized_verilog" && sha256sum logical/*.sv synth_full/Makefile synth_full/dc_synth_full.tcl synth/macros/array.sv
+  cd "$REPO/unoptimized_verilog"
+  if [ -d "synth_full/$RUN_DIR/src" ] || [ -d "$RUN_DIR/src" ]; then
+    SRCD=$( [ -d "synth_full/$RUN_DIR/src" ] && echo "synth_full/$RUN_DIR/src" || echo "$RUN_DIR/src" )
+    echo "(sources are the run's own snapshot: $RUN_DIR/src)"
+    sha256sum $SRCD/*.sv synth_full/Makefile synth_full/dc_synth_full.tcl synth/macros/array.sv
+  else
+    sha256sum logical/*.sv synth_full/Makefile synth_full/dc_synth_full.tcl synth/macros/array.sv
+  fi
 } > "$OUT" 2>&1
 echo "wrote $OUT"

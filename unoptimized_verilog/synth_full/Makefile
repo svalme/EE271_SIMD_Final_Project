@@ -11,7 +11,10 @@ INCR=0
 BOTTOM_UP=0
 SUB_PATTERN=pe_cluster*
 PROTECT_MEM=0
-PE_FILE=../logical/processing_element.sv
+SRC=../logical
+TOP_FILE=
+CTRL_FILE=
+PE_FILE=$(SRC)/processing_element.sv
 RUN_NAME=full_nr_1p6
 
 RUN_DIR=runs/$(RUN_NAME)
@@ -21,7 +24,7 @@ SET_SYNTH_PARAMS = \
 	set CLK_PERIOD $(CLK_PERIOD); \
 	set TARGET_AREA $(TARGET_AREA); \
 	set LIB_DIR $(abspath ../synth/lib)/; \
-	set LOGICAL_DIR $(abspath ../logical); \
+	set LOGICAL_DIR $(abspath $(SRC)); \
 	set PE_FILE $(abspath $(PE_FILE)); \
 	set ARRAY_MACRO $(abspath ../synth/macros/array.sv); \
 	set PE_COUNT $(PE_COUNT); \
@@ -43,8 +46,12 @@ synthesize:
 launch:
 	@test "$(origin RUN_NAME)" = "command line" || { echo "give a unique name: make launch RUN_NAME=<name> ..."; exit 1; }
 	@test ! -d $(RUN_DIR) || { echo "$(RUN_DIR) already exists; pick a new RUN_NAME"; exit 1; }
-	@bash record_manifest.sh $(RUN_DIR) "RUN_NAME=$(RUN_NAME) CLK_PERIOD=$(CLK_PERIOD) PE_COUNT=$(PE_COUNT) RETIME=$(RETIME) PROTECT_MEM=$(PROTECT_MEM) BOTTOM_UP=$(BOTTOM_UP) EFFORT=$(EFFORT) INCR=$(INCR) GATE_CLOCK=$(GATE_CLOCK) PE_FILE=$(PE_FILE)" > /dev/null
-	@nohup nice -n 10 $(MAKE) synthesize RUN_NAME=$(RUN_NAME) > /dev/null 2>&1 &
+	@# snapshot of the sources: a run reads its own copy, so queued runs are not affected by later changes to ../logical
+	@mkdir -p $(RUN_DIR)/src && cp $(SRC)/*.sv $(RUN_DIR)/src/
+	@if [ -n "$(TOP_FILE)" ]; then cp $(TOP_FILE) $(RUN_DIR)/src/top.sv; fi
+	@if [ -n "$(CTRL_FILE)" ]; then cp $(CTRL_FILE) $(RUN_DIR)/src/controller.sv; fi
+	@bash record_manifest.sh $(RUN_DIR) "TOP_FILE=$(TOP_FILE) CTRL_FILE=$(CTRL_FILE) RUN_NAME=$(RUN_NAME) CLK_PERIOD=$(CLK_PERIOD) PE_COUNT=$(PE_COUNT) RETIME=$(RETIME) PROTECT_MEM=$(PROTECT_MEM) BOTTOM_UP=$(BOTTOM_UP) EFFORT=$(EFFORT) INCR=$(INCR) GATE_CLOCK=$(GATE_CLOCK) PE_FILE=$(PE_FILE)" > /dev/null
+	@nohup nice -n 10 $(MAKE) synthesize RUN_NAME=$(RUN_NAME) SRC=$(RUN_DIR)/src > /dev/null 2>&1 &
 	@echo "started $(RUN_NAME)  log: $(RUN_DIR)/compile.log  summary: $(RUN_DIR)/results.txt"
 
 clean:
