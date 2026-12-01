@@ -23,6 +23,7 @@ CYCLES = {
     'carry-save v2': {16: 29582, 86: 5584},
     'v3': {16: 29586, 86: 5588}, 'v4': {16: 29586, 86: 5588}, 'v5': {16: 29586, 86: 5588},
     'v6': {16: 29586, 86: 5588}, 'v8': {16: 29586, 86: 5588},
+    'nwb_abce': {16: 29541, 86: 5582, 128: 3739},   # adopted design (partner's NWB with A, B, C, E): cycle sums from variants_cs/validation/e_cycles.tsv
 }
 
 
@@ -37,6 +38,8 @@ def count(text, word):
 def detect_design(logtext):
     if logtext is None:
         return 'unknown'
+    if count(logtext, 'cs_e_control_bank') or count(logtext, 'NWB_ABCE'):
+        return 'nwb_abce'
     if count(logtext, 'mac_core'):
         return 'shared multiplier array (rejected design)'
     if count(logtext, 'pe_lite_pcs'):
@@ -58,8 +61,33 @@ def detect_design(logtext):
     return 'original'
 
 
+def to_mw(value, unit):
+    return float(value) * {'W': 1e3, 'mW': 1.0, 'uW': 1e-3, 'nW': 1e-6}[unit]
+
+
+def parse_partner_results(lines):
+    """results.txt written by the adopted flow (unoptimized_verilog/synth: make synthesize): run_config lines, area, power, precise_slack."""
+    out = {}
+    for ln in lines:
+        m = re.search(r'\bPE_COUNT=(\d+)', ln)
+        if m: out['pe'] = int(m.group(1))
+        m = re.search(r'\bCLK_PERIOD=([0-9.]+)', ln)
+        if m: out['period'] = float(m.group(1))
+        if 'Total cell area' in ln: out['area'] = float(ln.split()[-1])
+        m = re.search(r'Net Switching Power\s*=\s*([0-9.eE+-]+)\s*(W|mW|uW|nW)', ln)
+        if m: out['sw'] = to_mw(m.group(1), m.group(2))
+        m = re.search(r'Cell Leakage Power\s*=\s*([0-9.eE+-]+)\s*(W|mW|uW|nW)', ln)
+        if m: out['lk'] = to_mw(m.group(1), m.group(2))
+        m = re.match(r'max=([-0-9.eE+]+)', ln)
+        if m: out['slack'] = float(m.group(1)); out['met'] = out['slack'] >= 0
+        if 'Number of sequential cells' in ln: out['flops'] = int(ln.split()[-1])
+    return out
+
+
 def parse_results(path):
     lines = open(path).read().splitlines()
+    if any(l.startswith('ARCHITECTURE=') for l in lines):
+        return parse_partner_results(lines)
     out = {}
     m = re.search(r'pe_count=(\d+)', lines[0]); out['pe'] = int(m.group(1)) if m else None
     m = re.search(r'period=([0-9.]+)', lines[0]); out['period'] = float(m.group(1)) if m else None

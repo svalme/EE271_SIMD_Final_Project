@@ -13,9 +13,12 @@ TOPSHA=$(sha256sum $LOGICAL/top.sv | cut -d' ' -f1)
 CTLSHA=$(sha256sum $LOGICAL/controller.sv | cut -d' ' -f1)
 DESIGN=$(grep "$TOPSHA" $ARCH/SHA256SUMS 2>/dev/null | head -n 1 | awk '{print $2}' | sed 's/top_cs_//; s/\.sv//')
 [ -z "$DESIGN" ] && DESIGN="unknown"
+# the design adopted on Nov 30 (partner's NWB with options A, B, C, E) is recognized by its modules
+grep -q cs_e_control_bank $LOGICAL/top.sv 2>/dev/null && DESIGN="nwb_abce"
 case "$DESIGN" in
   v2) E16="16680 8499 4403"; E86="3134 1609 841" ;;
   v3|v4|v5|v6) E16="16680 8501 4405"; E86="3134 1611 843" ;;
+  nwb_abce) E16="16665 8486 4390"; E86="3132 1609 841" ;;
   *) E16=""; E86="" ;;
 esac
 STAMP=$(date +%m%d_%H%M)
