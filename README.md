@@ -2,7 +2,19 @@
 
 SystemVerilog SIMD accelerator (controller, buffer, processing elements) from Part 2, and the Part 3 work to minimize
 `FoM = (T_int8 + T_int16 + T_int32)^2.3 x Area x Power x 1e-15` (T = cycles x clock period; power = switching + leakage; area < 1,000,000 um2; timing met at the reported period).
+
+## Where things stand
 Status as of Nov 30 2026: the shared rare-operation design (`variants_shared/top.sv`) and the carry-save designs (v2 to v6 in `variants_shared/archive/`) are verified correct in simulation (system tests and equivalence tests at 16 and 86 PEs). The best **valid** (timing-met) full-design result is **FoM 145.6**: carry-save v6, 86 PEs, 1.1 ns, bottom-up (`full_cs6_bu_86_1p1`); v5 at 1.15 ns gives 152.3 (valid). A partial carry-save accumulator (v8, about 38% fewer flops per PE) is written and awaits its single-PE measurement. How to launch, check and read runs: `unoptimized_verilog/synth_full/README.md`; every kept run with its result: `unoptimized_verilog/synth_full/RUNS.md`.
+
+## Documents
+| File | Contents |
+|---|---|
+| `README.md` | this overview: layout, how to use the designs, how to run the tests |
+| `RESULTS.md` | what we tried, measured results, the FoM progression, open items |
+| `DECISIONS.md` | the decisions that led to the final design, in order |
+| `unoptimized_verilog/synth_full/README.md` | how to launch, check and read synthesis runs (options, scripts, tests before a run, reproducing a run) |
+| `unoptimized_verilog/synth_full/RUNS.md` | every run kept in the repository with its design, slack, area, power and FoM |
+| `unoptimized_verilog/variants_shared/archive/README.txt` | which archived file is which design version (v2 to v8) |
 
 ## Repository layout
 
@@ -24,66 +36,8 @@ Design idea: one shared unit per cluster of 8 PEs performs OUT (clamp) and RND, 
 (about +10 cycles per row group), so PASS/CLR/MAC stay in each PE (`pe_lite`) and the rare-operation logic exists once per 8 PEs.
 Carry-save version: each PE keeps its accumulator as a sum and a carry vector (a MAC is one 3:2 compression, no carry-propagate add in the loop); the shared unit first resolves sum + carry with the lane structure of the mode the state was built in; the sequencer tracks that mode and inserts a resolve before a MAC that arrives in a different mode (one extra cycle per OUT/RND otherwise).
 
-## How to run
-- Equivalence tests (from `equivalence_testing/`): `make int8_test`, `make int16_test`, `make int32_test`, add `PE_COUNT=86` (default 16).
-- System tests (RND, PASS, OUT, mixed programs and mode changes against the staff simulator; `t5`/`t6` are for the carry-save design): `bash systest.sh <PE count>`.
-- Carry-save protocol check (no Verilog tools needed): `python3 unoptimized_verilog/variants_shared/cs_protocol_check.py`; regenerate the RTL with `python3 unoptimized_verilog/variants_shared/build_cs.py`.
-- Unit test of the shared-multiplier core: `vcs -sverilog -full64 -timescale=1ns/1ps ../../variants_shared/mac_core.sv tb_mac_core.sv -top tb_mac_core` from `validation/testbenches/`.
-- Synthesis (Design Compiler, on the course machines): from `synth_full/`, `make launch RUN_NAME=<unique name> RETIME=0 PROTECT_MEM=1 CLK_PERIOD=1.4 PE_COUNT=16`
-  (log in `runs/<name>/compile.log`, summary in `runs/<name>/results.txt`; check that the log has no `SEC-50` license error).
-  Options: `EFFORT=area` (`optimize_netlist -area`), `INCR=1` (extra incremental compile), `GATE_CLOCK=1`, `BOTTOM_UP=1` (compile the cluster alone, freeze it with `set_dont_touch`, then compile the top),
-  `PROTECT_MEM=1|2` (`dont_touch` on the empty memory placeholders so synthesis does not delete the PEs; 2 = the staff's exact line). Single PE: same options from `synth_pe/` with `PE_FILE=` and `DESIGN_TARGET=`, plus `TIME_OPERANDS=1` (time the operand input paths instead of false-pathing them); `synth_pe/launch_cs.sh` launches the carry-save single-PE runs.
-  `make launch` snapshots the sources into `runs/<name>/src/` (so a run is independent of later edits to `logical/`) and writes `runs/<name>/manifest.txt`; `TOP_FILE=` and `CTRL_FILE=` replace `top.sv` / `controller.sv` in the snapshot (the archived carry-save versions are in `variants_shared/archive/`); `overnight.sh` launches a batch.
-  Before a run, check which design is installed: `grep -c ser_sequencer logical/top.sv` above 0, and `grep -c mac_core logical/top.sv` is 0 (`grep -c pe_lite_cs` is above 0 only for the carry-save design).
-- `synth_full/check_untimed.tcl`: reads a finished netlist and reports which paths into the accumulators are timed (written, not yet run).
-
-## What we tried and what happened
-Numbers are from Design Compiler runs with the supplied library at 16 PEs unless stated. Baseline (stock flow, retiming on, 2.0 ns): 198,973 um2, 98.5 mW, 5,313 flops.
-
-| Idea | Result | Files |
-|---|---|---|
-| Retiming off, memory placeholders protected | -15% area, -9% power (switching + leakage; -19% with the original total power) vs stock at 2.0 ns, FoM 728 -> 563; without protection synthesis deletes the PEs (invalid runs) | `synth_full/dc_synth_full.tcl` (`PROTECT_MEM`) |
-| Shorter clock (2.0 -> 1.4 ns) | adopted; 1.3 and 1.2 ns runs did not finish | `synth_full/` |
-| Two-step RND (arithmetic shift, then lane-masked increment) instead of the one-step comparator form | -14% area in the full design, meets 1.4 ns; needs a stall cycle | `synth_pe/variants/pe_rnd2.sv`, `controller_rnd2.sv` |
-| Shared rare-operation unit per cluster of 8 PEs (OUT, RND) | -11% area, -3.5% power, +3.4% flops, +1.65% cycles at 16 PEs (133,286 um2, 62.2 mW vs 149,691 um2, 64.5 mW); verified at 16/86/128 PEs | `variants_shared/top.sv`, `equivalence_testing/sys_tests/` |
-| 86 PEs with the shared design (flat compile, 1.4 ns) | 716,141 um2, 340.6 mW, slack -0.0003, cycle sum 5,553: **FoM 216.7** (first measured full-design FoM at 86 PEs; about 219 at 1.41 ns); per-PE area 8.3k, power 3.95 mW | run `full_shared_nr_86_1p4` |
-| 128 PEs with the shared design | 1,217,310 um2: over the area limit; area and power per PE grow with the PE count (about 8.1k to 9.5k um2) | run `full_shared_nr_128_1p4` |
-| Shared masked 32x32 multiplier array for INT8/16/32 (generated Dadda tree, lane carry kill) | correct (900,000-vector unit test) but +20% area and misses 1.4 ns by 0.6 ns in a single PE: the tool's own Booth multipliers are better. Rejected | `variants_shared/gen_mac.py`, `mac_core.sv`, `top_smac.sv`, `synth_pe/variants/pe_lite_*.sv`, `tb_mac_core.sv` |
-| Naive multiplier reuse (4 shared 17x17) | -7% area, clock 1.6 -> about 2.4 ns. Rejected | `synth_pe/variants/pe_reuse.sv` |
-| Input-register pipelining / retiming at tight clocks | area +50% (pipelining), 358,000 um2 and timing not met (retiming). Rejected | `synth_pe/variants/pe_pipe3_nornd.sv` |
-| Clock gating (`-gate_clock`) | power +2.6%, area -1.7%: no FoM gain under switching + leakage power | `GATE_CLOCK=1` |
-| `optimize_netlist -area` after the compile | -1.2% area, same slack (`-area_high_effort_script` is ignored by this tool version) | `EFFORT=area` |
-| Area breakdown | MAC is 75% of a PE; PASS + RND + OUT clamp about 23% | `synth_pe/variants/pe_min_outtrunc.sv`, `pe_rnd2_no*.sv` |
-| Bottom-up synthesis (compile the 8-PE cluster alone, freeze it, compile the top) | at 16 PEs, 1.4 ns: slack met, area 135,874 um2 (+1.9% vs flat), same power (62.3 mW), half the run time (0.5 h vs 1.0 h); cluster 67,026 um2 (8,378 per PE). Needs 86 and 128 PE runs to see whether area per PE stays flat | `BOTTOM_UP=1` |
-| Carry-save accumulator PE (sum and carry registers, no carry-propagate add in the loop), single PE | meets 1.0 ns (slack 0.025) and 0.8 ns (slack 0.0025) with 7,530 / 7,619 um2 vs 8,066 um2 for the current PE at 1.4 ns; flops 96 -> 159; timing the operand paths changes nothing. Model estimate for the full design at 86 PEs: FoM about 108 at 1.0 ns, 81 at 0.8 ns (not measured; the resolve adder, mode-change logic and unit/controller timing at 1.0 ns are not included) | `synth_pe/variants/pe_lite_cs.sv`, `synth_pe/launch_cs.sh`, `variants_shared/top_cs.sv`, `build_cs.py`, `cs_protocol_check.py`, `sys_tests/t5*`, `t6*` |
-| Partial carry-save accumulator (v8): carry registers only at bits 16/32/48 (3 instead of 64 per PE) | written; the protocol check passes (400,000 random instructions); expected -38% flops per PE, about -25% power (model); single-PE measurement pending | `synth_pe/variants/pe_lite_pcs.sv`, `synth_pe/launch_pcs.sh`, `variants_shared/pcs_protocol_check.py`, `archive/top_cs_v8.sv` |
-| Analyzed, not built | central instruction decode (under 1% of a PE), skewed OUT overlap (about 4% at most) | |
-| Carry-save, full design, 16 PEs, bottom-up, 1.0 ns | v1: slack -0.110, v2: slack -0.084 (cluster alone -0.007); area 137,672 um2 (v2), 78.5 mW, flops 3,039; FoM 207.6 (not valid: timing not met) | `full_cs_bu_1p0`, `full_cs3_bu_1p0` |
-| Carry-save v2, 86 PEs, bottom-up, 1.1 ns | area 727,692 um2, 384.2 mW, flops 15,458, cycle sum 5,584 (3,134 / 1,609 / 841): **FoM 144.5**, slack -0.0923 (not valid). Critical path: the opcode/value decode inside the PE (arrives 0.29 ns, decode to 1.16 ns) -> v3 | `full_cs3_bu_86_1p1` |
-| v3: the controller registers one-hot mode and operation decode (PE does no decode) | passes all tests at 16 PEs (+2 cycles in three runs, unexplained); **16 PEs, 1.0 ns, bottom-up: timing MET (0.0001), area 136,993 um2, 78.7 mW, cycle sum 29,586: FoM 207.1** (v2 missed by 0.084 ns) | `archive/top_cs_v3.sv`, `controller_v3.sv` |
-
-### FoM progression (measured runs; 'valid' means timing met)
-| Step | PEs | FoM | Change | Notes |
-|---|---|---|---|---|
-| Stock baseline (retiming on, 2.0 ns) | 16 | 728 | | valid |
-| Retiming off + protected memories + two-step RND, 1.4 ns | 16 | 385 | -47% | valid |
-| + shared rare-operation unit | 16 | 343 | -11% | slack miss under 0.00005 ns |
-| + 86 PEs (3 row groups) | 86 | 217 | -37% | slack miss 0.0003 ns (about 219 at 1.41 ns) |
-| + carry-save accumulator, 1.1 ns | 86 | 144.5 | -33% | slack miss 0.092 ns: not valid; an estimated 160 to 170 if it closes at 1.2 to 1.25 ns |
-| + v3 decode fix, 16 PEs at 1.0 ns (timing met) | 16 | 207.1 | -40% vs the 16-PE shared-unit design (343) | valid |
-| v5 at 86 PEs, 1.1 ns (bottom-up; cluster-local copies of the slot select, unit controls and cs_mode) | 86 | 143.8 | not valid | slack -0.0115 (v3: -0.0425); area 719,561 um2, 386.2 mW; the remaining path is the controller's combinational `pe_inst_valid` (v6 registers it per cluster) |
-| v3 at 86 PEs, 1.2 ns (bottom-up) | 86 | 163.6 | not valid | slack -0.0196; the path is the shared unit's stage A fed by the instruction fields (the other half of what v5 changes) |
-| v6 at 86 PEs, 1.1 ns (bottom-up; + cluster-local registered `pe_inst_valid`) | 86 | **145.6** | **valid** (slack MET) | the first timing-met carry-save result; v5 at 1.15 ns: 152.3 (valid) |
-| v3 at 86 PEs, 1.1 ns / 1.0 ns (bottom-up) | 86 | 145.4 / 128.2 | not valid | slack -0.0425 / -0.0794; both fail on the slot-select fanout into the cluster's resolve stage (v5 targets it); a longer period that closes would give about 154 to 172 (estimate, 1.15 to 1.25 ns) |
-
-Decisions that led here: the model said PE area and clock period were the levers that mattered (FoM goes about as period^1.3 x area x flops), the MAC is 75% of a PE and the rare operations 23%, so sharing the rare operations (clusters of 8) came first; a generated shared multiplier lost to the tool's Booth multipliers (+20% area), clock gating gave nothing, 128 PEs exceeds the area limit; the accumulate adder limited the clock at 1.4 ns, so the accumulator became carry-save (single PE: -7% area, meets 1.0 ns); the first full-design runs showed the limit moved to the instruction decode and fanout (mode, then opcode), hence v2 (one-hot mode, one-hot slot select) and v3 (also registered one-hot operation). Details and evidence: `simd-part3-docs/decision-log.md` and `simd-part3-docs/evidence/` (kept outside this repo).
-
-Cycles with the shared design (sum of the three tests): 16 PEs 29,512; 86 PEs 5,553 (3,131 / 1,595 / 827); 128 PEs 3,710. Cycles scale with the number of row groups, ceil(256 / PE count).
-
-Staff answers (Ed): extra cycles and changed modules/ports are allowed if the testing infrastructure is untouched, all equivalence tests pass and all functionality is implemented and covered; the bottom-up flow may be used (submit all scripts, source and `.log` files; results must be reproducible).
-
-## Open items
-- v3 synthesis at 86 PEs (1.1 and 1.0 ns) and v3 equivalence at 86 PEs; if v3 does not close, the fallback is v2 at 1.25 ns (estimated FoM about 170, 86 PEs). Overnight batch: `synth_full/overnight.sh`.
-- A FoM below 100 looks out of reach with these designs (best case about 125 at 1.0 ns for 86 PEs); remaining small ideas: `EFFORT=area` (about -1%), clusters of 16 PEs (about -2 to -3%), replicated controller outputs (timing), skewed OUT overlap (up to -4%).
-- Bottom-up and carry-save synthesis at 64 and 86 PEs (the flat shared-design run at 86 PEs is done, FoM 216.7); 128 PEs is over the area limit. Choose the final PE count and clock period (a reported run must meet timing; our flat 1.4 ns runs end with a slack miss under 0.001 ns, the bottom-up run met).
-- Final FoM and the per-optimization FoM changes for the report; keep every reported run's `compile.log` and reports.
+## How to run (short)
+- Tests (from `equivalence_testing/`, after installing a design in `unoptimized_verilog/logical/`): `bash run_all_tests.sh 16 86` runs the system tests and the three equivalence tests for each PE count and prints one summary with the cycle counts; `make int8_test PE_COUNT=86` runs one equivalence test; `bash systest.sh <PE count>` only the system tests.
+- Protocol checks (no Verilog tools needed): `python3 unoptimized_verilog/variants_shared/cs_protocol_check.py`, `pcs_protocol_check.py`; regenerate the carry-save RTL with `build_cs.py`.
+- Synthesis: `make launch RUN_NAME=<name> ...` from `unoptimized_verilog/synth_full/` (see its `README.md` for every option); `python3 fom.py runs/<name>` or `bash collect_run.sh <name>` read a finished run; `python3 fom.py --all` ranks all runs.
+- Unit test of the rejected shared-multiplier core: `vcs -sverilog -full64 -timescale=1ns/1ps ../../variants_shared/mac_core.sv tb_mac_core.sv -top tb_mac_core` from `unoptimized_verilog/validation/testbenches/`.

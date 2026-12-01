@@ -67,6 +67,7 @@ bash collect_run.sh <name> [cycle sum]
 ```
 prints in one block: `results.txt`, the cluster slacks and areas, which design the log used (v2 to v6), the snapshot hashes, the elapsed time, the FoM, and the first 60 lines of the critical path. Cycle sums used when none is given: 86 PEs 5,588 and 16 PEs 29,586 (v3 to v6; v2: 5,584 and 29,582).
 FoM = (cycle sum x period)^2.3 x area (um2) x power (mW) x 1e-15, power = switching + leakage (`Total` line: columns internal, switching, leakage in nW, total; leakage nW / 1e6 = mW). A run is valid only if the `slack` line says `MET`.
+`python3 fom.py runs/<name> [--cycles N]` computes the FoM of one run from `results.txt` (and recognizes the design from `compile.log`); `python3 fom.py --all` ranks every run (`--md` prints the table used in `RUNS.md`); `python3 fom.py --area A --power P --period T --cycles C` computes a FoM from explicit numbers.
 Manual equivalent:
 ```
 cat runs/<name>/results.txt
