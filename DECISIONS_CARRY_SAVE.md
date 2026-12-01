@@ -1,4 +1,4 @@
-# Decisions (Part 3)
+# Decisions of the carry-save line (and the integration with the partner's branch)
 
 Why the design looks the way it does, in order. Numbers in parentheses such as `(21)` refer to evidence notes kept with the report materials (one note per measured result); the measured values themselves are in `RESULTS.md` and `unoptimized_verilog/synth_full/RUNS.md`.
 
