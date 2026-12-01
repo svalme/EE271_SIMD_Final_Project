@@ -1,0 +1,108 @@
+// E replaces the six normal B mode/op bits with eleven decisions per PE.
+// Keep the cluster decoder and the individual register banks as separate
+// synthesis boundaries. PE datapath logic remains open to optimization.
+typedef struct packed {
+    logic [2:0] mac_mode, pass_mode;
+    logic mac, clr, hold_s, hold_c, keep_outer;
+} cs_e_control_t;
+
+module cs_e_decode (
+    input logic valid,
+    input logic [2:0] mode_oh, op_oh,
+    output cs_e_control_t decoded
+);
+    wire clr = valid && op_oh[1];
+    wire pass = valid && !op_oh[1] && op_oh[2];
+    wire mac = valid && !op_oh[1] && !op_oh[2] && op_oh[0] && (|mode_oh);
+    assign decoded.mac_mode = {3{mac}} & mode_oh;
+    assign decoded.pass_mode = {3{pass}} & mode_oh;
+    assign decoded.mac = mac;
+    assign decoded.clr = clr;
+    assign decoded.hold_s = !(clr || mac || (pass && (|mode_oh)));
+    // PASS with a reserved mode still clears C in the original PE.
+    assign decoded.hold_c = !(clr || mac || pass);
+    assign decoded.keep_outer = !mode_oh[0];
+endmodule
+
+module cs_e_control_bank (
+    input wire clk, rst_n,
+    input cs_e_control_t d,
+    output cs_e_control_t q
+);
+    // An empty token holds both accumulator vectors.
+    localparam cs_e_control_t HOLD = '{hold_s:1'b1, hold_c:1'b1, default:'0};
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n) q <= HOLD;
+        else        q <= d;
+    end
+endmodule
+
+module pe_nwb_e (
+    input wire clk, rst_n,
+    input cs_e_control_t ctrl,
+    input logic [31:0] vector_input, matrix_input,
+    output logic [31:0] vector_output,
+    output logic [63:0] acc_s_out, acc_c_out,
+    input logic ser_load_out, ser_load_acc,
+    input logic [31:0] ser_res_out,
+    input logic [63:0] ser_res_acc, ser_res_acc_c
+);
+    logic [63:0] acc_s, acc_c;
+    assign acc_s_out = acc_s;
+    assign acc_c_out = acc_c;
+
+@PRODUCTS@
+
+    wire [63:0] t_sum = acc_s ^ acc_c ^ prod;
+    wire [63:0] t_car = (acc_s & acc_c) | (acc_s & prod) | (acc_c & prod);
+    wire [63:0] keep = {15'h7fff, ctrl.keep_outer, 15'h7fff, ctrl.mac_mode[2],
+                        15'h7fff, ctrl.keep_outer, 16'hffff};
+    wire [63:0] car_sh = {t_car[62:0], 1'b0} & keep;
+
+    wire [63:0] pass32 = {{32{vector_input[31]}}, vector_input};
+    wire [63:0] pass16 = {{16{vector_input[31]}}, vector_input[31:16],
+                          {16{vector_input[15]}}, vector_input[15:0]};
+    wire [63:0] pass8 = {{8{vector_input[31]}}, vector_input[31:24],
+                         {8{vector_input[23]}}, vector_input[23:16],
+                         {8{vector_input[15]}}, vector_input[15:8],
+                         {8{vector_input[7]}}, vector_input[7:0]};
+
+    // A rare result is known at this stage only. OUT suppresses all regular
+    // actions, and accumulator write-back wins if both rare strobes assert.
+    wire do_out = ser_load_out && !ser_load_acc;
+    wire regular = !(ser_load_acc || ser_load_out);
+    wire do_mac = regular && ctrl.mac;
+    wire do_clr = regular && ctrl.clr;
+    wire hold_s = !ser_load_acc && (ser_load_out || ctrl.hold_s);
+    wire hold_c = !ser_load_acc && (ser_load_out || ctrl.hold_c);
+    wire [2:0] do_pass = {3{regular}} & ctrl.pass_mode;
+
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            acc_s <= '0;
+            acc_c <= '0;
+            vector_output <= '0;
+        end else begin
+            acc_s <= ({64{ser_load_acc}} & ser_res_acc) |
+                     ({64{hold_s}} & acc_s) |
+                     ({64{do_mac}} & t_sum) |
+                     ({64{do_pass[2]}} & pass32) |
+                     ({64{do_pass[1]}} & pass16) |
+                     ({64{do_pass[0]}} & pass8);
+            acc_c <= ({64{ser_load_acc}} & ser_res_acc_c) |
+                     ({64{hold_c}} & acc_c) |
+                     ({64{do_mac}} & car_sh);
+            vector_output <= ({32{do_out}} & ser_res_out) |
+                             ({32{!(do_out || do_clr)}} & vector_output);
+        end
+    end
+
+`ifdef CS_VERIFY_ASSERTIONS
+    always @(posedge clk) if (rst_n) begin
+        assert ($onehot0(ctrl.mac_mode) && $onehot0(ctrl.pass_mode));
+        assert ($onehot0({ser_load_acc, hold_s, do_mac, do_clr, do_pass}));
+        assert ($onehot0({ser_load_acc, hold_c, do_mac}));
+        assert ($onehot0({do_out, do_clr}));
+    end
+`endif
+endmodule

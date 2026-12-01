@@ -13,3 +13,4 @@ unoptimized_verilog/**/runs/*/*.svf
 unoptimized_verilog/**/runs/*/command.log
 unoptimized_verilog/**/runs/*/filenames.log
 *Zone.Identifier
+unoptimized_verilog/variants_cs/__pycache__/
