@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Install a CS variant on a disposable checkout of nr-dev-v2.
-Adapts the pristine controller from the checkout.
+Adapts the archived pristine controller.
 Fails closed if its expected pipeline structure is missing.
 """
 import argparse
@@ -57,7 +57,7 @@ def main():
     status = subprocess.check_output(['git','status','--porcelain','--','unoptimized_verilog/logical/controller.sv','unoptimized_verilog/logical/top.sv'], cwd=ROOT, text=True)
     if status:
         raise SystemExit('top/controller have local changes; restore the previous test variant first (only in the disposable worktree).')
-    orig = (LOGICAL/'controller.sv').read_text()
+    orig = (HERE/'controller_original.sv').read_text()
     try:
         ctrl = adapt_controller(orig)
     except ValueError as exc:

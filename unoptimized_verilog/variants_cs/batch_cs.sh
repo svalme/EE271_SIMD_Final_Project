@@ -31,7 +31,7 @@ import pathlib, re, sys
 here, batch = map(pathlib.Path, sys.argv[1:3])
 cores = sys.argv[3]
 uv = here.parent
-s = (uv/'synth/dc_synth.tcl').read_text()
+s = (here/'dc_synth_original.tcl').read_text()
 # Keep staff timing constraints. Add only variant preservation and reporting.
 def once(pattern, replacement, txt):
     out, n = re.subn(pattern, replacement, txt, flags=re.M)
@@ -73,6 +73,7 @@ for spec in "${variants[@]}"; do
   sed "s/FreePDK_45nm/$lib/g" "$batch/staff_adapted.tcl" > "$snap/synth/dc_synth.tcl"
   (cd "$snap/synth"; "$vg" --out defines.sv --pe_count "$count")
   printf '%s\n' "CLK_PERIOD=$period" "PE_COUNT=$count" "CORES=$cores" "TARGET_AREA=$area" 'RETIME=0' 'GATE_CLOCK=0' >> "$dir/manifest.txt"
+  cp "$here/dc_synth_original.tcl" "$dir/variant_sources/"
   cp "$here"/cs_{preserve,reports,report_helpers,timing_reports}.tcl "$snap/synth/"
   keep=0
   clusters=0
