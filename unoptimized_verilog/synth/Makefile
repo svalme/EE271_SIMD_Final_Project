@@ -3,7 +3,7 @@ VG ?= ivd-gv
 DC ?= dc_shell-t
 
 PE_COUNT ?= 86
-CLK_PERIOD ?= 0.8
+CLK_PERIOD ?= 0.82
 TARGET_AREA ?= 1000000
 CORES ?= 8
 

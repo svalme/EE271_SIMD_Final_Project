@@ -134,7 +134,7 @@ proc cs_optional_report {path command} {
     set result ""
     set failed [catch {redirect -variable result $command} message]
     set out [open $path w]
-    if {$failed || [regexp {(^|\n)[ \t]*Error:} $result]} {
+    if {$failed || [regexp {(^|\n)[ \t]*[E]rror:} $result]} {
         puts $out "UNAVAILABLE: $command"
         puts $out $message
     }
