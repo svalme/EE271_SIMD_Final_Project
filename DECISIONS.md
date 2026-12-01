@@ -86,3 +86,7 @@ Moving to new hardware instead of period sweeps (the team's call): carry registe
 ## Source commit for the downloaded runs (Mon Nov 30)
 Commit `500a15cefe7c414ddc3b2c7fada117ddeecba057` on `main`: the run folders (results, logs, reports, sources, manifests; build artifacts ignored), the run README and index, designs v4 to v8 in `variants_shared/archive/`, and the scripts (`collect_run.sh`, `run_all_tests.sh`).
 Runs launched with the snapshot Makefile have their exact sources in `runs/<name>/src/`; the earlier runs are identified by the sha256 lines in their manifests.
+
+## Partial carry-save: negative result; merge of the partner's branch (Mon Nov 30)
+v8 (partial carry-save, 16-bit segments): the single PE meets 1.0 and 0.9 ns with 99 flops, but its area is +2.2% and its counted power +14.2% against the carry-save PE, so it was dropped.
+The partner's branch `nr-dev-v2` was merged into `main` (commit `908c934`; our version before the merge is `81c416447f7392f7d7cef5007284c2b6e9f80ff6`, tag `pre-merge-nr-dev-v2`). The partner's variants and tooling (`variants_cs/`) and their `equivalence_testing/Makefile` (a superset of ours) came in; `logical/*`, `synth/*`, the root Makefile and the `synth_pe` flow stay as in `main`, with the partner's versions saved under `variants_cs/nr_main/`. The branch has no synthesis results, so its design is not adopted in `logical/` until it is measured.
