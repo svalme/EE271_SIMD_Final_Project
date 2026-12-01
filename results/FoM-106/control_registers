@@ -1,0 +1,19 @@
+Sequential cells: 17588
+Cluster-local control banks: 11 / 11
+cl[0].u_cluster/local_control.u_control : 30 sequential cells
+cl[10].u_cluster/local_control.u_control : 28 sequential cells
+cl[9].u_cluster/local_control.u_control : 30 sequential cells
+cl[8].u_cluster/local_control.u_control : 30 sequential cells
+cl[7].u_cluster/local_control.u_control : 30 sequential cells
+cl[6].u_cluster/local_control.u_control : 30 sequential cells
+cl[5].u_cluster/local_control.u_control : 30 sequential cells
+cl[4].u_cluster/local_control.u_control : 30 sequential cells
+cl[3].u_cluster/local_control.u_control : 30 sequential cells
+cl[2].u_cluster/local_control.u_control : 30 sequential cells
+cl[1].u_cluster/local_control.u_control : 30 sequential cells
+Cluster-local control replication: YES
+Cluster-local control sequential cells: 328
+Per-PE decoded control banks: 0 / 0
+Per-PE decoded control replication: NOT REQUESTED
+Per-PE decoded control sequential cells: 0
+E cluster decoders: 0 / 0
