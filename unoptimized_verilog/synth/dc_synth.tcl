@@ -102,7 +102,11 @@ foreach {prefix expected} [list pe_nwb_e $EXPECTED_PE_BANKS rare_unit $EXPECTED_
         error "Unexpected $prefix instance count at elaboration (expected $expected)"
     }
 }
+# Initial synthesis
 compile_ultra
+
+# Incremental optimization for timing closure
+compile_ultra -incremental
 
 
 ##########################
