@@ -280,10 +280,14 @@ endmodule
 // E replaces the six normal B mode/op bits with eleven decisions per PE.
 // Keep the cluster decoder and the individual register banks as separate
 // synthesis boundaries. PE datapath logic remains open to optimization.
+// VCS can rescan a library file in the same compilation unit.
+`ifndef EE271_NWB_E_CONTROL_T_DEFINED
+`define EE271_NWB_E_CONTROL_T_DEFINED
 typedef struct packed {
     logic [2:0] mac_mode, pass_mode;
     logic mac, clr, hold_s, hold_c, keep_outer;
 } cs_e_control_t;
+`endif
 
 module cs_e_decode (
     input logic valid,
