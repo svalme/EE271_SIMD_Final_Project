@@ -1,0 +1,61 @@
+ 
+****************************************
+Report : area
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Mon Nov 30 03:38:02 2026
+****************************************
+
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db)
+
+Number of ports:                         6619
+Number of nets:                        102543
+Number of cells:                        83820
+Number of combinational cells:          80760
+Number of sequential cells:              3034
+Number of macros/black boxes:               0
+Number of buf/inv:                       9969
+Number of references:                      53
+
+Combinational area:             120980.258835
+Buf/Inv area:                     5872.482017
+Noncombinational area:           16012.402517
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                136992.661352
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area              Local cell area
+                                  --------------------  ------------------------------- 
+Hierarchical cell                 Absolute     Percent  Combi-       Noncombi-   Black-
+                                  Total        Total    national     national    boxes   Design
+--------------------------------  -----------  -------  -----------  ----------  ------  ------------------
+top                               136992.6614    100.0    1077.0340    947.2260  0.0000  top
+cl[0].u_cluster                    67484.2007     49.3    3139.3320    765.5480  0.0000  pe_cluster_NP8_SW3
+cl[0].u_cluster/pe[0].u_pe          7945.9521      5.8    7100.0720    845.8800  0.0000  pe_lite_cs_7
+cl[0].u_cluster/pe[1].u_pe          7951.2721      5.8    7105.3920    845.8800  0.0000  pe_lite_cs_6
+cl[0].u_cluster/pe[2].u_pe          7947.8141      5.8    7101.9340    845.8800  0.0000  pe_lite_cs_5
+cl[0].u_cluster/pe[3].u_pe          7949.4101      5.8    7103.5300    845.8800  0.0000  pe_lite_cs_4
+cl[0].u_cluster/pe[4].u_pe          7949.9421      5.8    7104.0620    845.8800  0.0000  pe_lite_cs_3
+cl[0].u_cluster/pe[5].u_pe          7946.4841      5.8    7100.6040    845.8800  0.0000  pe_lite_cs_2
+cl[0].u_cluster/pe[6].u_pe          7947.0161      5.8    7101.1361    845.8800  0.0000  pe_lite_cs_1
+cl[0].u_cluster/pe[7].u_pe          7941.4301      5.8    7095.5500    845.8800  0.0000  pe_lite_cs_0
+cl[1].u_cluster                    67484.2007     49.3    3139.3320    765.5480  0.0000  pe_cluster_NP8_SW3
+cl[1].u_cluster/pe[0].u_pe          7945.9521      5.8    7100.0720    845.8800  0.0000  pe_lite_cs_7
+cl[1].u_cluster/pe[1].u_pe          7951.2721      5.8    7105.3920    845.8800  0.0000  pe_lite_cs_6
+cl[1].u_cluster/pe[2].u_pe          7947.8141      5.8    7101.9340    845.8800  0.0000  pe_lite_cs_5
+cl[1].u_cluster/pe[3].u_pe          7949.4101      5.8    7103.5300    845.8800  0.0000  pe_lite_cs_4
+cl[1].u_cluster/pe[4].u_pe          7949.9421      5.8    7104.0620    845.8800  0.0000  pe_lite_cs_3
+cl[1].u_cluster/pe[5].u_pe          7946.4841      5.8    7100.6040    845.8800  0.0000  pe_lite_cs_2
+cl[1].u_cluster/pe[6].u_pe          7947.0161      5.8    7101.1361    845.8800  0.0000  pe_lite_cs_1
+cl[1].u_cluster/pe[7].u_pe          7941.4301      5.8    7095.5500    845.8800  0.0000  pe_lite_cs_0
+--------------------------------  -----------  -------  -----------  ----------  ------  ------------------
+Total                                                   120980.2588  16012.4025  0.0000
+
+1

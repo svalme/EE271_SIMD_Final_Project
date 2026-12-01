@@ -2,7 +2,7 @@
 
 SystemVerilog SIMD accelerator (controller, buffer, processing elements) from Part 2, and the Part 3 work to minimize
 `FoM = (T_int8 + T_int16 + T_int32)^2.3 x Area x Power x 1e-15` (T = cycles x clock period; power = switching + leakage; area < 1,000,000 um2; timing met at the reported period).
-Status as of Nov 30 2026: the shared rare-operation design (`variants_shared/top.sv`) and the carry-save design (`variants_shared/archive/top_cs_v2.sv`, v2) are verified correct in simulation (equivalence tests at 16 and 86 PEs). The best measured full-design FoM is **144.5** (carry-save v2, 86 PEs, 1.1 ns), but that run misses timing by 0.092 ns, so it is not yet a valid result; the best valid (timing-met) measurement so far is the flat shared-unit design at 86 PEs, FoM about 217 (slack miss 0.0003 ns, about 219 at 1.41 ns). v3 (registered one-hot decode, `archive/top_cs_v3.sv`) is written to close the timing miss and is being synthesized (see "Open items").
+Status as of Nov 30 2026: the shared rare-operation design (`variants_shared/top.sv`) and the carry-save designs (v2 to v6 in `variants_shared/archive/`) are verified correct in simulation (system tests and equivalence tests at 16 and 86 PEs). The best **valid** (timing-met) full-design result is **FoM 145.6**: carry-save v6, 86 PEs, 1.1 ns, bottom-up (`full_cs6_bu_86_1p1`); v5 at 1.15 ns gives 152.3 (valid). A partial carry-save accumulator (v8, about 38% fewer flops per PE) is written and awaits its single-PE measurement. How to launch, check and read runs: `unoptimized_verilog/synth_full/README.md`; every kept run with its result: `unoptimized_verilog/synth_full/RUNS.md`.
 
 ## Repository layout
 
@@ -56,10 +56,11 @@ Numbers are from Design Compiler runs with the supplied library at 16 PEs unless
 | Area breakdown | MAC is 75% of a PE; PASS + RND + OUT clamp about 23% | `synth_pe/variants/pe_min_outtrunc.sv`, `pe_rnd2_no*.sv` |
 | Bottom-up synthesis (compile the 8-PE cluster alone, freeze it, compile the top) | at 16 PEs, 1.4 ns: slack met, area 135,874 um2 (+1.9% vs flat), same power (62.3 mW), half the run time (0.5 h vs 1.0 h); cluster 67,026 um2 (8,378 per PE). Needs 86 and 128 PE runs to see whether area per PE stays flat | `BOTTOM_UP=1` |
 | Carry-save accumulator PE (sum and carry registers, no carry-propagate add in the loop), single PE | meets 1.0 ns (slack 0.025) and 0.8 ns (slack 0.0025) with 7,530 / 7,619 um2 vs 8,066 um2 for the current PE at 1.4 ns; flops 96 -> 159; timing the operand paths changes nothing. Model estimate for the full design at 86 PEs: FoM about 108 at 1.0 ns, 81 at 0.8 ns (not measured; the resolve adder, mode-change logic and unit/controller timing at 1.0 ns are not included) | `synth_pe/variants/pe_lite_cs.sv`, `synth_pe/launch_cs.sh`, `variants_shared/top_cs.sv`, `build_cs.py`, `cs_protocol_check.py`, `sys_tests/t5*`, `t6*` |
+| Partial carry-save accumulator (v8): carry registers only at bits 16/32/48 (3 instead of 64 per PE) | written; the protocol check passes (400,000 random instructions); expected -38% flops per PE, about -25% power (model); single-PE measurement pending | `synth_pe/variants/pe_lite_pcs.sv`, `synth_pe/launch_pcs.sh`, `variants_shared/pcs_protocol_check.py`, `archive/top_cs_v8.sv` |
 | Analyzed, not built | central instruction decode (under 1% of a PE), skewed OUT overlap (about 4% at most) | |
 | Carry-save, full design, 16 PEs, bottom-up, 1.0 ns | v1: slack -0.110, v2: slack -0.084 (cluster alone -0.007); area 137,672 um2 (v2), 78.5 mW, flops 3,039; FoM 207.6 (not valid: timing not met) | `full_cs_bu_1p0`, `full_cs3_bu_1p0` |
 | Carry-save v2, 86 PEs, bottom-up, 1.1 ns | area 727,692 um2, 384.2 mW, flops 15,458, cycle sum 5,584 (3,134 / 1,609 / 841): **FoM 144.5**, slack -0.0923 (not valid). Critical path: the opcode/value decode inside the PE (arrives 0.29 ns, decode to 1.16 ns) -> v3 | `full_cs3_bu_86_1p1` |
-| v3: the controller registers one-hot mode and operation decode (PE does no decode) | passes all tests at 16 PEs (+2 cycles in three runs, unexplained); synthesis pending | `archive/top_cs_v3.sv`, `controller_v3.sv` |
+| v3: the controller registers one-hot mode and operation decode (PE does no decode) | passes all tests at 16 PEs (+2 cycles in three runs, unexplained); **16 PEs, 1.0 ns, bottom-up: timing MET (0.0001), area 136,993 um2, 78.7 mW, cycle sum 29,586: FoM 207.1** (v2 missed by 0.084 ns) | `archive/top_cs_v3.sv`, `controller_v3.sv` |
 
 ### FoM progression (measured runs; 'valid' means timing met)
 | Step | PEs | FoM | Change | Notes |
@@ -69,7 +70,11 @@ Numbers are from Design Compiler runs with the supplied library at 16 PEs unless
 | + shared rare-operation unit | 16 | 343 | -11% | slack miss under 0.00005 ns |
 | + 86 PEs (3 row groups) | 86 | 217 | -37% | slack miss 0.0003 ns (about 219 at 1.41 ns) |
 | + carry-save accumulator, 1.1 ns | 86 | 144.5 | -33% | slack miss 0.092 ns: not valid; an estimated 160 to 170 if it closes at 1.2 to 1.25 ns |
-| + v3 decode fix (expected to close 1.1 ns; 1.0 ns would be about 125) | 86 | pending | | estimates only |
+| + v3 decode fix, 16 PEs at 1.0 ns (timing met) | 16 | 207.1 | -40% vs the 16-PE shared-unit design (343) | valid |
+| v5 at 86 PEs, 1.1 ns (bottom-up; cluster-local copies of the slot select, unit controls and cs_mode) | 86 | 143.8 | not valid | slack -0.0115 (v3: -0.0425); area 719,561 um2, 386.2 mW; the remaining path is the controller's combinational `pe_inst_valid` (v6 registers it per cluster) |
+| v3 at 86 PEs, 1.2 ns (bottom-up) | 86 | 163.6 | not valid | slack -0.0196; the path is the shared unit's stage A fed by the instruction fields (the other half of what v5 changes) |
+| v6 at 86 PEs, 1.1 ns (bottom-up; + cluster-local registered `pe_inst_valid`) | 86 | **145.6** | **valid** (slack MET) | the first timing-met carry-save result; v5 at 1.15 ns: 152.3 (valid) |
+| v3 at 86 PEs, 1.1 ns / 1.0 ns (bottom-up) | 86 | 145.4 / 128.2 | not valid | slack -0.0425 / -0.0794; both fail on the slot-select fanout into the cluster's resolve stage (v5 targets it); a longer period that closes would give about 154 to 172 (estimate, 1.15 to 1.25 ns) |
 
 Decisions that led here: the model said PE area and clock period were the levers that mattered (FoM goes about as period^1.3 x area x flops), the MAC is 75% of a PE and the rare operations 23%, so sharing the rare operations (clusters of 8) came first; a generated shared multiplier lost to the tool's Booth multipliers (+20% area), clock gating gave nothing, 128 PEs exceeds the area limit; the accumulate adder limited the clock at 1.4 ns, so the accumulator became carry-save (single PE: -7% area, meets 1.0 ns); the first full-design runs showed the limit moved to the instruction decode and fanout (mode, then opcode), hence v2 (one-hot mode, one-hot slot select) and v3 (also registered one-hot operation). Details and evidence: `simd-part3-docs/decision-log.md` and `simd-part3-docs/evidence/` (kept outside this repo).
 

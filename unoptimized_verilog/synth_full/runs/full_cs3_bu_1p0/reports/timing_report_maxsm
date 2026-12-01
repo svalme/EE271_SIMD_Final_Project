@@ -1,0 +1,64 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Mon Nov 30 00:17:54 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: u_controller/pe_q_valid_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cl[0].u_cluster/pe[0].u_pe/acc_s_reg[7]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  top                1K_hvratio_1_4        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  u_controller/pe_q_valid_reg/CK (DFFS_X2)              0.0000 #   0.0000 r
+  u_controller/pe_q_valid_reg/QN (DFFS_X2)              0.0992     0.0992 r
+  U820/Z (MUX2_X2)                                      0.1392     0.2384 f
+  cl[0].u_cluster/pe_mode_oh[2] (pe_cluster_NP8_SW3)    0.0000     0.2384 f
+  cl[0].u_cluster/pe[0].u_pe/pe_inst_is32 (pe_lite_cs_7)
+                                                        0.0000     0.2384 f
+  cl[0].u_cluster/pe[0].u_pe/U33/ZN (INV_X1)            0.0620     0.3004 r
+  cl[0].u_cluster/pe[0].u_pe/U32/Z (BUF_X4)             0.0924     0.3928 r
+  cl[0].u_cluster/pe[0].u_pe/U384/ZN (INV_X4)           0.1903     0.5831 f
+  cl[0].u_cluster/pe[0].u_pe/U1274/ZN (AOI22_X1)        0.1108     0.6939 r
+  cl[0].u_cluster/pe[0].u_pe/U1279/ZN (OR2_X1)          0.0474     0.7412 r
+  cl[0].u_cluster/pe[0].u_pe/U1280/ZN (INV_X1)          0.0195     0.7608 f
+  cl[0].u_cluster/pe[0].u_pe/U1281/ZN (AND2_X1)         0.0337     0.7944 f
+  cl[0].u_cluster/pe[0].u_pe/U9/ZN (OR3_X1)             0.0836     0.8780 f
+  cl[0].u_cluster/pe[0].u_pe/U1282/ZN (AND2_X1)         0.0355     0.9136 f
+  cl[0].u_cluster/pe[0].u_pe/U8/ZN (OR4_X1)             0.1200     1.0335 f
+  cl[0].u_cluster/pe[0].u_pe/acc_s_reg[7]/D (DFFR_X1)   0.0069     1.0404 f
+  data arrival time                                                1.0404
+
+  clock clk (rise edge)                                 1.0000     1.0000
+  clock network delay (ideal)                           0.0000     1.0000
+  cl[0].u_cluster/pe[0].u_pe/acc_s_reg[7]/CK (DFFR_X1)
+                                                        0.0000     1.0000 r
+  library setup time                                   -0.0440     0.9560
+  data required time                                               0.9560
+  --------------------------------------------------------------------------
+  data required time                                               0.9560
+  data arrival time                                               -1.0404
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                -0.0844
+
+
+1

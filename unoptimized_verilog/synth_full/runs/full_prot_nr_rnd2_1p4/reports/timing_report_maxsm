@@ -1,0 +1,71 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Sat Nov 28 13:48:22 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: pe_array[11].u_pe/accumulator_reg[48]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: pe_array[11].u_pe/accumulator_reg[63]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  top                1K_hvratio_1_4        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  pe_array[11].u_pe/accumulator_reg[48]/CK (DFFR_X1)    0.0000 #   0.0000 r
+  pe_array[11].u_pe/accumulator_reg[48]/Q (DFFR_X1)     0.1776     0.1776 r
+  U56623/CO (FA_X1)                                     0.1242     0.3019 r
+  U56647/S (FA_X1)                                      0.1106     0.4124 f
+  U56653/CO (FA_X1)                                     0.0881     0.5006 f
+  U56656/CO (FA_X1)                                     0.0905     0.5910 f
+  U56692/S (FA_X1)                                      0.1243     0.7153 f
+  U56823/ZN (NAND2_X1)                                  0.0402     0.7555 r
+  U56824/ZN (INV_X1)                                    0.0238     0.7793 f
+  U56827/ZN (AOI21_X1)                                  0.0410     0.8203 r
+  U56828/ZN (OAI21_X1)                                  0.0339     0.8543 f
+  U1556/ZN (AOI21_X1)                                   0.0655     0.9198 r
+  U56847/ZN (OAI21_X1)                                  0.0385     0.9582 f
+  U56850/ZN (AOI21_X1)                                  0.0534     1.0116 r
+  U56852/ZN (OAI21_X1)                                  0.0324     1.0440 f
+  U56853/ZN (AOI21_X1)                                  0.0679     1.1119 r
+  U6029/ZN (OAI21_X1)                                   0.0409     1.1528 f
+  U6451/ZN (NAND2_X1)                                   0.0318     1.1846 r
+  U6454/ZN (NAND3_X1)                                   0.0353     1.2199 f
+  U6884/ZN (INV_X1)                                     0.0289     1.2487 r
+  U2577/ZN (NAND2_X1)                                   0.0233     1.2721 f
+  U2576/ZN (NAND2_X1)                                   0.0258     1.2979 r
+  U56856/ZN (NAND2_X1)                                  0.0235     1.3214 f
+  U9491/ZN (NAND4_X1)                                   0.0375     1.3589 r
+  pe_array[11].u_pe/accumulator_reg[63]/D (DFFR_X2)     0.0072     1.3661 r
+  data arrival time                                                1.3661
+
+  clock clk (rise edge)                                 1.4000     1.4000
+  clock network delay (ideal)                           0.0000     1.4000
+  pe_array[11].u_pe/accumulator_reg[63]/CK (DFFR_X2)    0.0000     1.4000 r
+  library setup time                                   -0.0339     1.3661
+  data required time                                               1.3661
+  --------------------------------------------------------------------------
+  data required time                                               1.3661
+  data arrival time                                               -1.3661
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.0000
+
+
+1

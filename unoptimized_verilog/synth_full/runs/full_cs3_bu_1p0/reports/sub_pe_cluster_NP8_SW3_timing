@@ -1,0 +1,63 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : pe_cluster_NP8_SW3
+Version: S-2021.06-SP5-4
+Date   : Mon Nov 30 00:11:27 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: ser_sel[6] (input port clocked by clk)
+  Endpoint: u_unit/s0_acc_reg[47]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_cluster_NP8_SW3 1K_hvratio_1_4        NangateOpenCellLibrary
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                  0.0000     0.0000
+  clock network delay (ideal)            0.0000     0.0000
+  input external delay                   0.1500     0.1500 f
+  ser_sel[6] (in)                        0.0078     0.1578 f
+  U825/ZN (INV_X1)                       0.0382     0.1960 r
+  U820/ZN (INV_X1)                       0.0604     0.2564 f
+  U1887/ZN (AOI22_X1)                    0.0820     0.3384 r
+  U1888/ZN (NAND4_X1)                    0.0615     0.3998 f
+  U694/ZN (NOR2_X2)                      0.0682     0.4680 r
+  U1912/ZN (OAI21_X1)                    0.0326     0.5007 f
+  U1913/ZN (AOI21_X1)                    0.0599     0.5606 r
+  U1967/ZN (OAI21_X1)                    0.0370     0.5975 f
+  U1983/ZN (AOI21_X1)                    0.0646     0.6622 r
+  U794/ZN (OAI21_X1)                     0.0395     0.7016 f
+  U986/ZN (AOI21_X1)                     0.0491     0.7507 r
+  U1026/ZN (OAI21_X1)                    0.0353     0.7861 f
+  U1025/ZN (AOI21_X1)                    0.0564     0.8425 r
+  U3308/ZN (XNOR2_X1)                    0.0664     0.9089 r
+  U3309/ZN (XNOR2_X1)                    0.0566     0.9654 r
+  u_unit/s0_acc_reg[47]/D (DFFR_X2)      0.0072     0.9727 r
+  data arrival time                                 0.9727
+
+  clock clk (rise edge)                  1.0000     1.0000
+  clock network delay (ideal)            0.0000     1.0000
+  u_unit/s0_acc_reg[47]/CK (DFFR_X2)     0.0000     1.0000 r
+  library setup time                    -0.0347     0.9653
+  data required time                                0.9653
+  -----------------------------------------------------------
+  data required time                                0.9653
+  data arrival time                                -0.9727
+  -----------------------------------------------------------
+  slack (VIOLATED)                                 -0.0074
+
+
+1

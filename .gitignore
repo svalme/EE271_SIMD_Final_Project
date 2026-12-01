@@ -4,3 +4,12 @@ ee271-conda-env-p2/
 __pycache__/
 equivalence_testing/Makefile.orig
 equivalence_testing/systest_work/
+
+# synthesis run folders: keep results, logs, reports, sources and manifests; skip build artifacts and download junk
+unoptimized_verilog/**/runs/*/netlist/
+unoptimized_verilog/**/runs/*/FreePDK_45nm/
+unoptimized_verilog/**/runs/*/alib-*/
+unoptimized_verilog/**/runs/*/*.svf
+unoptimized_verilog/**/runs/*/command.log
+unoptimized_verilog/**/runs/*/filenames.log
+*Zone.Identifier

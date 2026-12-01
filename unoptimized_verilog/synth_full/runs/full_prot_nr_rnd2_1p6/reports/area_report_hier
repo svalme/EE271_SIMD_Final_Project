@@ -1,0 +1,43 @@
+ 
+****************************************
+Report : area
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Sat Nov 28 13:46:07 2026
+****************************************
+
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db)
+
+Number of ports:                            9
+Number of nets:                        108587
+Number of cells:                        94494
+Number of combinational cells:          92671
+Number of sequential cells:              1820
+Number of macros/black boxes:               0
+Number of buf/inv:                      10344
+Number of references:                      64
+
+Combinational area:             144832.744447
+Buf/Inv area:                     6128.640022
+Noncombinational area:            9605.792315
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                154438.536762
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area             Local cell area
+                                  --------------------  ------------------------------ 
+Hierarchical cell                 Absolute     Percent  Combi-       Noncombi-  Black-
+                                  Total        Total    national     national   boxes   Design
+--------------------------------  -----------  -------  -----------  ---------  ------  ---------
+top                               154438.5368    100.0  144832.7444  9605.7923  0.0000  top
+--------------------------------  -----------  -------  -----------  ---------  ------  ---------
+Total                                                   144832.7444  9605.7923  0.0000
+
+1

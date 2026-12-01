@@ -1,0 +1,62 @@
+Warning: Design 'pe_cluster_NP6_SW3' has '2' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : pe_cluster_NP6_SW3
+Version: S-2021.06-SP5-4
+Date   : Mon Nov 30 02:02:08 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: pe_mode_oh[2]
+              (input port clocked by clk)
+  Endpoint: pe[0].u_pe/acc_s_reg[30]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_cluster_NP6_SW3 1K_hvratio_1_4        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  input external delay                                  0.1650     0.1650 f
+  pe_mode_oh[2] (in)                                    0.0191     0.1841 f
+  pe[0].u_pe/pe_inst_is32 (pe_lite_cs_13)               0.0000     0.1841 f
+  pe[0].u_pe/U268/ZN (INV_X1)                           0.0404     0.2245 r
+  pe[0].u_pe/U26/Z (BUF_X1)                             0.0965     0.3210 r
+  pe[0].u_pe/U47/ZN (NAND2_X2)                          0.1460     0.4670 f
+  pe[0].u_pe/U4/ZN (INV_X1)                             0.1795     0.6466 r
+  pe[0].u_pe/U2266/ZN (OAI21_X1)                        0.0762     0.7227 f
+  pe[0].u_pe/U2267/ZN (AOI21_X1)                        0.0628     0.7856 r
+  pe[0].u_pe/U2271/ZN (AOI211_X1)                       0.0373     0.8229 f
+  pe[0].u_pe/U3428/ZN (XNOR2_X1)                        0.0705     0.8934 f
+  pe[0].u_pe/U3429/ZN (XNOR2_X1)                        0.0625     0.9559 f
+  pe[0].u_pe/U3430/ZN (AOI22_X1)                        0.0594     1.0153 r
+  pe[0].u_pe/U3431/ZN (NAND3_X1)                        0.0341     1.0494 f
+  pe[0].u_pe/acc_s_reg[30]/D (DFFR_X1)                  0.0069     1.0563 f
+  data arrival time                                                1.0563
+
+  clock clk (rise edge)                                 1.1000     1.1000
+  clock network delay (ideal)                           0.0000     1.1000
+  pe[0].u_pe/acc_s_reg[30]/CK (DFFR_X1)                 0.0000     1.1000 r
+  library setup time                                   -0.0432     1.0568
+  data required time                                               1.0568
+  --------------------------------------------------------------------------
+  data required time                                               1.0568
+  data arrival time                                               -1.0563
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.0005
+
+
+1

@@ -1,0 +1,693 @@
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+              Version S-2021.06-SP5-4 for linux64 - Aug 05, 2022 
+
+                    Copyright (c) 1988 - 2022 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+remove_design -all
+1
+define_design_lib FreePDK_45nm -path "FreePDK_45nm"
+1
+set_host_options -max_cores 16
+Warning: You requested 16 cores. However, load on host caddy13.stanford.edu is 8.69. Tool will ignore the request and use 8 cores. (UIO-231)
+1
+set SYN  /cad/synopsys/syn/M-2016.12-SP2/libraries/syn/
+/cad/synopsys/syn/M-2016.12-SP2/libraries/syn/
+set dw_lib     $SYN
+/cad/synopsys/syn/M-2016.12-SP2/libraries/syn/
+set target_lib $LIB_DIR
+/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/
+set sym_lib    $LIB_DIR
+/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/
+set link_library [list NangateOpenCellLibrary.db dw_foundation.sldb]
+NangateOpenCellLibrary.db dw_foundation.sldb
+set target_library [list NangateOpenCellLibrary.db]
+NangateOpenCellLibrary.db
+set synthetic_library [list dw_foundation.sldb]
+dw_foundation.sldb
+set search_path [list ./ $dw_lib $target_lib $sym_lib]
+./ /cad/synopsys/syn/M-2016.12-SP2/libraries/syn/ /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/ /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/
+set file_list [list \
+    ./defines.sv \
+    ${LOGICAL_DIR}/buffer.sv \
+    ${LOGICAL_DIR}/controller.sv \
+    ${LOGICAL_DIR}/instruction_memory.sv \
+    ${PE_FILE} \
+    ${LOGICAL_DIR}/top.sv \
+    ${ARRAY_MACRO} \
+]
+./defines.sv /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/buffer.sv /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/controller.sv /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/instruction_memory.sv /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/macros/array.sv
+analyze -library FreePDK_45nm -format sverilog $file_list
+Running PRESTO HDLC
+Compiling source file ./defines.sv
+Compiling source file /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/buffer.sv
+Opening include file defines.sv
+Compiling source file /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/controller.sv
+Opening include file defines.sv
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/controller.sv:22: Using default enum base size of 32. (VER-533)
+Compiling source file /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/instruction_memory.sv
+Compiling source file /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv
+Opening include file defines.sv
+Compiling source file /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv
+Opening include file defines.sv
+Compiling source file /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/macros/array.sv
+Presto compilation completed successfully.
+Loading db file '/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db'
+Information: Using CCS timing libraries. (TIM-024)
+Loading db file '/cad/synopsys/syn/S-2021.06-SP5-4/libraries/syn/dw_foundation.sldb'
+1
+elaborate ${DESIGN_TARGET} -architecture verilog -library FreePDK_45nm
+Loading db file '/cad/synopsys/syn/S-2021.06-SP5-4/libraries/syn/gtech.db'
+Loading db file '/cad/synopsys/syn/S-2021.06-SP5-4/libraries/syn/standard.sldb'
+  Loading link library 'NangateOpenCellLibrary'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully. (top)
+Elaborated 1 design.
+Current design is now 'top'.
+Information: Building the design 'instruction_memory'. (HDL-193)
+
+Inferred memory devices in process
+	in routine instruction_memory line 39 in file
+		'/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/instruction_memory.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+| program_counter_reg | Flip-flop |   7   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (instruction_memory)
+Information: Building the design 'controller'. (HDL-193)
+
+Statistics for case statements in always block at line 48 in file
+	'/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/controller.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            66            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine controller line 48 in file
+		'/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/controller.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   buf_q_valid_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|      state_reg      | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     lat_buf_reg     | Flip-flop |  36   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     lat_pe_reg      | Flip-flop |   9   |  Y  | N  | Y  | N  | N  | N  | N  |
+|  lat_mema_inc_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|  lat_memb_inc_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|       cnt_reg       | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      pe_q_reg       | Flip-flop |   9   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   pe_q_valid_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|      buf_q_reg      | Flip-flop |  36   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (controller)
+Information: Building the design 'buffer'. (HDL-193)
+
+Inferred memory devices in process
+	in routine buffer line 25 in file
+		'/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/buffer.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     mode_q_reg      | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+|  memb_offset_q_reg  | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (buffer)
+Information: Building the design 'processing_element'. (HDL-193)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:32: signed to unsigned conversion occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:55: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:59: signed to unsigned conversion occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:61: signed to unsigned conversion occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:63: signed to unsigned conversion occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:65: signed to unsigned conversion occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:67: signed to unsigned conversion occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:69: signed to unsigned conversion occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:122: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:135: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:136: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:138: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:139: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:140: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:141: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:149: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:150: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:152: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:153: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:154: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:155: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:164: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:166: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:173: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:175: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:181: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:183: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:190: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:192: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:198: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:200: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:206: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:208: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:214: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:216: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:223: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:170: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:172: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:178: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:180: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:187: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:189: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:195: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:197: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:203: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:205: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:211: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:213: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv:170: signed to unsigned part selection occurs. (VER-318)
+
+Inferred memory devices in process
+	in routine processing_element line 112 in file
+		'/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_pe/variants/pe_rnd2.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   rnd_mode_q_reg    | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   accumulator_reg   | Flip-flop |  64   |  Y  | N  | Y  | N  | N  | N  | N  |
+|  vector_output_reg  | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      rnd_b_reg      | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    rnd_inc_q_reg    | Flip-flop |   4   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (processing_element)
+Information: Building the design 'array' instantiated from design 'instruction_memory' with
+	the parameters "DW=63,NW=128,AW=7". (HDL-193)
+Presto compilation completed successfully. (array_DW63_NW128_AW7)
+Information: Building the design 'vector_decoder'. (HDL-193)
+
+Statistics for case statements in always block at line 95 in file
+	'./defines.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            96            |     no/auto      |
+|            99            |    auto/auto     |
+|           108            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine vector_decoder line 95 in file
+		'./defines.sv'.
+===========================================================================
+|    Register Name    | Type  | Width | Bus | MB | AR | AS | SR | SS | ST |
+===========================================================================
+|   data_to_pe_reg    | Latch |  32   |  Y  | N  | N  | N  | -  | -  | -  |
+|   addr_to_mem_reg   | Latch |  14   |  Y  | N  | N  | N  | -  | -  | -  |
+===========================================================================
+Warning:  ./defines.sv:95: Netlist for always_comb block contains a latch. (ELAB-974)
+Presto compilation completed successfully. (vector_decoder)
+Information: Building the design 'array' instantiated from design 'buffer' with
+	the parameters "DW=512,NW=65536,AW=16". (HDL-193)
+Presto compilation completed successfully. (array_DW512_NW65536_AW16)
+Information: Building the design 'array' instantiated from design 'buffer' with
+	the parameters "DW=32,NW=16384,AW=14". (HDL-193)
+Presto compilation completed successfully. (array_DW32_NW16384_AW14)
+Information: Building the design 'array' instantiated from design 'buffer' with
+	the parameters "DW=512,NW=65536,AW=16,INITIALIZE_MEMORY=1". (HDL-193)
+Presto compilation completed successfully. (array_DW512_NW65536_AW16_INITIALIZE_MEMORY1)
+1
+link
+
+  Linking design 'top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  NangateOpenCellLibrary (library) /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db
+  dw_foundation.sldb (library) /cad/synopsys/syn/S-2021.06-SP5-4/libraries/syn/dw_foundation.sldb
+
+1
+set CLK  "clk"
+clk
+set RST  "rst_n"
+rst_n
+create_clock $CLK -period $CLK_PERIOD
+1
+set_wire_load_model -name 1K_hvratio_1_4
+1
+set_wire_load_mode top
+1
+set_max_fanout 4.0 [get_ports "*" -filter {@port_direction != out}]
+1
+set all_inputs_wo_rst_clk [remove_from_collection [remove_from_collection [all_inputs] [get_port $CLK]] [get_port $RST]]
+{instruction_count[6] instruction_count[5] instruction_count[4] instruction_count[3] instruction_count[2] instruction_count[1] instruction_count[0]}
+set_input_delay -clock $CLK [ expr $CLK_PERIOD*3/4 ] $all_inputs_wo_rst_clk
+1
+set_driving_cell -lib_cell "INV_X1" -pin "ZN" [ get_ports "*" -filter {@port_direction == in} ]
+Warning: Design rule attributes from the driving cell will be set on the port 'instruction_count[6]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'instruction_count[5]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'instruction_count[4]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'instruction_count[3]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'instruction_count[2]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'instruction_count[1]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'instruction_count[0]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'clk'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'rst_n'. (UID-401)
+1
+set_input_delay -clock $CLK 0 instruction_count
+1
+set_max_area $TARGET_AREA
+1
+remove_driving_cell $RST
+1
+set_drive 0 $RST
+1
+set_dont_touch_network $RST
+1
+set opts "-timing_high_effort_script"
+-timing_high_effort_script
+if {$RETIME == 1} {
+    set_optimize_registers true -design ${DESIGN_TARGET}
+    lappend opts "-retime"
+}
+-timing_high_effort_script -retime
+if {$GATE_CLOCK == 1} {
+    lappend opts "-gate_clock"
+}
+eval compile_ultra $opts
+Warning: The -timing_high_effort_script option is ignored.  (OPT-1342)
+Information: Performing power optimization. (PWR-850)
+Analyzing: "/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db"
+Library analysis succeeded.
+Information: Running optimization using a maximum of 8 cores. (OPT-1500)
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | S-2021.06-DWBB_202106.5 |     *     |
+| Licensed DW Building Blocks        | S-2021.06-DWBB_202106.5 |     *     |
+============================================================================
+
+============================================================================
+| Flow Information                                                         |
+----------------------------------------------------------------------------
+| Flow         | Design Compiler WLM                                       |
+============================================================================
+| Design Information                                      | Value          |
+============================================================================
+| Number of Scenarios                                     | 0              |
+| Leaf Cell Count                                         | 23147          |
+| Number of User Hierarchies                              | 21             |
+| Sequential Cell Count                                   | 1907           |
+| Macro Count                                             | 0              |
+| Number of Power Domains                                 | 0              |
+| Design with UPF Data                                    | false          |
+============================================================================
+Information: Sequential output inversion is enabled.  SVF file must be used for formal verification. (OPT-1208)
+Information: Retiming is enabled. SVF file must be used for formal verification. (OPT-1210)
+
+Information: There are 74 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+Information: Uniquified 16 instances of design 'processing_element'. (OPT-1056)
+Information: Uniquified 2 instances of design 'vector_decoder'. (OPT-1056)
+  Simplifying Design 'top'
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[0]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[1]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[2]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[3]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[4]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[5]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[6]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[7]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[8]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[9]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[10]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[11]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[12]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[13]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[0]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[1]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[2]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[3]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[4]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[5]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[6]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[7]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[8]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[9]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[10]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[11]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[12]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[13]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[14]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[15]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[16]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[17]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[18]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[19]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[20]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[21]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[22]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[23]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[24]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[25]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[26]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[27]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[28]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[29]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[30]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[31]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[2]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[3]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[4]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[5]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[6]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[7]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[8]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[9]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[10]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[11]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[12]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[13]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[14]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[15]' will be removed. (OPT-1207)
+
+Loaded alib file './alib-52/NangateOpenCellLibrary.db.alib'
+  Building model 'DW01_NAND2'
+Information: Ungrouping hierarchy u_instruction_memory before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy u_controller before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy u_buffer before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy u_buffer/u_vector_addr_decoder before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy u_buffer/u_vector_data_decoder before Pass 1 (OPT-776)
+Information: Ungrouping 5 of 22 hierarchies before Pass 1 (OPT-775)
+Information: State dependent leakage is now switched from on to off.
+
+  Beginning Pass 1 Mapping
+  ------------------------
+..
+  Processing 'processing_element_0'
+ Implement Synthetic for 'processing_element_0'.
+Information: Added key list 'DesignWare' to design 'processing_element_0'. (DDB-72)
+  Processing 'processing_element_1'
+ Implement Synthetic for 'processing_element_1'.
+Information: Added key list 'DesignWare' to design 'processing_element_1'. (DDB-72)
+  Processing 'processing_element_2'
+ Implement Synthetic for 'processing_element_2'.
+Information: Added key list 'DesignWare' to design 'processing_element_2'. (DDB-72)
+  Processing 'processing_element_3'
+ Implement Synthetic for 'processing_element_3'.
+Information: Added key list 'DesignWare' to design 'processing_element_3'. (DDB-72)
+  Processing 'processing_element_4'
+ Implement Synthetic for 'processing_element_4'.
+Information: Added key list 'DesignWare' to design 'processing_element_4'. (DDB-72)
+  Processing 'processing_element_5'
+ Implement Synthetic for 'processing_element_5'.
+Information: Added key list 'DesignWare' to design 'processing_element_5'. (DDB-72)
+  Processing 'processing_element_6'
+ Implement Synthetic for 'processing_element_6'.
+Information: Added key list 'DesignWare' to design 'processing_element_6'. (DDB-72)
+  Processing 'processing_element_7'
+ Implement Synthetic for 'processing_element_7'.
+Information: Added key list 'DesignWare' to design 'processing_element_7'. (DDB-72)
+  Processing 'processing_element_8'
+ Implement Synthetic for 'processing_element_8'.
+Information: Added key list 'DesignWare' to design 'processing_element_8'. (DDB-72)
+  Processing 'processing_element_9'
+ Implement Synthetic for 'processing_element_9'.
+Information: Added key list 'DesignWare' to design 'processing_element_9'. (DDB-72)
+  Processing 'processing_element_10'
+ Implement Synthetic for 'processing_element_10'.
+Information: Added key list 'DesignWare' to design 'processing_element_10'. (DDB-72)
+  Processing 'processing_element_11'
+ Implement Synthetic for 'processing_element_11'.
+Information: Added key list 'DesignWare' to design 'processing_element_11'. (DDB-72)
+  Processing 'processing_element_12'
+ Implement Synthetic for 'processing_element_12'.
+Information: Added key list 'DesignWare' to design 'processing_element_12'. (DDB-72)
+  Processing 'processing_element_13'
+ Implement Synthetic for 'processing_element_13'.
+Information: Added key list 'DesignWare' to design 'processing_element_13'. (DDB-72)
+  Processing 'processing_element_14'
+ Implement Synthetic for 'processing_element_14'.
+Information: Added key list 'DesignWare' to design 'processing_element_14'. (DDB-72)
+  Processing 'processing_element_15'
+ Implement Synthetic for 'processing_element_15'.
+Information: Added key list 'DesignWare' to design 'processing_element_15'. (DDB-72)
+  Processing 'top'
+Information: The register 'u_controller/state_reg[1]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[2]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[3]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[4]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[5]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[6]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[7]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[8]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[9]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[10]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[11]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[12]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[13]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[14]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[15]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[16]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[17]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[18]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[19]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[20]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[21]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[22]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[23]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[24]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[25]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[26]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[27]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[28]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[29]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[30]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[31]' is a constant and will be removed. (OPT-1206)
+ Implement Synthetic for 'top'.
+Information: Added key list 'DesignWare' to design 'top'. (DDB-72)
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Mapping Optimizations  (Ultra High effort)
+  -------------------------------
+Information: Ungrouping hierarchy pe_array[0].u_pe 'processing_element_15' #insts = 1173. (OPT-777)
+Information: Ungrouping hierarchy pe_array[1].u_pe 'processing_element_14' #insts = 1173. (OPT-777)
+Information: Ungrouping hierarchy pe_array[2].u_pe 'processing_element_13' #insts = 1173. (OPT-777)
+Information: Ungrouping hierarchy pe_array[3].u_pe 'processing_element_12' #insts = 1173. (OPT-777)
+Information: Ungrouping hierarchy pe_array[4].u_pe 'processing_element_11' #insts = 1173. (OPT-777)
+Information: Ungrouping hierarchy pe_array[5].u_pe 'processing_element_10' #insts = 1173. (OPT-777)
+Information: Ungrouping hierarchy pe_array[6].u_pe 'processing_element_9' #insts = 1173. (OPT-777)
+Information: Ungrouping hierarchy pe_array[7].u_pe 'processing_element_8' #insts = 1173. (OPT-777)
+Information: Ungrouping hierarchy pe_array[8].u_pe 'processing_element_7' #insts = 1173. (OPT-777)
+Information: Ungrouping hierarchy pe_array[9].u_pe 'processing_element_6' #insts = 1173. (OPT-777)
+Information: Ungrouping hierarchy pe_array[10].u_pe 'processing_element_5' #insts = 1173. (OPT-777)
+Information: Ungrouping hierarchy pe_array[11].u_pe 'processing_element_4' #insts = 1173. (OPT-777)
+Information: Ungrouping hierarchy pe_array[12].u_pe 'processing_element_3' #insts = 1173. (OPT-777)
+Information: Ungrouping hierarchy pe_array[13].u_pe 'processing_element_2' #insts = 1173. (OPT-777)
+Information: Ungrouping hierarchy pe_array[14].u_pe 'processing_element_1' #insts = 1173. (OPT-777)
+Information: Ungrouping hierarchy pe_array[15].u_pe 'processing_element_0' #insts = 1173. (OPT-777)
+Information: Checking pipeline property of design top. (RTDC-137)
+Information: Pipeline detection aborted. Reason: cell pe_array[15].u_pe/accumulator_reg[63] is on a feedback loop. (RTDC-138)
+Information: Aborted pipeline detection on design top. (RTDC-140)
+  Mapping Optimization (Phase 1)
+Information: Checkpoint guidance is generated in the .svf file. (INFO-122)
+Warning: Retiming is likely to run for an extended
+	period of time due to the large design size. (RTDC-135)
+  Retiming top (top)
+Warning: A black box cell u_buffer/u_matrix_mem is 	found on the clock tree.  (RTDC-103)
+Warning: A black box cell u_buffer/u_vector_mem is 	found on the clock tree.  (RTDC-103)
+Warning: A black box cell u_instruction_memory/u_instruction_memory is 	found on the clock tree.  (RTDC-103)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[31]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[30]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[29]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[28]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[27]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[26]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[25]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[24]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[23]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[22]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[21]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[20]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[19]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[18]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[17]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[16]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[15]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[14]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[13]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[12]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[11]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[10]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[9]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[8]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[7]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[6]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[5]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[4]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[3]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[2]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[1]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_data_decoder/data_to_pe_reg[0]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_addr_decoder/addr_to_mem_reg[13]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_addr_decoder/addr_to_mem_reg[12]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_addr_decoder/addr_to_mem_reg[11]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_addr_decoder/addr_to_mem_reg[10]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_addr_decoder/addr_to_mem_reg[9]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_addr_decoder/addr_to_mem_reg[8]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_addr_decoder/addr_to_mem_reg[7]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_addr_decoder/addr_to_mem_reg[6]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_addr_decoder/addr_to_mem_reg[5]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_addr_decoder/addr_to_mem_reg[4]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_addr_decoder/addr_to_mem_reg[3]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_addr_decoder/addr_to_mem_reg[2]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_addr_decoder/addr_to_mem_reg[1]'. (RTDC-5)
+Warning: No clock net driving clock pin of cell 'u_buffer/u_vector_addr_decoder/addr_to_mem_reg[0]'. (RTDC-5)
+  Preferred flip-flop is DFFS_X1 with setup = 0.04
+
+Warning: Cell 'u_buffer/u_matrix_mem' has no timing information. Treating it 
+	like an external module. (RTDC-32)
+Warning: Cell 'u_buffer/u_vector_mem' has no timing information. Treating it 
+	like an external module. (RTDC-32)
+Warning: Cell 'u_instruction_memory/u_instruction_memory' has no timing information. Treating it 
+	like an external module. (RTDC-32)
+Warning: The following cells only drive
+	asynchronous pins of sequential cells which have no
+	timing constraint. Therefore retiming will not optimize
+	delay through them:
+	pe_array[0].u_pe/U339 (INV_X1)
+	pe_array[1].u_pe/U339 (INV_X1)
+	pe_array[2].u_pe/U339 (INV_X1)
+	pe_array[3].u_pe/U339 (INV_X1)
+	pe_array[4].u_pe/U339 (INV_X1)
+	pe_array[5].u_pe/U339 (INV_X1)
+	pe_array[6].u_pe/U339 (INV_X1)
+	pe_array[7].u_pe/U339 (INV_X1)
+	pe_array[8].u_pe/U339 (INV_X1)
+	pe_array[9].u_pe/U339 (INV_X1)
+	pe_array[10].u_pe/U339 (INV_X1)
+	pe_array[11].u_pe/U339 (INV_X1)
+	pe_array[12].u_pe/U339 (INV_X1)
+	pe_array[13].u_pe/U339 (INV_X1)
+	pe_array[14].u_pe/U339 (INV_X1)
+	pe_array[15].u_pe/U339 (INV_X1)
+
+ (RTDC-115)
+
+  Retiming base-clock clk, rising edge.
+  Beginning minimum period retiming ...
+  ... minimum period retiming done.
+  Beginning minimum area retiming step 1 ...
+  ... minimum area retiming step 1 done.
+  Beginning minimum area retiming step 2 ...
+  5% 10% 15% 20% 25% 30% 35% 40% 45% 50% 55% 60% 65% 70% 75% 80% 85% 90% 95% 100% 
+  ... minimum area retiming step 2 done.
+  Beginning minimum area retiming step 3 ...
+  10% 20% 30% 40% 50% 60% 70% 80% 90% ... 100% 
+  ... minimum area retiming step 3 done.
+  Beginning final register move ...
+  ... final register move done.
+  Lower bound estimate = 1.66
+  Critical path length = 1.66
+  Clock correction = 0.13 (clock-to-Q delay = 0.09, setup = 0.04, uncertainty = 0.00)
+  Mapping Optimization (Phase 2)
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    6:01:08  348502.8      0.41     656.9   12241.0 clk_r_REG987_S1/D         11891205.0000
+    6:01:08  348502.8      0.41     656.9   12241.0 clk_r_REG987_S1/D         11891205.0000
+    6:14:26  347513.8      0.38     565.7   12241.0 clk_r_REG1874_S1/D        11852664.0000
+    6:24:28  346894.6      0.36     540.8   12196.7 clk_r_REG1993_S1/D        11828115.0000
+    6:31:57  346546.9      0.34     518.2   12233.5 clk_r_REG769_S1/D         11815207.0000
+    6:40:09  346337.6      0.34     507.3   12277.9 clk_r_REG1633_S1/D        11806672.0000
+    6:48:09  345967.1      0.32     493.2   12322.3 clk_r_REG709_S1/D         11791882.0000
+    6:53:41  345734.3      0.32     480.7   12322.3 clk_r_REG907_S1/D         11781578.0000
+    6:58:30  345471.5      0.31     472.6   12260.5 clk_r_REG1423_S1/D        11770374.0000
+    7:02:29  345375.2      0.30     465.5   12293.7 clk_r_REG32_S1/D          11766482.0000
+    7:09:22  345117.7      0.30     459.7   12293.7 clk_r_REG1081_S1/D        11756716.0000
+    7:12:05  345094.6      0.30     458.2   12293.7                           11755899.0000
+    7:12:25  342568.4      6.80    6539.6   25358.6                           11678606.0000
+
+  Beginning Constant Register Removal
+  -----------------------------------
+    7:17:33  350941.8      6.36    6597.2   12818.6                           12134299.0000
+    7:17:42  350930.3      6.35    6521.7   12851.2                           12134014.0000
+
+  Beginning Global Optimizations
+  ------------------------------
+  Numerical Synthesis (Phase 1)
+  Numerical Synthesis (Phase 2)
+  Global Optimization (Phase 1)
+  Global Optimization (Phase 2)
+  Global Optimization (Phase 3)
+  Global Optimization (Phase 4)
+  Global Optimization (Phase 5)
+  Global Optimization (Phase 6)
+  Global Optimization (Phase 7)
+  Global Optimization (Phase 8)
+  Global Optimization (Phase 9)
+  Global Optimization (Phase 10)
+  Global Optimization (Phase 11)
+  Global Optimization (Phase 12)
+  Global Optimization (Phase 13)
+  Global Optimization (Phase 14)
+  Global Optimization (Phase 15)
+  Global Optimization (Phase 16)
+  Global Optimization (Phase 17)
+  Global Optimization (Phase 18)
+  Global Optimization (Phase 19)
+  Global Optimization (Phase 20)
+  Global Optimization (Phase 21)
+  Global Optimization (Phase 22)
+  Global Optimization (Phase 23)
+  Global Optimization (Phase 24)
+  Global Optimization (Phase 25)
+  Global Optimization (Phase 26)
+  Global Optimization (Phase 27)
+  Global Optimization (Phase 28)
+  Global Optimization (Phase 29)
+  Global Optimization (Phase 30)
+  Global Optimization (Phase 31)
+  Global Optimization (Phase 32)
+
+  Beginning Isolate Ports
+  -----------------------
+
+  Beginning Delay Optimization
+  ----------------------------
+    7:21:04  181096.3      0.46     341.7     734.4                           4066503.5000
+
+Received Signal 15 from: PID=895689 (UID=296295)
+
+
+Process terminated by kill.
+

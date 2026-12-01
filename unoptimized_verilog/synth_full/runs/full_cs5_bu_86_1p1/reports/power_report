@@ -1,0 +1,57 @@
+Information: Propagating switching activity (high effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+Warning: Design has unannotated black box outputs. (PWR-428)
+ 
+****************************************
+Report : power
+        -analysis_effort high
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Mon Nov 30 09:12:24 2026
+****************************************
+
+
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db)
+
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+Design        Wire Load Model            Library
+------------------------------------------------
+top                    1K_hvratio_1_4    NangateOpenCellLibrary
+
+
+Global Operating Voltage = 1.1  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+  Cell Internal Power  = 461.7273 mW   (55%)
+  Net Switching Power  = 371.3386 mW   (45%)
+                         ---------
+Total Dynamic Power    = 833.0659 mW  (100%)
+
+Cell Leakage Power     =  14.9064 mW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000        8.1452e+03            0.0000        8.1452e+03  (   0.96%)
+clock_network  3.5138e+05        2.9651e+05        1.1750e+07        6.5966e+05  (  77.80%)
+register       1.0231e+05          479.5918        1.2495e+06        1.0404e+05  (  12.27%)
+sequential         3.9251            0.1481          557.7144            4.6310  (   0.00%)
+combinational  8.0088e+03        6.6155e+04        1.9064e+06        7.6073e+04  (   8.97%)
+--------------------------------------------------------------------------------------------------
+Total          4.6170e+05 uW     3.7129e+05 uW     1.4906e+07 nW     8.4793e+05 uW
+1

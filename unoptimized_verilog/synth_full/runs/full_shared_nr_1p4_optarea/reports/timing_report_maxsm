@@ -1,0 +1,77 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Sun Nov 29 06:07:56 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: cl[0].u_cluster/pe[3].u_pe/accumulator_reg[32]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cl[0].u_cluster/pe[3].u_pe/accumulator_reg[47]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  top                1K_hvratio_1_4        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  cl[0].u_cluster/pe[3].u_pe/accumulator_reg[32]/CK (DFFR_X2)
+                                                        0.0000 #   0.0000 r
+  cl[0].u_cluster/pe[3].u_pe/accumulator_reg[32]/Q (DFFR_X2)
+                                                        0.1049     0.1049 f
+  U55935/CO (HA_X1)                                     0.0712     0.1761 f
+  U55920/CO (FA_X1)                                     0.1107     0.2868 f
+  U6348/ZN (NAND2_X1)                                   0.0344     0.3211 r
+  U6350/ZN (NAND3_X1)                                   0.0355     0.3567 f
+  U45123/ZN (NAND2_X1)                                  0.0293     0.3859 r
+  U45125/ZN (NAND2_X1)                                  0.0282     0.4141 f
+  U8489/ZN (AOI22_X1)                                   0.0611     0.4752 r
+  U45132/ZN (OAI21_X1)                                  0.0476     0.5228 f
+  U6344/ZN (NAND2_X1)                                   0.0455     0.5683 r
+  U6346/ZN (NAND3_X1)                                   0.0379     0.6062 f
+  U6338/ZN (NAND2_X1)                                   0.0270     0.6333 r
+  U6340/ZN (NAND3_X1)                                   0.0355     0.6688 f
+  U55816/CO (FA_X1)                                     0.0872     0.7560 f
+  U55802/CO (FA_X1)                                     0.0876     0.8435 f
+  U55786/CO (FA_X1)                                     0.0876     0.9311 f
+  U55775/CO (FA_X1)                                     0.0970     1.0281 f
+  U2148/ZN (NAND2_X1)                                   0.0338     1.0619 r
+  U2150/ZN (NAND3_X1)                                   0.0473     1.1092 f
+  U6988/ZN (NAND2_X1)                                   0.0349     1.1442 r
+  U6990/ZN (NAND3_X1)                                   0.0474     1.1916 f
+  U6982/ZN (NAND2_X1)                                   0.0349     1.2265 r
+  U6984/ZN (NAND3_X1)                                   0.0356     1.2621 f
+  U7590/ZN (XNOR2_X1)                                   0.0564     1.3185 f
+  U8813/ZN (OAI211_X1)                                  0.0379     1.3564 r
+  cl[0].u_cluster/pe[3].u_pe/accumulator_reg[47]/D (DFFR_X1)
+                                                        0.0072     1.3637 r
+  data arrival time                                                1.3637
+
+  clock clk (rise edge)                                 1.4000     1.4000
+  clock network delay (ideal)                           0.0000     1.4000
+  cl[0].u_cluster/pe[3].u_pe/accumulator_reg[47]/CK (DFFR_X1)
+                                                        0.0000     1.4000 r
+  library setup time                                   -0.0363     1.3637
+  data required time                                               1.3637
+  --------------------------------------------------------------------------
+  data required time                                               1.3637
+  data arrival time                                               -1.3637
+  --------------------------------------------------------------------------
+  slack (VIOLATED: increase significant digits)                    0.0000
+
+
+1

@@ -1,0 +1,24 @@
+ 
+****************************************
+check_design summary:
+Version:     S-2021.06-SP5-4
+Date:        Sat Nov 28 14:17:05 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Cells                                                               1
+    Cells do not drive (LINT-1)                                     1
+
+Designs                                                             5
+    Design has no outputs ports (LINT-25)                           1
+    Black box (LINT-55)                                             4
+--------------------------------------------------------------------------------
+
+Warning: In design 'top', cell 'u_buffer/u_output_mem' does not drive any nets. (LINT-1)
+Warning: Design 'top' does not have any output ports. (LINT-25)
+Information: Design 'array_DW1024_NW65536_AW16' does not contain any cells or nets. (LINT-55)
+Information: Design 'array_DW32_NW16384_AW14' does not contain any cells or nets. (LINT-55)
+Information: Design 'array_DW1024_NW65536_AW16_INITIALIZE_MEMORY1' does not contain any cells or nets. (LINT-55)
+Information: Design 'array_DW63_NW128_AW7' does not contain any cells or nets. (LINT-55)
+1

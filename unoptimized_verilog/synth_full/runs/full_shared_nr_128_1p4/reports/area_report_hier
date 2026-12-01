@@ -1,0 +1,59 @@
+ 
+****************************************
+Report : area
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Sun Nov 29 05:29:58 2026
+****************************************
+
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db)
+
+Number of ports:                         2873
+Number of nets:                        819398
+Number of cells:                       688602
+Number of combinational cells:         674901
+Number of sequential cells:             13683
+Number of macros/black boxes:               0
+Number of buf/inv:                      64252
+Number of references:                      82
+
+Combinational area:            1144394.780712
+Buf/Inv area:                    36688.582160
+Noncombinational area:           72914.858377
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:               1217309.639089
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area               Local cell area
+                                  ---------------------  -------------------------------- 
+Hierarchical cell                 Absolute      Percent  Combi-        Noncombi-   Black-
+                                  Total         Total    national      national    boxes   Design
+--------------------------------  ------------  -------  ------------  ----------  ------  ----------------
+top                               1217309.6391    100.0  1123885.3825  66521.2822  0.0000  top
+cl[0].u_cluster/u_unit               1674.2040      0.1     1274.6720    399.5320  0.0000  rare_unit_SW3_15
+cl[10].u_cluster/u_unit              1683.2480      0.1     1283.7160    399.5320  0.0000  rare_unit_SW3_5
+cl[11].u_cluster/u_unit              1678.4600      0.1     1278.3960    400.0640  0.0000  rare_unit_SW3_4
+cl[12].u_cluster/u_unit              1684.5780      0.1     1284.5140    400.0640  0.0000  rare_unit_SW3_3
+cl[13].u_cluster/u_unit              1680.0560      0.1     1280.5240    399.5320  0.0000  rare_unit_SW3_2
+cl[14].u_cluster/u_unit              1676.5980      0.1     1276.5340    400.0640  0.0000  rare_unit_SW3_1
+cl[15].u_cluster/u_unit              1688.3020      0.1     1288.7700    399.5320  0.0000  rare_unit_SW3_0
+cl[1].u_cluster/u_unit               1688.0360      0.1     1288.5040    399.5320  0.0000  rare_unit_SW3_14
+cl[2].u_cluster/u_unit               1703.4640      0.1     1304.4640    399.0000  0.0000  rare_unit_SW3_13
+cl[3].u_cluster/u_unit               1677.3960      0.1     1277.8640    399.5320  0.0000  rare_unit_SW3_12
+cl[4].u_cluster/u_unit               1674.7360      0.1     1275.2040    399.5320  0.0000  rare_unit_SW3_11
+cl[5].u_cluster/u_unit               1682.9820      0.1     1282.3860    400.5960  0.0000  rare_unit_SW3_10
+cl[6].u_cluster/u_unit               1681.1200      0.1     1282.1200    399.0000  0.0000  rare_unit_SW3_9
+cl[7].u_cluster/u_unit               1675.0020      0.1     1276.0020    399.0000  0.0000  rare_unit_SW3_8
+cl[8].u_cluster/u_unit               1677.9280      0.1     1278.3960    399.5320  0.0000  rare_unit_SW3_7
+cl[9].u_cluster/u_unit               1676.8640      0.1     1277.3320    399.5320  0.0000  rare_unit_SW3_6
+--------------------------------  ------------  -------  ------------  ----------  ------  ----------------
+Total                                                    1144394.7807  72914.8584  0.0000
+
+1

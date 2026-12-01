@@ -1,0 +1,70 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Sat Nov 28 14:19:19 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: u_controller/pe_q_valid_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: pe_array[26].u_pe/accumulator_reg[46]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  top                1K_hvratio_1_4        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  u_controller/pe_q_valid_reg/CK (DFFS_X1)              0.0000 #   0.0000 r
+  u_controller/pe_q_valid_reg/Q (DFFS_X1)               0.0929     0.0929 r
+  U5991/Z (MUX2_X1)                                     0.0912     0.1841 f
+  U8766/ZN (OR2_X1)                                     0.0652     0.2494 f
+  U29484/Z (BUF_X1)                                     0.0471     0.2965 f
+  U5177/Z (BUF_X1)                                      0.0580     0.3545 f
+  U5158/ZN (INV_X1)                                     0.1750     0.5295 r
+  U5051/ZN (AND3_X1)                                    0.1763     0.7059 r
+  U30529/ZN (INV_X1)                                    0.0508     0.7567 f
+  U30530/ZN (NAND3_X1)                                  0.0351     0.7918 r
+  U27133/ZN (OAI21_X1)                                  0.0455     0.8373 f
+  U14815/ZN (INV_X2)                                    0.1015     0.9388 r
+  U35522/ZN (INV_X1)                                    0.1101     1.0489 f
+  U35525/ZN (OR2_X1)                                    0.1243     1.1732 f
+  U35526/ZN (OR2_X1)                                    0.1059     1.2791 f
+  U13135/ZN (INV_X2)                                    0.1871     1.4662 r
+  U13137/Z (BUF_X2)                                     0.2287     1.6949 r
+  U179781/ZN (OAI211_X1)                                0.0939     1.7889 f
+  U179782/ZN (INV_X1)                                   0.0293     1.8182 r
+  U179783/ZN (AND2_X1)                                  0.0375     1.8556 r
+  U179785/ZN (AND2_X1)                                  0.0351     1.8908 r
+  U179786/ZN (OR2_X1)                                   0.0317     1.9224 r
+  U5314/ZN (NAND3_X1)                                   0.0292     1.9516 f
+  pe_array[26].u_pe/accumulator_reg[46]/D (DFFR_X1)     0.0069     1.9585 f
+  data arrival time                                                1.9585
+
+  clock clk (rise edge)                                 2.0000     2.0000
+  clock network delay (ideal)                           0.0000     2.0000
+  pe_array[26].u_pe/accumulator_reg[46]/CK (DFFR_X1)    0.0000     2.0000 r
+  library setup time                                   -0.0415     1.9585
+  data required time                                               1.9585
+  --------------------------------------------------------------------------
+  data required time                                               1.9585
+  data arrival time                                               -1.9585
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.0001
+
+
+1

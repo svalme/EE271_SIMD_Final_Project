@@ -1,0 +1,92 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Sat Nov 28 12:57:51 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: pe_array[10].u_pe/DP_OP_207_141_4538/clk_r_REG2724_S1
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: R_10_clk_r_REG273_S1
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  top                1K_hvratio_1_4        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  pe_array[10].u_pe/DP_OP_207_141_4538/clk_r_REG2724_S1/CK (DFFR_X1)
+                                                        0.0000 #   0.0000 r
+  pe_array[10].u_pe/DP_OP_207_141_4538/clk_r_REG2724_S1/Q (DFFR_X1)
+                                                        0.1010     0.1010 r
+  U37180/ZN (OAI21_X1)                                  0.0255     0.1265 f
+  U37181/ZN (AOI21_X1)                                  0.0605     0.1869 r
+  U37182/ZN (OAI21_X1)                                  0.0378     0.2248 f
+  U26142/ZN (NAND2_X1)                                  0.0352     0.2600 r
+  U26141/ZN (NAND3_X1)                                  0.0316     0.2916 f
+  U26146/ZN (NAND2_X1)                                  0.0309     0.3225 r
+  U1026/ZN (AND2_X2)                                    0.0519     0.3743 r
+  U22382/ZN (OAI21_X1)                                  0.0356     0.4100 f
+  U1437/ZN (AOI21_X2)                                   0.0489     0.4589 r
+  U25476/ZN (OAI21_X1)                                  0.0326     0.4915 f
+  U25268/ZN (XNOR2_X1)                                  0.0523     0.5438 f
+  U25267/ZN (NOR2_X1)                                   0.0362     0.5800 r
+  U1456/ZN (OR2_X2)                                     0.0457     0.6257 r
+  U1454/Z (XOR2_X2)                                     0.0953     0.7210 r
+  U25528/ZN (XNOR2_X1)                                  0.0686     0.7896 r
+  U22149/ZN (XNOR2_X1)                                  0.0701     0.8597 r
+  U22061/ZN (XNOR2_X1)                                  0.0689     0.9286 r
+  U1155/ZN (OR2_X2)                                     0.0451     0.9737 r
+  U37924/ZN (NAND2_X1)                                  0.0270     1.0007 f
+  U37974/ZN (OAI21_X1)                                  0.0617     1.0624 r
+  U22498/ZN (AOI21_X1)                                  0.0346     1.0970 f
+  U38059/ZN (OAI21_X1)                                  0.0683     1.1654 r
+  U21145/ZN (AOI21_X1)                                  0.0348     1.2001 f
+  U38114/ZN (OAI21_X1)                                  0.0460     1.2461 r
+  U26136/ZN (NAND3_X1)                                  0.0348     1.2809 f
+  U26135/ZN (NAND3_X1)                                  0.0323     1.3132 r
+  U26815/ZN (AOI21_X1)                                  0.0311     1.3443 f
+  U38218/ZN (OAI21_X1)                                  0.0460     1.3903 r
+  U21803/ZN (AOI21_X1)                                  0.0304     1.4207 f
+  U38245/ZN (OAI21_X1)                                  0.0446     1.4653 r
+  U26362/ZN (NAND2_X1)                                  0.0327     1.4980 f
+  U19797/ZN (NAND2_X1)                                  0.0317     1.5297 r
+  U26139/ZN (NAND3_X1)                                  0.0338     1.5635 f
+  U26582/ZN (OAI211_X1)                                 0.0501     1.6135 r
+  U92788/CO (FA_X1)                                     0.0763     1.6898 r
+  U2152/ZN (OAI21_X1)                                   0.0375     1.7273 f
+  U4936/ZN (OAI21_X1)                                   0.0591     1.7864 r
+  U20343/ZN (NAND2_X1)                                  0.0392     1.8256 f
+  U20037/ZN (NAND3_X1)                                  0.0361     1.8617 r
+  U19452/ZN (XNOR2_X1)                                  0.0550     1.9167 r
+  U26353/ZN (NAND3_X1)                                  0.0301     1.9469 f
+  R_10_clk_r_REG273_S1/D (DFFS_X1)                      0.0071     1.9540 f
+  data arrival time                                                1.9540
+
+  clock clk (rise edge)                                 2.0000     2.0000
+  clock network delay (ideal)                           0.0000     2.0000
+  R_10_clk_r_REG273_S1/CK (DFFS_X1)                     0.0000     2.0000 r
+  library setup time                                   -0.0460     1.9540
+  data required time                                               1.9540
+  --------------------------------------------------------------------------
+  data required time                                               1.9540
+  data arrival time                                               -1.9540
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.0000
+
+
+1

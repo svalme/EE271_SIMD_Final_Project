@@ -1,0 +1,34 @@
+Warning: Unable to resolve reference 'rare_unit_SW3_DW01_add_J1_62' in 'pe_cluster_NP6_SW3'. (LINK-5)
+Warning: Unable to resolve reference 'rare_unit_SW3_DW01_add_J1_0' in 'pe_cluster_NP6_SW3'. (LINK-5)
+ 
+****************************************
+Report : area
+Design : pe_cluster_NP6_SW3
+Version: S-2021.06-SP5-4
+Date   : Mon Nov 30 08:47:02 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'pe_cluster_NP6_SW3' contains 2 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db)
+
+Number of ports:                         2495
+Number of nets:                         33794
+Number of cells:                        27211
+Number of combinational cells:          26081
+Number of sequential cells:              1122
+Number of macros/black boxes:               0
+Number of buf/inv:                       3484
+Number of references:                      47
+
+Combinational area:              42160.202399
+Buf/Inv area:                     2003.246009
+Noncombinational area:            5959.996192
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                 48120.198591
+Total area:                 undefined
+1

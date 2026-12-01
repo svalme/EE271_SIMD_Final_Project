@@ -1,0 +1,64 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : pe_cluster_NP8_SW3
+Version: S-2021.06-SP5-4
+Date   : Mon Nov 30 04:33:13 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: ser_sel[3] (input port clocked by clk)
+  Endpoint: u_unit/s0_acc_reg[63]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_cluster_NP8_SW3 1K_hvratio_1_4        NangateOpenCellLibrary
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                  0.0000     0.0000
+  clock network delay (ideal)            0.0000     0.0000
+  input external delay                   0.1650     0.1650 f
+  ser_sel[3] (in)                        0.0173     0.1823 f
+  U802/ZN (INV_X2)                       0.0550     0.2373 r
+  U1122/ZN (INV_X1)                      0.0714     0.3087 f
+  U2029/ZN (AOI22_X1)                    0.0785     0.3872 r
+  U2032/ZN (NAND4_X1)                    0.0528     0.4399 f
+  U1062/ZN (NOR2_X1)                     0.0738     0.5138 r
+  U2085/ZN (OAI21_X1)                    0.0351     0.5489 f
+  U2086/ZN (AOI21_X1)                    0.0673     0.6162 r
+  U2094/ZN (OAI21_X1)                    0.0385     0.6547 f
+  U2108/ZN (AOI21_X1)                    0.0536     0.7083 r
+  U875/ZN (OAI21_X1)                     0.0457     0.7539 f
+  U2451/ZN (AOI21_X1)                    0.0513     0.8052 r
+  U2453/ZN (OAI21_X1)                    0.0348     0.8400 f
+  U2706/CO (FA_X1)                       0.0933     0.9333 f
+  U867/ZN (NAND3_X1)                     0.0346     0.9678 r
+  U866/ZN (NAND3_X1)                     0.0311     0.9990 f
+  U1117/ZN (XNOR2_X1)                    0.0517     1.0507 f
+  u_unit/s0_acc_reg[63]/D (DFFR_X1)      0.0069     1.0576 f
+  data arrival time                                 1.0576
+
+  clock clk (rise edge)                  1.1000     1.1000
+  clock network delay (ideal)            0.0000     1.1000
+  u_unit/s0_acc_reg[63]/CK (DFFR_X1)     0.0000     1.1000 r
+  library setup time                    -0.0421     1.0579
+  data required time                                1.0579
+  -----------------------------------------------------------
+  data required time                                1.0579
+  data arrival time                                -1.0576
+  -----------------------------------------------------------
+  slack (MET)                                       0.0003
+
+
+1

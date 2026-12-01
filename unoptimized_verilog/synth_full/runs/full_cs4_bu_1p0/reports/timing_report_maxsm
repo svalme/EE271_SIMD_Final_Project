@@ -1,0 +1,66 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Mon Nov 30 03:38:55 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: u_sequencer/resolving_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cl[0].u_cluster/u_unit/r_val_reg[18]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  top                1K_hvratio_1_4        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  u_sequencer/resolving_reg/CK (DFFR_X1)                0.0000 #   0.0000 r
+  u_sequencer/resolving_reg/Q (DFFR_X1)                 0.1090     0.1090 r
+  U756/ZN (NOR2_X2)                                     0.0429     0.1519 f
+  cl[0].u_cluster/ser_inst[value][1] (pe_cluster_NP8_SW3)
+                                                        0.0000     0.1519 f
+  cl[0].u_cluster/U1023/ZN (OR2_X2)                     0.0699     0.2219 f
+  cl[0].u_cluster/U1197/ZN (OR2_X2)                     0.0665     0.2884 f
+  cl[0].u_cluster/U866/ZN (AND2_X2)                     0.0564     0.3448 f
+  cl[0].u_cluster/U1117/ZN (INV_X1)                     0.0423     0.3871 r
+  cl[0].u_cluster/U765/ZN (OR2_X2)                      0.0932     0.4803 r
+  cl[0].u_cluster/U932/ZN (INV_X1)                      0.0663     0.5466 f
+  cl[0].u_cluster/U820/Z (CLKBUF_X2)                    0.0822     0.6287 f
+  cl[0].u_cluster/U3367/ZN (AOI21_X1)                   0.0686     0.6974 r
+  cl[0].u_cluster/U3368/ZN (OAI21_X1)                   0.0391     0.7365 f
+  cl[0].u_cluster/U3369/ZN (AOI22_X1)                   0.0641     0.8005 r
+  cl[0].u_cluster/U3370/ZN (AND2_X1)                    0.0410     0.8416 r
+  cl[0].u_cluster/U3372/ZN (OR2_X1)                     0.0305     0.8721 r
+  cl[0].u_cluster/U3373/ZN (NAND3_X1)                   0.0293     0.9014 f
+  cl[0].u_cluster/U3375/ZN (OR2_X1)                     0.0509     0.9523 f
+  cl[0].u_cluster/u_unit/r_val_reg[18]/D (DFFR_X1)      0.0069     0.9592 f
+  data arrival time                                                0.9592
+
+  clock clk (rise edge)                                 1.0000     1.0000
+  clock network delay (ideal)                           0.0000     1.0000
+  cl[0].u_cluster/u_unit/r_val_reg[18]/CK (DFFR_X1)     0.0000     1.0000 r
+  library setup time                                   -0.0407     0.9593
+  data required time                                               0.9593
+  --------------------------------------------------------------------------
+  data required time                                               0.9593
+  data arrival time                                               -0.9592
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.0001
+
+
+1

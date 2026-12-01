@@ -1,0 +1,63 @@
+ 
+****************************************
+Report : area
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Sun Nov 29 13:26:43 2026
+****************************************
+
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db)
+
+Number of ports:                         4625
+Number of nets:                        131443
+Number of cells:                       121994
+Number of combinational cells:         120091
+Number of sequential cells:              1881
+Number of macros/black boxes:               0
+Number of buf/inv:                      22387
+Number of references:                      43
+
+Combinational area:             148361.499569
+Buf/Inv area:                    12412.092098
+Noncombinational area:            9890.412322
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                158251.911890
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area             Local cell area
+                                  --------------------  ------------------------------ 
+Hierarchical cell                 Absolute     Percent  Combi-       Noncombi-  Black-
+                                  Total        Total    national     national   boxes   Design
+--------------------------------  -----------  -------  -----------  ---------  ------  ------------------
+top                               158251.9119    100.0     857.5840   898.5480  0.0000  top
+cl[0].u_cluster                    78247.8899     49.4    3632.4960  4096.4001  0.0000  pe_cluster_NP8_SW3
+cl[0].u_cluster/pe[0].u_pe/u_mac    8593.1300      5.4    8593.1300     0.0000  0.0000  mac_core_7
+cl[0].u_cluster/pe[1].u_pe/u_mac    8571.5840      5.4    8571.5840     0.0000  0.0000  mac_core_6
+cl[0].u_cluster/pe[2].u_pe/u_mac    8606.4300      5.4    8606.4300     0.0000  0.0000  mac_core_5
+cl[0].u_cluster/pe[3].u_pe/u_mac    8597.6520      5.4    8597.6520     0.0000  0.0000  mac_core_4
+cl[0].u_cluster/pe[4].u_pe/u_mac    8641.0100      5.5    8641.0100     0.0000  0.0000  mac_core_3
+cl[0].u_cluster/pe[5].u_pe/u_mac    8566.2640      5.4    8566.2640     0.0000  0.0000  mac_core_2
+cl[0].u_cluster/pe[6].u_pe/u_mac    8593.3960      5.4    8593.3960     0.0000  0.0000  mac_core_1
+cl[0].u_cluster/pe[7].u_pe/u_mac    8547.3780      5.4    8547.3780     0.0000  0.0000  mac_core_0
+cl[0].u_cluster/u_unit              1802.1500      1.1    1402.6180   399.5320  0.0000  rare_unit_SW3
+cl[1].u_cluster                    78247.8899     49.4    3632.4960  4096.4001  0.0000  pe_cluster_NP8_SW3
+cl[1].u_cluster/pe[0].u_pe/u_mac    8593.1300      5.4    8593.1300     0.0000  0.0000  mac_core_7
+cl[1].u_cluster/pe[1].u_pe/u_mac    8571.5840      5.4    8571.5840     0.0000  0.0000  mac_core_6
+cl[1].u_cluster/pe[2].u_pe/u_mac    8606.4300      5.4    8606.4300     0.0000  0.0000  mac_core_5
+cl[1].u_cluster/pe[3].u_pe/u_mac    8597.6520      5.4    8597.6520     0.0000  0.0000  mac_core_4
+cl[1].u_cluster/pe[4].u_pe/u_mac    8641.0100      5.5    8641.0100     0.0000  0.0000  mac_core_3
+cl[1].u_cluster/pe[5].u_pe/u_mac    8566.2640      5.4    8566.2640     0.0000  0.0000  mac_core_2
+cl[1].u_cluster/pe[6].u_pe/u_mac    8593.3960      5.4    8593.3960     0.0000  0.0000  mac_core_1
+cl[1].u_cluster/pe[7].u_pe/u_mac    8547.3780      5.4    8547.3780     0.0000  0.0000  mac_core_0
+cl[1].u_cluster/u_unit              1802.1500      1.1    1402.6180   399.5320  0.0000  rare_unit_SW3
+--------------------------------  -----------  -------  -----------  ---------  ------  ------------------
+Total                                                   148361.4996  9890.4123  0.0000
+
+1

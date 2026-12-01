@@ -1,0 +1,64 @@
+Warning: Design 'pe_cluster_NP6_SW3' has '2' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : pe_cluster_NP6_SW3
+Version: S-2021.06-SP5-4
+Date   : Mon Nov 30 04:40:57 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: ser_inst[value][0]
+              (input port clocked by clk)
+  Endpoint: u_unit/r_inc_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_cluster_NP6_SW3 1K_hvratio_1_4        NangateOpenCellLibrary
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                  0.0000     0.0000
+  clock network delay (ideal)            0.0000     0.0000
+  input external delay                   0.1650     0.1650 f
+  ser_inst[value][0] (in)                0.0094     0.1744 f
+  U732/ZN (OR2_X2)                       0.0716     0.2459 f
+  U543/ZN (OR2_X1)                       0.0651     0.3111 f
+  U570/Z (CLKBUF_X1)                     0.0441     0.3551 f
+  U643/ZN (OAI21_X1)                     0.0645     0.4196 r
+  U762/ZN (NOR2_X2)                      0.0882     0.5079 f
+  U564/ZN (INV_X1)                       0.1627     0.6706 r
+  U990/ZN (OAI22_X1)                     0.0690     0.7396 f
+  U992/ZN (NOR2_X1)                      0.0538     0.7934 r
+  U1017/ZN (OAI22_X1)                    0.0373     0.8308 f
+  U1018/ZN (AOI21_X1)                    0.0526     0.8834 r
+  U1021/ZN (OR2_X1)                      0.0347     0.9181 r
+  U1023/ZN (NAND3_X1)                    0.0376     0.9557 f
+  U1024/ZN (OR2_X1)                      0.0668     1.0225 f
+  U1133/ZN (OAI21_X1)                    0.0347     1.0572 r
+  u_unit/r_inc_reg[1]/D (DFFR_X1)        0.0072     1.0645 r
+  data arrival time                                 1.0645
+
+  clock clk (rise edge)                  1.1000     1.1000
+  clock network delay (ideal)            0.0000     1.1000
+  u_unit/r_inc_reg[1]/CK (DFFR_X1)       0.0000     1.1000 r
+  library setup time                    -0.0355     1.0645
+  data required time                                1.0645
+  -----------------------------------------------------------
+  data required time                                1.0645
+  data arrival time                                -1.0645
+  -----------------------------------------------------------
+  slack (MET)                                       0.0000
+
+
+1

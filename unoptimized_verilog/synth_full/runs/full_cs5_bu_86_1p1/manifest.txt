@@ -1,0 +1,16 @@
+manifest written: Mon Nov 30 08:34:35 PST 2026
+host: caddy03.stanford.edu
+args: TOP_FILE=../variants_shared/archive/top_cs_v5.sv CTRL_FILE=../variants_shared/archive/controller_v5.sv RUN_NAME=full_cs5_bu_86_1p1 CLK_PERIOD=1.1 PE_COUNT=86 RETIME=0 PROTECT_MEM=1 BOTTOM_UP=1 EFFORT=timing INCR=0 GATE_CLOCK=0 PE_FILE=../logical/processing_element.sv
+--- git
+not a git repository: /home/users/svalme/Documents/EE271/simd-part2-main
+--- sha256 of the design and flow files (compare with the committed files to reproduce this run)
+(sources are the run's own snapshot: runs/full_cs5_bu_86_1p1/src)
+06ee0428e3b03f8b175e011689cf76522bcee396b64f626098536ce2814223d0  synth_full/runs/full_cs5_bu_86_1p1/src/array.sv
+14ac13f0517ed4696c7abe97dedf4549e1cf5096caab678b7548a3864f633013  synth_full/runs/full_cs5_bu_86_1p1/src/buffer.sv
+61f971876e41c4531f0543ec7f7f84a2abd4ec1c657c718fdc52fabcf0acc0f3  synth_full/runs/full_cs5_bu_86_1p1/src/controller.sv
+3e5c1b8b9b9939e8da55170abf525248a054e577e93beac5a937ac19c2ee7c1b  synth_full/runs/full_cs5_bu_86_1p1/src/instruction_memory.sv
+d59b34e5fd0d5c47afa598694ff0c6e947fd6fb2e1e1d3c6553a99ab9ff8ef47  synth_full/runs/full_cs5_bu_86_1p1/src/processing_element.sv
+9952736638d94e1aae9d11e907fce13e3e73ed4f5f600754e1a596efea797a88  synth_full/runs/full_cs5_bu_86_1p1/src/top.sv
+51c237b2767c78fdc22514e97ac08988c657c05f60239db92295e27764a6e8af  synth_full/Makefile
+f2b6e9e4654b4a615268a4be0a3f1bca6eeaac25b0469a75d85895473c589666  synth_full/dc_synth_full.tcl
+ed859650ff8c5cc44f0ff4e8a5a6db415ce49ae49533fee4ebf88e68455f3dcd  synth/macros/array.sv

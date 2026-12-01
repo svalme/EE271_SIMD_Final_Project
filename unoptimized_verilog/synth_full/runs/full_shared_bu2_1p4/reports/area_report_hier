@@ -1,0 +1,45 @@
+ 
+****************************************
+Report : area
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Sun Nov 29 15:29:35 2026
+****************************************
+
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db)
+
+Number of ports:                         1147
+Number of nets:                         93325
+Number of cells:                        75655
+Number of combinational cells:          73768
+Number of sequential cells:              1881
+Number of macros/black boxes:               0
+Number of buf/inv:                       7073
+Number of references:                      45
+
+Combinational area:             126001.806376
+Buf/Inv area:                     4102.252015
+Noncombinational area:            9872.590318
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                135874.396694
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area             Local cell area
+                                  --------------------  ------------------------------ 
+Hierarchical cell                 Absolute     Percent  Combi-       Noncombi-  Black-
+                                  Total        Total    national     national   boxes   Design
+--------------------------------  -----------  -------  -----------  ---------  ------  ------------------
+top                               135874.3967    100.0     923.8180   898.8140  0.0000  top
+cl[0].u_cluster                    67025.8823     49.3   62538.9942  4486.8881  0.0000  pe_cluster_NP8_SW3
+cl[1].u_cluster                    67025.8823     49.3   62538.9942  4486.8881  0.0000  pe_cluster_NP8_SW3
+--------------------------------  -----------  -------  -----------  ---------  ------  ------------------
+Total                                                   126001.8064  9872.5903  0.0000
+
+1

@@ -1,0 +1,1496 @@
+Information: License queuing is enabled. (DCSH-18)
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+              Version S-2021.06-SP5-4 for linux64 - Aug 05, 2022 
+
+                    Copyright (c) 1988 - 2022 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+remove_design -all
+1
+define_design_lib FreePDK_45nm -path "FreePDK_45nm"
+1
+set_host_options -max_cores 16
+Warning: You requested 16 cores. However, load on host caddy03.stanford.edu is 7.68. Tool will ignore the request and use 9 cores. (UIO-231)
+1
+set SYN  /cad/synopsys/syn/M-2016.12-SP2/libraries/syn/
+/cad/synopsys/syn/M-2016.12-SP2/libraries/syn/
+set dw_lib     $SYN
+/cad/synopsys/syn/M-2016.12-SP2/libraries/syn/
+set target_lib $LIB_DIR
+/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/
+set sym_lib    $LIB_DIR
+/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/
+set link_library [list NangateOpenCellLibrary.db dw_foundation.sldb]
+NangateOpenCellLibrary.db dw_foundation.sldb
+set target_library [list NangateOpenCellLibrary.db]
+NangateOpenCellLibrary.db
+set synthetic_library [list dw_foundation.sldb]
+dw_foundation.sldb
+set search_path [list ./ $dw_lib $target_lib $sym_lib]
+./ /cad/synopsys/syn/M-2016.12-SP2/libraries/syn/ /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/ /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/
+set file_list [list \
+    ./defines.sv \
+    ${LOGICAL_DIR}/buffer.sv \
+    ${LOGICAL_DIR}/controller.sv \
+    ${LOGICAL_DIR}/instruction_memory.sv \
+    ${PE_FILE} \
+    ${LOGICAL_DIR}/top.sv \
+    ${ARRAY_MACRO} \
+]
+./defines.sv /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/buffer.sv /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/controller.sv /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/instruction_memory.sv /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/processing_element.sv /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/macros/array.sv
+analyze -library FreePDK_45nm -format sverilog $file_list
+Running PRESTO HDLC
+Compiling source file ./defines.sv
+Compiling source file /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/buffer.sv
+Opening include file defines.sv
+Compiling source file /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/controller.sv
+Opening include file defines.sv
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/controller.sv:22: Using default enum base size of 32. (VER-533)
+Compiling source file /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/instruction_memory.sv
+Compiling source file /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/processing_element.sv
+Opening include file defines.sv
+Compiling source file /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv
+Opening include file defines.sv
+Compiling source file /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/macros/array.sv
+Presto compilation completed successfully.
+Loading db file '/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db'
+Information: Using CCS timing libraries. (TIM-024)
+Loading db file '/cad/synopsys/syn/S-2021.06-SP5-4/libraries/syn/dw_foundation.sldb'
+1
+elaborate ${DESIGN_TARGET} -architecture verilog -library FreePDK_45nm
+Loading db file '/cad/synopsys/syn/S-2021.06-SP5-4/libraries/syn/gtech.db'
+Loading db file '/cad/synopsys/syn/S-2021.06-SP5-4/libraries/syn/standard.sldb'
+  Loading link library 'NangateOpenCellLibrary'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully. (top)
+Elaborated 1 design.
+Current design is now 'top'.
+Information: Building the design 'instruction_memory'. (HDL-193)
+
+Inferred memory devices in process
+	in routine instruction_memory line 39 in file
+		'/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/instruction_memory.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+| program_counter_reg | Flip-flop |   7   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (instruction_memory)
+Information: Building the design 'ser_sequencer' instantiated from design 'top' with
+	the parameters "K=8,SW=3". (HDL-193)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:342: signed to unsigned conversion occurs. (VER-318)
+
+Statistics for case statements in always block at line 322 in file
+	'/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|           328            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine ser_sequencer_K8_SW3 line 322 in file
+		'/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       ph_reg        | Flip-flop |   4   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       st_reg        | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+|        j_reg        | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (ser_sequencer_K8_SW3)
+Information: Building the design 'controller'. (HDL-193)
+
+Statistics for case statements in always block at line 48 in file
+	'/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/controller.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            66            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine controller line 48 in file
+		'/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/controller.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   buf_q_valid_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|      state_reg      | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     lat_buf_reg     | Flip-flop |  36   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     lat_pe_reg      | Flip-flop |   9   |  Y  | N  | Y  | N  | N  | N  | N  |
+|  lat_mema_inc_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|  lat_memb_inc_reg   | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|       cnt_reg       | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      pe_q_reg       | Flip-flop |   9   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   pe_q_valid_reg    | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|      buf_q_reg      | Flip-flop |  36   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (controller)
+Information: Building the design 'buffer'. (HDL-193)
+
+Inferred memory devices in process
+	in routine buffer line 25 in file
+		'/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/buffer.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     mode_q_reg      | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+|  memb_offset_q_reg  | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (buffer)
+Information: Building the design 'pe_cluster' instantiated from design 'top' with
+	the parameters "NP=8,SW=3". (HDL-193)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:231: signed to unsigned conversion occurs. (VER-318)
+Presto compilation completed successfully. (pe_cluster_NP8_SW3)
+Information: Building the design 'pe_cluster' instantiated from design 'top' with
+	the parameters "NP=6,SW=3". (HDL-193)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:231: signed to unsigned conversion occurs. (VER-318)
+Presto compilation completed successfully. (pe_cluster_NP6_SW3)
+Information: Building the design 'array' instantiated from design 'instruction_memory' with
+	the parameters "DW=63,NW=128,AW=7". (HDL-193)
+Presto compilation completed successfully. (array_DW63_NW128_AW7)
+Information: Building the design 'vector_decoder'. (HDL-193)
+
+Statistics for case statements in always block at line 95 in file
+	'./defines.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            96            |     no/auto      |
+|            99            |    auto/auto     |
+|           108            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine vector_decoder line 95 in file
+		'./defines.sv'.
+===========================================================================
+|    Register Name    | Type  | Width | Bus | MB | AR | AS | SR | SS | ST |
+===========================================================================
+|   data_to_pe_reg    | Latch |  32   |  Y  | N  | N  | N  | -  | -  | -  |
+|   addr_to_mem_reg   | Latch |  14   |  Y  | N  | N  | N  | -  | -  | -  |
+===========================================================================
+Warning:  ./defines.sv:95: Netlist for always_comb block contains a latch. (ELAB-974)
+Presto compilation completed successfully. (vector_decoder)
+Information: Building the design 'array' instantiated from design 'buffer' with
+	the parameters "DW=2752,NW=65536,AW=16". (HDL-193)
+Presto compilation completed successfully. (array_DW2752_NW65536_AW16)
+Information: Building the design 'array' instantiated from design 'buffer' with
+	the parameters "DW=32,NW=16384,AW=14". (HDL-193)
+Presto compilation completed successfully. (array_DW32_NW16384_AW14)
+Information: Building the design 'array' instantiated from design 'buffer' with
+	the parameters "DW=2752,NW=65536,AW=16,INITIALIZE_MEMORY=1". (HDL-193)
+Presto compilation completed successfully. (array_DW2752_NW65536_AW16_INITIALIZE_MEMORY1)
+Information: Building the design 'rare_unit' instantiated from design 'pe_cluster_NP8_SW3' with
+	the parameters "SW=3". (HDL-193)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:98: signed to unsigned conversion occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:100: signed to unsigned conversion occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:102: signed to unsigned conversion occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:104: signed to unsigned conversion occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:106: signed to unsigned conversion occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:108: signed to unsigned conversion occurs. (VER-318)
+
+Inferred memory devices in process
+	in routine rare_unit_SW3 line 164 in file
+		'/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     r_slot_reg      | Flip-flop |   3   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      r_val_reg      | Flip-flop |  64   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      r_inc_reg      | Flip-flop |   4   |  Y  | N  | Y  | N  | N  | N  | N  |
+|      r_rnd_reg      | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|     r_mode_reg      | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+|     r_valid_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (rare_unit_SW3)
+Information: Building the design 'pe_lite'. (HDL-193)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:19: signed to unsigned assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:26: unsigned to signed assignment occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:40: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:41: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:43: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:44: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:45: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:46: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:54: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:55: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:57: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:58: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:59: signed to unsigned part selection occurs. (VER-318)
+Warning:  /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv:60: signed to unsigned part selection occurs. (VER-318)
+
+Inferred memory devices in process
+	in routine pe_lite line 21 in file
+		'/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/top.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|  vector_output_reg  | Flip-flop |  32   |  Y  | N  | Y  | N  | N  | N  | N  |
+|   accumulator_reg   | Flip-flop |  64   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (pe_lite)
+1
+link
+
+  Linking design 'top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  NangateOpenCellLibrary (library) /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db
+  dw_foundation.sldb (library) /cad/synopsys/syn/S-2021.06-SP5-4/libraries/syn/dw_foundation.sldb
+
+1
+set CLK  "clk"
+clk
+set RST  "rst_n"
+rst_n
+create_clock $CLK -period $CLK_PERIOD
+1
+set_wire_load_model -name 1K_hvratio_1_4
+1
+set_wire_load_mode top
+1
+set_max_fanout 4.0 [get_ports "*" -filter {@port_direction != out}]
+1
+set all_inputs_wo_rst_clk [remove_from_collection [remove_from_collection [all_inputs] [get_port $CLK]] [get_port $RST]]
+{instruction_count[6] instruction_count[5] instruction_count[4] instruction_count[3] instruction_count[2] instruction_count[1] instruction_count[0]}
+set_input_delay -clock $CLK [ expr $CLK_PERIOD*3/4 ] $all_inputs_wo_rst_clk
+1
+set_driving_cell -lib_cell "INV_X1" -pin "ZN" [ get_ports "*" -filter {@port_direction == in} ]
+Warning: Design rule attributes from the driving cell will be set on the port 'instruction_count[6]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'instruction_count[5]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'instruction_count[4]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'instruction_count[3]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'instruction_count[2]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'instruction_count[1]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'instruction_count[0]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'clk'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'rst_n'. (UID-401)
+1
+set_input_delay -clock $CLK 0 instruction_count
+1
+set_max_area $TARGET_AREA
+1
+remove_driving_cell $RST
+1
+set_drive 0 $RST
+1
+set_dont_touch_network $RST
+1
+if {[info exists PROTECT_MEM] && $PROTECT_MEM == 1} {
+    set_dont_touch [get_cells -hierarchical -filter "ref_name =~ array*"]
+}
+1
+if {[info exists PROTECT_MEM] && $PROTECT_MEM == 2} {
+    set_dont_touch [get_cells u_buffer/u_output_mem]
+}
+set opts "-timing_high_effort_script"
+-timing_high_effort_script
+if {$RETIME == 1} {
+    set_optimize_registers true -design ${DESIGN_TARGET}
+    lappend opts "-retime"
+}
+if {$GATE_CLOCK == 1} {
+    lappend opts "-gate_clock"
+}
+eval compile_ultra $opts
+Warning: The -timing_high_effort_script option is ignored.  (OPT-1342)
+Information: Performing power optimization. (PWR-850)
+Analyzing: "/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db"
+Library analysis succeeded.
+Information: Running optimization using a maximum of 9 cores. (OPT-1500)
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | S-2021.06-DWBB_202106.5 |     *     |
+| Licensed DW Building Blocks        | S-2021.06-DWBB_202106.5 |     *     |
+============================================================================
+
+============================================================================
+| Flow Information                                                         |
+----------------------------------------------------------------------------
+| Flow         | Design Compiler WLM                                       |
+============================================================================
+| Design Information                                      | Value          |
+============================================================================
+| Number of Scenarios                                     | 0              |
+| Leaf Cell Count                                         | 35084          |
+| Number of User Hierarchies                              | 114            |
+| Sequential Cell Count                                   | 9363           |
+| Macro Count                                             | 0              |
+| Number of Power Domains                                 | 0              |
+| Design with UPF Data                                    | false          |
+============================================================================
+Information: Sequential output inversion is enabled.  SVF file must be used for formal verification. (OPT-1208)
+
+Information: There are 87 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+Information: Uniquified 10 instances of design 'pe_cluster_NP8_SW3'. (OPT-1056)
+Information: Uniquified 2 instances of design 'vector_decoder'. (OPT-1056)
+Information: Uniquified 11 instances of design 'rare_unit_SW3'. (OPT-1056)
+Information: Uniquified 86 instances of design 'pe_lite'. (OPT-1056)
+  Simplifying Design 'top'
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[0]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[1]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[2]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[3]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[4]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[5]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[6]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[7]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[8]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[9]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[10]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[11]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[12]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_data_decoder/addr_to_mem_reg[13]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[0]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[1]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[2]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[3]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[4]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[5]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[6]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[7]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[8]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[9]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[10]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[11]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[12]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[13]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[14]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[15]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[16]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[17]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[18]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[19]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[20]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[21]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[22]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[23]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[24]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[25]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[26]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[27]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[28]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[29]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[30]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/u_vector_addr_decoder/data_to_pe_reg[31]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[2]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[3]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[4]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[5]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[6]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[7]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[8]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[9]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[10]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[11]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[12]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[13]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[14]' will be removed. (OPT-1207)
+Information: The register 'u_buffer/memb_offset_q_reg[15]' will be removed. (OPT-1207)
+
+Loaded alib file './alib-52/NangateOpenCellLibrary.db.alib'
+  Building model 'DW01_NAND2'
+Information: Ungrouping hierarchy u_instruction_memory before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy u_sequencer before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy u_controller before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy u_buffer before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy cl[0].u_cluster before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy cl[10].u_cluster before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy cl[9].u_cluster before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy cl[8].u_cluster before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy cl[7].u_cluster before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy cl[6].u_cluster before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy cl[5].u_cluster before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy cl[4].u_cluster before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy cl[3].u_cluster before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy cl[2].u_cluster before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy cl[1].u_cluster before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy u_buffer/u_vector_addr_decoder before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy u_buffer/u_vector_data_decoder before Pass 1 (OPT-776)
+Information: Ungrouping 17 of 115 hierarchies before Pass 1 (OPT-775)
+Information: State dependent leakage is now switched from on to off.
+
+  Beginning Pass 1 Mapping
+  ------------------------
+...
+  Processing 'top'
+Information: Added key list 'DesignWare' to design 'top'. (DDB-72)
+Information: The register 'u_controller/state_reg[1]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[2]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[3]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[4]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[5]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[6]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[7]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[8]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[9]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[10]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[11]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[12]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[13]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[14]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[15]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[16]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[17]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[18]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[19]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[20]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[21]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[22]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[23]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[24]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[25]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[26]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[27]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[28]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[29]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[30]' is a constant and will be removed. (OPT-1206)
+Information: The register 'u_controller/state_reg[31]' is a constant and will be removed. (OPT-1206)
+ Implement Synthetic for 'top'.
+  Processing 'rare_unit_SW3_9'
+ Implement Synthetic for 'rare_unit_SW3_9'.
+Information: Added key list 'DesignWare' to design 'rare_unit_SW3_9'. (DDB-72)
+  Processing 'pe_lite_0'
+ Implement Synthetic for 'pe_lite_0'.
+  Processing 'rare_unit_SW3_8'
+ Implement Synthetic for 'rare_unit_SW3_8'.
+Information: Added key list 'DesignWare' to design 'rare_unit_SW3_8'. (DDB-72)
+  Processing 'rare_unit_SW3_7'
+ Implement Synthetic for 'rare_unit_SW3_7'.
+Information: Added key list 'DesignWare' to design 'rare_unit_SW3_7'. (DDB-72)
+  Processing 'rare_unit_SW3_6'
+ Implement Synthetic for 'rare_unit_SW3_6'.
+Information: Added key list 'DesignWare' to design 'rare_unit_SW3_6'. (DDB-72)
+  Processing 'rare_unit_SW3_5'
+ Implement Synthetic for 'rare_unit_SW3_5'.
+Information: Added key list 'DesignWare' to design 'rare_unit_SW3_5'. (DDB-72)
+  Processing 'rare_unit_SW3_4'
+ Implement Synthetic for 'rare_unit_SW3_4'.
+Information: Added key list 'DesignWare' to design 'rare_unit_SW3_4'. (DDB-72)
+  Processing 'rare_unit_SW3_3'
+ Implement Synthetic for 'rare_unit_SW3_3'.
+Information: Added key list 'DesignWare' to design 'rare_unit_SW3_3'. (DDB-72)
+  Processing 'rare_unit_SW3_2'
+ Implement Synthetic for 'rare_unit_SW3_2'.
+Information: Added key list 'DesignWare' to design 'rare_unit_SW3_2'. (DDB-72)
+  Processing 'rare_unit_SW3_1'
+ Implement Synthetic for 'rare_unit_SW3_1'.
+Information: Added key list 'DesignWare' to design 'rare_unit_SW3_1'. (DDB-72)
+  Processing 'rare_unit_SW3_0'
+ Implement Synthetic for 'rare_unit_SW3_0'.
+Information: Added key list 'DesignWare' to design 'rare_unit_SW3_0'. (DDB-72)
+  Processing 'rare_unit_SW3_10'
+ Implement Synthetic for 'rare_unit_SW3_10'.
+Information: Added key list 'DesignWare' to design 'rare_unit_SW3_10'. (DDB-72)
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Mapping Optimizations  (Ultra High effort)
+  -------------------------------
+Information: Ungrouping hierarchy cl[0].u_cluster/pe[7].u_pe 'pe_lite_78' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[1].u_cluster/pe[0].u_pe 'pe_lite_77' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[1].u_cluster/pe[1].u_pe 'pe_lite_76' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[1].u_cluster/pe[2].u_pe 'pe_lite_75' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[1].u_cluster/pe[3].u_pe 'pe_lite_74' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[1].u_cluster/pe[4].u_pe 'pe_lite_73' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[1].u_cluster/pe[5].u_pe 'pe_lite_72' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[1].u_cluster/pe[6].u_pe 'pe_lite_71' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[1].u_cluster/pe[7].u_pe 'pe_lite_70' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[2].u_cluster/pe[0].u_pe 'pe_lite_69' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[2].u_cluster/pe[1].u_pe 'pe_lite_68' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[2].u_cluster/pe[2].u_pe 'pe_lite_67' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[2].u_cluster/pe[3].u_pe 'pe_lite_66' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[2].u_cluster/pe[4].u_pe 'pe_lite_65' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[2].u_cluster/pe[5].u_pe 'pe_lite_64' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[2].u_cluster/pe[6].u_pe 'pe_lite_63' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[2].u_cluster/pe[7].u_pe 'pe_lite_62' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[3].u_cluster/pe[0].u_pe 'pe_lite_61' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[3].u_cluster/pe[1].u_pe 'pe_lite_60' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[3].u_cluster/pe[2].u_pe 'pe_lite_59' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[3].u_cluster/pe[3].u_pe 'pe_lite_58' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[3].u_cluster/pe[4].u_pe 'pe_lite_57' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[3].u_cluster/pe[5].u_pe 'pe_lite_56' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[3].u_cluster/pe[6].u_pe 'pe_lite_55' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[3].u_cluster/pe[7].u_pe 'pe_lite_54' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[4].u_cluster/pe[0].u_pe 'pe_lite_53' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[4].u_cluster/pe[1].u_pe 'pe_lite_52' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[4].u_cluster/pe[2].u_pe 'pe_lite_51' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[4].u_cluster/pe[3].u_pe 'pe_lite_50' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[4].u_cluster/pe[4].u_pe 'pe_lite_49' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[4].u_cluster/pe[5].u_pe 'pe_lite_48' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[4].u_cluster/pe[6].u_pe 'pe_lite_47' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[4].u_cluster/pe[7].u_pe 'pe_lite_46' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[5].u_cluster/pe[0].u_pe 'pe_lite_45' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[5].u_cluster/pe[1].u_pe 'pe_lite_44' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[5].u_cluster/pe[2].u_pe 'pe_lite_43' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[5].u_cluster/pe[3].u_pe 'pe_lite_42' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[5].u_cluster/pe[4].u_pe 'pe_lite_41' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[5].u_cluster/pe[5].u_pe 'pe_lite_40' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[5].u_cluster/pe[6].u_pe 'pe_lite_39' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[5].u_cluster/pe[7].u_pe 'pe_lite_38' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[6].u_cluster/pe[0].u_pe 'pe_lite_37' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[6].u_cluster/pe[1].u_pe 'pe_lite_36' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[6].u_cluster/pe[2].u_pe 'pe_lite_35' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[6].u_cluster/pe[3].u_pe 'pe_lite_34' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[6].u_cluster/pe[4].u_pe 'pe_lite_33' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[6].u_cluster/pe[5].u_pe 'pe_lite_32' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[6].u_cluster/pe[6].u_pe 'pe_lite_31' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[6].u_cluster/pe[7].u_pe 'pe_lite_30' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[7].u_cluster/pe[0].u_pe 'pe_lite_29' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[7].u_cluster/pe[1].u_pe 'pe_lite_28' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[7].u_cluster/pe[2].u_pe 'pe_lite_27' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[7].u_cluster/pe[3].u_pe 'pe_lite_26' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[7].u_cluster/pe[4].u_pe 'pe_lite_25' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[7].u_cluster/pe[5].u_pe 'pe_lite_24' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[7].u_cluster/pe[6].u_pe 'pe_lite_23' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[7].u_cluster/pe[7].u_pe 'pe_lite_22' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[8].u_cluster/pe[0].u_pe 'pe_lite_21' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[8].u_cluster/pe[1].u_pe 'pe_lite_20' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[8].u_cluster/pe[2].u_pe 'pe_lite_19' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[8].u_cluster/pe[3].u_pe 'pe_lite_18' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[8].u_cluster/pe[4].u_pe 'pe_lite_17' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[8].u_cluster/pe[5].u_pe 'pe_lite_16' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[8].u_cluster/pe[6].u_pe 'pe_lite_15' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[8].u_cluster/pe[7].u_pe 'pe_lite_14' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[9].u_cluster/pe[0].u_pe 'pe_lite_13' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[9].u_cluster/pe[1].u_pe 'pe_lite_12' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[9].u_cluster/pe[2].u_pe 'pe_lite_11' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[9].u_cluster/pe[3].u_pe 'pe_lite_10' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[9].u_cluster/pe[4].u_pe 'pe_lite_9' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[9].u_cluster/pe[5].u_pe 'pe_lite_8' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[9].u_cluster/pe[6].u_pe 'pe_lite_7' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[9].u_cluster/pe[7].u_pe 'pe_lite_6' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[10].u_cluster/pe[0].u_pe 'pe_lite_5' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[10].u_cluster/pe[1].u_pe 'pe_lite_4' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[10].u_cluster/pe[2].u_pe 'pe_lite_3' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[10].u_cluster/pe[3].u_pe 'pe_lite_2' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[10].u_cluster/pe[4].u_pe 'pe_lite_1' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[10].u_cluster/pe[5].u_pe 'pe_lite_0' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[0].u_cluster/pe[0].u_pe 'pe_lite_85' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[0].u_cluster/pe[1].u_pe 'pe_lite_84' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[0].u_cluster/pe[2].u_pe 'pe_lite_83' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[0].u_cluster/pe[3].u_pe 'pe_lite_82' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[0].u_cluster/pe[4].u_pe 'pe_lite_81' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[0].u_cluster/pe[5].u_pe 'pe_lite_80' #insts = 483. (OPT-777)
+Information: Ungrouping hierarchy cl[0].u_cluster/pe[6].u_pe 'pe_lite_79' #insts = 483. (OPT-777)
+.
+  Mapping Optimization (Phase 1)
+  Mapping Optimization (Phase 2)
+.....
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    2:31:12 1727159.6      1.09    7012.3   69343.2                           60398564.0000
+    2:32:11 1725409.0      3.96   23220.9   71990.2                           60331712.0000
+
+  Beginning Constant Register Removal
+  -----------------------------------
+    2:35:25 1726846.0      2.50   15221.1   69407.7                           60410012.0000
+    2:35:26 1726846.0      2.50   15221.1   69407.7                           60410012.0000
+    2:36:32 1726842.2      2.48   15142.6   69407.7                           60409920.0000
+
+  Beginning Global Optimizations
+  ------------------------------
+  Numerical Synthesis (Phase 1)
+  Numerical Synthesis (Phase 2)
+  Global Optimization (Phase 1)
+  Global Optimization (Phase 2)
+  Global Optimization (Phase 3)
+  Global Optimization (Phase 4)
+  Global Optimization (Phase 5)
+  Global Optimization (Phase 6)
+  Global Optimization (Phase 7)
+  Global Optimization (Phase 8)
+  Global Optimization (Phase 9)
+  Global Optimization (Phase 10)
+  Global Optimization (Phase 11)
+  Global Optimization (Phase 12)
+  Global Optimization (Phase 13)
+  Global Optimization (Phase 14)
+  Global Optimization (Phase 15)
+  Global Optimization (Phase 16)
+  Global Optimization (Phase 17)
+  Global Optimization (Phase 18)
+  Global Optimization (Phase 19)
+  Global Optimization (Phase 20)
+  Global Optimization (Phase 21)
+  Global Optimization (Phase 22)
+  Global Optimization (Phase 23)
+  Global Optimization (Phase 24)
+  Global Optimization (Phase 25)
+  Global Optimization (Phase 26)
+  Global Optimization (Phase 27)
+  Global Optimization (Phase 28)
+  Global Optimization (Phase 29)
+  Global Optimization (Phase 30)
+  Global Optimization (Phase 31)
+  Global Optimization (Phase 32)
+  Global Optimization (Phase 33)
+  Global Optimization (Phase 34)
+  Global Optimization (Phase 35)
+  Global Optimization (Phase 36)
+  Global Optimization (Phase 37)
+
+  Beginning Isolate Ports
+  -----------------------
+
+  Beginning Delay Optimization
+  ----------------------------
+    2:49:10  836247.6      0.31     720.4   10015.6                           18277522.0000
+  Mapping 'top_DP_OP_55J2_127_4243_0'
+    2:49:15  836407.2      0.32     720.4   10015.6                           18283048.0000
+    2:49:15  836404.0      0.29     720.2   10015.6                           18282944.0000
+  Mapping 'top_DP_OP_54J2_126_4243_0'
+    2:49:17  836562.3      0.31     720.2   10015.6                           18288510.0000
+    2:49:17  836561.5      0.29     720.2   10015.6                           18288474.0000
+  Mapping 'top_DP_OP_54J2_126_4243_1'
+    2:49:23  836720.8      0.31     720.2   10015.6                           18294082.0000
+    2:49:23  836720.0      0.29     720.2   10015.6                           18294046.0000
+  Mapping 'top_DP_OP_54J2_126_4243_2'
+    2:49:24  836878.3      0.31     720.2   10015.6                           18299612.0000
+    2:49:24  836877.5      0.29     720.2   10015.6                           18299574.0000
+  Mapping 'top_DP_OP_54J2_126_4243_3'
+    2:49:26  837035.8      0.31     720.2   10015.6                           18305140.0000
+    2:49:26  837035.0      0.29     720.2   10015.6                           18305104.0000
+  Mapping 'top_DP_OP_54J2_126_4243_4'
+    2:49:28  837193.2      0.31     720.2   10015.6                           18310670.0000
+    2:49:28  837192.4      0.29     720.1   10015.6                           18310634.0000
+  Mapping 'top_DP_OP_54J2_126_4243_5'
+    2:49:37  837350.7      0.31     720.2   10015.6                           18316200.0000
+    2:49:37  837349.9      0.29     720.1   10015.6                           18316162.0000
+  Mapping 'top_DP_OP_54J2_126_4243_6'
+    2:49:39  837511.9      0.31     720.1   10015.6                           18321872.0000
+    2:49:39  837511.1      0.29     720.1   10015.6                           18321836.0000
+  Mapping 'top_DP_OP_54J2_126_4243_7'
+    2:49:40  837668.3      0.31     720.1   10015.6                           18327344.0000
+    2:49:40  837667.5      0.29     720.1   10015.6                           18327308.0000
+  Mapping 'top_DP_OP_54J2_126_4243_8'
+    2:49:41  837824.7      0.31     720.1   10015.6                           18332816.0000
+    2:49:42  837823.9      0.29     720.1   10015.6                           18332780.0000
+  Mapping 'top_DP_OP_54J2_126_4243_9'
+    2:49:44  837982.2      0.31     720.1   10015.6                           18338346.0000
+    2:49:48  837981.4      0.29     720.1   10015.6                           18338308.0000
+  Mapping 'top_DW01_add_2'
+  Mapping 'top_DW01_add_3'
+  Mapping 'top_DP_OP_264J1_123_8308_0'
+    2:49:59  838172.9      0.33     718.6   10030.7                           18345122.0000
+    2:49:59  838170.0      0.29     718.5   10021.8                           18345002.0000
+  Mapping 'top_DP_OP_263J1_122_8308_0'
+    2:50:00  838172.9      0.33     718.6   10030.7                           18345122.0000
+    2:50:00  838170.0      0.29     718.5   10021.8                           18345002.0000
+    2:55:34  845281.8      0.18     455.6    9848.3                           18601594.0000
+    2:55:34  845281.8      0.18     455.6    9848.3                           18601594.0000
+    3:01:54  844796.1      0.18     455.8    9848.3                           18588132.0000
+.........................................
+    3:12:16  843149.0      0.21     506.5   10529.2                           18549170.0000
+    3:17:25  726986.8  84478.76 390126240.0 709752070098.6                           15661486.0000
+
+  Beginning WLM Backend Optimization
+  --------------------------------------
+............................................................
+    4:14:49  726454.8  84478.76 390126208.0 709752041290.2                           15631376.0000
+    4:18:09  725916.9  84478.71 390126144.0 709718255797.3                           15596029.0000
+    4:19:43  725514.7  84478.71 390126048.0 709622532403.4                           15574550.0000
+    4:21:03  725198.2  84478.71 390125856.0 709435104557.4                           15556950.0000
+    4:21:58  724849.2  84478.71 390108032.0 709118062889.6                           15537376.0000
+    4:23:06  724514.3  84478.71 390092640.0 708989722999.4                           15517730.0000
+    4:24:14  724116.9  84478.50 390091872.0 708736449917.4                           15495971.0000
+    4:25:40  723645.6  84463.16 390080704.0 708711711106.3                           15469424.0000
+    4:27:10  723190.2  84463.16 390080704.0 708557817526.2                           15441320.0000
+    4:29:19  722783.7  84463.16 390080704.0 708435355690.3                           15416924.0000
+    4:30:21  722301.2  84463.16 390080704.0 708420357899.7                           15395810.0000
+    4:30:34  721767.3  84463.16 390080704.0 708420354639.1                           15377644.0000
+    4:30:53  721259.5  84463.16 390080704.0 708420347944.2                           15360509.0000
+    4:31:04  720718.5  84463.16 390080704.0 708420345534.7                           15341796.0000
+    4:31:15  720231.2  84463.16 390080704.0 708420343166.8                           15325351.0000
+    4:31:33  719719.9  84463.16 390080704.0 708420340985.0                           15307611.0000
+    4:31:49  719153.6  84463.16 390080928.0 708420338331.0                           15287904.0000
+    4:32:24  717968.9  84463.80 390081056.0 707072934670.7                           15244311.0000
+    4:32:51  716753.8  84464.24 390080992.0 705303754651.7                           15199602.0000
+    4:34:13  715581.0  84464.24 390080832.0 703581159742.0                           15155528.0000
+    4:40:08  714418.8  84464.24 389957952.0 703559863356.0                           15109348.0000
+    4:48:10  712865.4  84464.24 389954880.0 702971970048.7                           15045555.0000
+    4:52:15  711288.8  84294.48 389824512.0 702654964696.3                           14983865.0000
+    4:55:05  710079.8  84294.48 389824512.0 702569049943.5                           14943218.0000
+    4:56:56  708554.8  84294.48 389826816.0 699820969097.8                           14890446.0000
+    4:57:55  706817.3  84294.48 389833216.0 688043128496.3                           14824944.0000
+    4:58:19  706168.3  84294.48 389833216.0 686126789494.9                           14800551.0000
+    4:58:23  706105.0  84294.48 389833216.0 686061612156.4                           14798031.0000
+    4:58:58  706238.3  84294.48 389811520.0 686059470069.0                           14802198.0000
+    5:00:09  706226.5  84294.48 389810656.0 686059456017.6                           14801356.0000
+    5:00:22  706142.2  84294.48 389807136.0 686059339938.2                           14796324.0000
+    5:00:38  706009.0  84294.48 389799328.0 686058758106.6                           14788710.0000
+    5:01:00  705938.7  84294.48 389791232.0 686058715630.7                           14783469.0000
+    5:01:18  705883.4  84294.48 389275680.0 686058113628.7                           14779085.0000
+    5:01:20  705883.4  84294.48 389275680.0 686058113628.7                           14779085.0000
+    5:04:02  699835.6  84263.32 389575392.0 682771267606.7                           14427584.0000
+    5:04:04  699835.6  84263.32 389575392.0 682771267606.7                           14427584.0000
+    5:04:12  700790.6  81453.41 387451456.0 682813099548.0                           14466694.0000
+    5:04:12  700790.6  81453.41 387451456.0 682813099548.0                           14466694.0000
+    5:04:12  700791.1  81453.38 387451456.0 682813099547.9                           14466734.0000
+    5:04:13  700791.1  81453.38 387451456.0 682813099547.9                           14466734.0000
+    5:04:13  700791.1  81453.38 387451456.0 682813099547.9                           14466734.0000
+    5:04:13  700791.1  81453.38 387451456.0 682813099547.9                           14466734.0000
+    5:05:31  704021.7  58484.50 262584768.0 684687214443.3                           14580970.0000
+    5:05:32  704021.7  58484.50 262584768.0 684687214443.3                           14580970.0000
+    5:05:32  704021.7  58484.50 262584768.0 684687214443.3                           14580970.0000
+    5:05:32  704021.7  58484.50 262584768.0 684687214443.3                           14580970.0000
+    5:05:33  704021.7  58484.50 262584768.0 684687214443.3                           14580970.0000
+    5:05:33  704021.7  58484.50 262584768.0 684687214443.3                           14580970.0000
+    5:05:33  704021.7  58484.50 262584768.0 684687214443.3                           14580970.0000
+    5:05:34  704021.7  58484.50 262584768.0 684687214443.3                           14580970.0000
+    5:05:34  704021.7  58484.50 262584768.0 684687214443.3                           14580970.0000
+    5:05:34  704021.7  58484.50 262584768.0 684687214443.3                           14580970.0000
+    5:05:35  704021.7  58484.50 262584768.0 684687214443.3                           14580970.0000
+
+
+  Beginning Design Rule Fixing  (max_transition)  (max_fanout)  (max_capacitance)
+  ----------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    5:05:35  704021.7  58484.50 262584768.0 684687214443.3                           14580970.0000
+  Global Optimization (Phase 38)
+  Global Optimization (Phase 39)
+  Global Optimization (Phase 40)
+    5:52:59  829831.7      1.18    4248.3   55781.9 cl[9].u_cluster/pe[1].u_pe/accumulator_reg[63]/D 20396516.0000
+    6:06:11  828208.8      0.98    3921.8   38667.6 net1426770                20312784.0000
+    6:08:31  828231.7      0.98    3921.7   32561.4 net1288541                20313966.0000
+    6:12:09  826189.9      0.87    3661.5   29083.3 cl[0].u_cluster/pe[7].u_pe/accumulator_reg[63]/D 20208328.0000
+    6:12:22  824797.4      0.83    3585.8   27821.3 cl[5].u_cluster/pe[7].u_pe/accumulator_reg[63]/D 20132956.0000
+    6:12:38  823209.4      0.81    3504.7   26968.7 cl[9].u_cluster/u_unit/r_val_reg[5]/D 20046588.0000
+    6:12:51  821887.1      0.79    3404.8   26065.0 cl[5].u_cluster/pe[7].u_pe/accumulator_reg[63]/D 19973602.0000
+    6:13:01  821024.2      0.78    3367.9   25177.4 cl[0].u_cluster/pe[2].u_pe/accumulator_reg[61]/D 19926060.0000
+    6:13:11  819612.2      0.77    3316.8   24030.0 cl[7].u_cluster/pe[7].u_pe/accumulator_reg[63]/D 19848982.0000
+    6:13:17  818358.3      0.75    3270.5   23634.8 cl[2].u_cluster/pe[2].u_pe/accumulator_reg[52]/D 19780234.0000
+    6:13:26  817086.3      0.74    3215.5   23175.2 cl[10].u_cluster/pe[5].u_pe/accumulator_reg[61]/D 19710876.0000
+    6:13:32  815417.7      0.72    3133.0   22740.8 cl[9].u_cluster/pe[7].u_pe/accumulator_reg[61]/D 19620756.0000
+    6:13:39  813454.1      0.71    3057.6   22319.2 cl[0].u_cluster/pe[2].u_pe/accumulator_reg[60]/D 19514144.0000
+    6:13:44  812156.5      0.70    2992.3   22122.3 cl[3].u_cluster/pe[5].u_pe/accumulator_reg[54]/D 19443062.0000
+    6:13:50  810590.8      0.68    2933.9   21874.2 cl[4].u_cluster/pe[1].u_pe/accumulator_reg[63]/D 19358120.0000
+    6:13:55  809505.8      0.67    2895.9   21825.6 cl[5].u_cluster/pe[5].u_pe/accumulator_reg[61]/D 19298280.0000
+    6:14:00  808089.1      0.66    2841.3   21709.3 cl[3].u_cluster/pe[1].u_pe/accumulator_reg[60]/D 19220474.0000
+    6:14:07  806746.6      0.65    2782.2   21656.1 cl[0].u_cluster/pe[1].u_pe/accumulator_reg[60]/D 19147238.0000
+    6:14:14  805368.2      0.64    2716.6   21573.2 cl[8].u_cluster/pe[2].u_pe/accumulator_reg[63]/D 19072368.0000
+    6:14:22  803721.1      0.63    2605.3   21484.3 cl[10].u_cluster/pe[0].u_pe/accumulator_reg[53]/D 18983554.0000
+    6:14:26  802950.8      0.62    2579.6   21476.6 cl[6].u_cluster/pe[0].u_pe/accumulator_reg[63]/D 18941532.0000
+    6:14:32  801258.8      0.60    2523.6   21390.4 cl[9].u_cluster/pe[2].u_pe/accumulator_reg[63]/D 18850410.0000
+    6:14:39  799997.9      0.59    2437.3   21319.6 cl[6].u_cluster/pe[7].u_pe/accumulator_reg[54]/D 18782126.0000
+    6:14:46  798821.7      0.57    2365.4   21177.1 cl[4].u_cluster/pe[4].u_pe/accumulator_reg[63]/D 18719448.0000
+    6:14:53  797984.0      0.56    2330.1   21030.0 cl[0].u_cluster/pe[4].u_pe/accumulator_reg[52]/D 18674222.0000
+    6:14:58  797261.1      0.55    2300.0   20951.0 cl[7].u_cluster/pe[5].u_pe/accumulator_reg[63]/D 18634162.0000
+    6:15:04  796313.0      0.53    2232.5   20538.1 cl[1].u_cluster/pe[2].u_pe/accumulator_reg[52]/D 18582578.0000
+    6:15:10  795470.6      0.52    2195.8   20309.1 cl[7].u_cluster/pe[7].u_pe/accumulator_reg[15]/D 18536160.0000
+    6:15:17  794683.8      0.51    2143.4   20064.9 cl[0].u_cluster/pe[5].u_pe/accumulator_reg[31]/D 18492944.0000
+    6:15:23  793826.5      0.50    2107.9   19815.6 cl[5].u_cluster/pe[6].u_pe/accumulator_reg[63]/D 18445796.0000
+    6:15:29  793041.8      0.49    2058.8   19658.1 cl[0].u_cluster/pe[4].u_pe/accumulator_reg[40]/D 18403076.0000
+    6:15:35  792212.4      0.48    2017.0   19472.8 cl[0].u_cluster/pe[4].u_pe/accumulator_reg[63]/D 18357552.0000
+    6:15:43  791468.6      0.47    1951.3   19246.3 cl[6].u_cluster/pe[1].u_pe/accumulator_reg[41]/D 18316730.0000
+    6:15:49  790582.3      0.46    1923.1   19157.0 cl[8].u_cluster/pe[2].u_pe/accumulator_reg[63]/D 18268344.0000
+    6:15:56  789804.5      0.46    1900.3   19049.2 cl[7].u_cluster/pe[4].u_pe/accumulator_reg[63]/D 18226502.0000
+    6:16:01  789398.1      0.45    1876.9   19024.5 cl[9].u_cluster/pe[5].u_pe/accumulator_reg[60]/D 18203756.0000
+    6:16:07  788585.7      0.44    1827.0   18845.5 cl[3].u_cluster/pe[4].u_pe/accumulator_reg[31]/D 18158940.0000
+    6:16:14  787941.5      0.44    1787.0   18669.6 cl[7].u_cluster/pe[4].u_pe/accumulator_reg[63]/D 18123498.0000
+    6:16:20  787084.2      0.43    1751.5   18618.8 cl[9].u_cluster/pe[4].u_pe/accumulator_reg[63]/D 18076544.0000
+    6:16:25  786240.1      0.42    1714.8   18516.8 cl[5].u_cluster/pe[7].u_pe/accumulator_reg[63]/D 18030620.0000
+    6:16:31  785437.6      0.41    1683.4   18449.8 cl[6].u_cluster/pe[3].u_pe/accumulator_reg[63]/D 17986916.0000
+    6:16:36  784702.9      0.41    1658.8   18396.1 cl[0].u_cluster/pe[6].u_pe/accumulator_reg[52]/D 17946338.0000
+    6:16:41  783901.5      0.40    1609.4   18281.6 cl[8].u_cluster/pe[5].u_pe/accumulator_reg[61]/D 17902868.0000
+    6:16:45  783181.1      0.39    1572.5   18196.7 cl[0].u_cluster/pe[6].u_pe/accumulator_reg[60]/D 17863624.0000
+    6:16:51  782670.2      0.39    1550.5   18187.9 cl[0].u_cluster/pe[0].u_pe/accumulator_reg[63]/D 17835208.0000
+    6:16:57  781943.4      0.38    1511.7   18161.4 cl[0].u_cluster/pe[0].u_pe/accumulator_reg[50]/D 17794756.0000
+    6:17:04  781346.0      0.38    1472.5   18123.9 cl[8].u_cluster/pe[2].u_pe/accumulator_reg[52]/D 17761764.0000
+    6:17:11  780767.5      0.37    1454.6   18113.0 cl[0].u_cluster/pe[4].u_pe/accumulator_reg[15]/D 17729690.0000
+    6:17:16  780357.3      0.37    1436.0   18101.5 cl[7].u_cluster/pe[0].u_pe/accumulator_reg[14]/D 17706848.0000
+    6:17:21  779734.6      0.36    1405.0   18001.5 cl[3].u_cluster/pe[1].u_pe/accumulator_reg[62]/D 17671636.0000
+    6:17:28  779218.0      0.36    1383.7   17912.9 cl[5].u_cluster/pe[4].u_pe/accumulator_reg[63]/D 17643088.0000
+    6:17:33  778740.0      0.35    1355.7   17908.4 cl[3].u_cluster/pe[5].u_pe/accumulator_reg[31]/D 17616356.0000
+    6:17:39  778043.9      0.34    1312.0   17904.9 cl[9].u_cluster/pe[7].u_pe/accumulator_reg[63]/D 17578330.0000
+    6:17:44  777283.7      0.34    1285.9   17837.3 cl[3].u_cluster/pe[3].u_pe/accumulator_reg[14]/D 17536772.0000
+    6:17:48  776748.2      0.33    1265.8   17837.3 cl[4].u_cluster/u_unit/r_val_reg[5]/D 17507496.0000
+    6:17:53  776333.2      0.33    1239.8   17822.7 cl[4].u_cluster/pe[0].u_pe/accumulator_reg[53]/D 17484552.0000
+    6:17:58  776051.0      0.32    1215.8   17821.9 cl[8].u_cluster/pe[2].u_pe/accumulator_reg[63]/D 17467684.0000
+    6:18:03  775592.7      0.32    1186.6   17820.9 cl[9].u_cluster/pe[7].u_pe/accumulator_reg[52]/D 17441586.0000
+    6:18:08  775373.8      0.31    1172.6   17818.0 cl[5].u_cluster/pe[1].u_pe/accumulator_reg[15]/D 17428254.0000
+    6:18:13  775092.9      0.31    1147.3   17818.0 cl[3].u_cluster/u_unit/r_val_reg[6]/D 17412040.0000
+    6:18:18  774959.1      0.30    1133.1   17815.9 cl[6].u_cluster/u_unit/r_val_reg[5]/D 17403264.0000
+    6:18:23  774709.0      0.30    1106.2   17807.1 cl[7].u_cluster/u_unit/r_val_reg[5]/D 17388884.0000
+    6:18:27  774599.2      0.30    1089.3   17807.1 cl[0].u_cluster/pe[3].u_pe/accumulator_reg[15]/D 17382170.0000
+    6:18:31  774421.5      0.29    1071.3   17807.1 cl[7].u_cluster/pe[5].u_pe/accumulator_reg[61]/D 17371160.0000
+    6:18:37  774152.8      0.29    1045.9   17791.3 cl[8].u_cluster/u_unit/r_val_reg[5]/D 17354812.0000
+    6:18:43  774067.5      0.28    1015.2   17722.8 cl[9].u_cluster/pe[0].u_pe/accumulator_reg[31]/D 17349146.0000
+    6:18:48  773913.4      0.28     997.6   17722.8 cl[2].u_cluster/pe[4].u_pe/accumulator_reg[62]/D 17339800.0000
+    6:18:52  773866.9      0.28     975.8   17722.8 cl[0].u_cluster/pe[2].u_pe/accumulator_reg[63]/D 17336194.0000
+    6:18:57  773666.3      0.27     965.2   17720.8 cl[6].u_cluster/pe[0].u_pe/accumulator_reg[49]/D 17325012.0000
+    6:19:02  773609.9      0.27     954.8   17140.8 net1470341                17320608.0000
+    6:19:18  773642.7      0.27     947.8   13826.0 net1266814                17321520.0000
+    6:19:31  773637.9      0.27     944.0   12916.1 cl[3].u_cluster/pe[4].u_pe/accumulator_reg[63]/D 17319924.0000
+    6:19:33  773612.3      0.27     934.9   12916.1                           17317568.0000
+    6:20:02  771766.0      0.23     690.7   12992.9                           17242228.0000
+
+
+  Beginning Leakage Power Optimization  (max_leakage_power 0)
+  ------------------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    6:20:02  771766.0      0.23     690.7   12992.9                           17242228.0000
+  Global Optimization (Phase 41)
+  Global Optimization (Phase 42)
+  Global Optimization (Phase 43)
+  Global Optimization (Phase 44)
+  Global Optimization (Phase 45)
+  Global Optimization (Phase 46)
+  Global Optimization (Phase 47)
+  Global Optimization (Phase 48)
+  Global Optimization (Phase 49)
+  Global Optimization (Phase 50)
+  Global Optimization (Phase 51)
+  Global Optimization (Phase 52)
+  Global Optimization (Phase 53)
+  Global Optimization (Phase 54)
+  Global Optimization (Phase 55)
+  Global Optimization (Phase 56)
+  Global Optimization (Phase 57)
+  Global Optimization (Phase 58)
+  Global Optimization (Phase 59)
+  Global Optimization (Phase 60)
+  Global Optimization (Phase 61)
+  Global Optimization (Phase 62)
+  Global Optimization (Phase 63)
+    6:30:53  748604.1      0.20     402.1    9446.2 cl[0].u_cluster/pe[6].u_pe/accumulator_reg[46]/D 16707340.0000
+    6:30:56  748749.8      0.19     400.0    9446.2 cl[7].u_cluster/pe[6].u_pe/accumulator_reg[47]/D 16711460.0000
+    6:30:58  748850.4      0.19     397.7    9446.2                           16714281.0000
+    6:30:58  748849.9      0.19     397.7    9446.2                           16714272.0000
+    6:31:00  748849.9      0.19     397.7    9446.2                           16714272.0000
+    6:32:08  708900.1      0.19     395.1    9446.2                           14485943.0000
+    6:32:11  708900.1      0.19     395.1    9446.2                           14485943.0000
+    6:32:11  708907.3      0.19     395.0    9446.2                           14486201.0000
+    6:32:11  708907.3      0.19     395.0    9446.2                           14486201.0000
+    6:32:11  708910.0      0.19     395.0    9446.2                           14486400.0000
+    6:32:12  708910.0      0.19     395.0    9446.2                           14486400.0000
+    6:32:12  708911.0      0.19     394.8    9446.2                           14486459.0000
+    6:32:12  708911.0      0.19     394.8    9446.2                           14486459.0000
+    6:32:24  711708.5      0.14     267.8    9536.7                           14586055.0000
+    6:32:24  711708.5      0.14     267.8    9536.7                           14586055.0000
+    6:32:26  711834.6      0.13     261.8    9540.7                           14590190.0000
+    6:32:27  711834.6      0.13     261.8    9540.7                           14590190.0000
+    6:32:28  711955.4      0.13     238.3    9546.1                           14594654.0000
+    6:32:29  711955.4      0.13     238.3    9546.1                           14594654.0000
+    6:32:29  712040.2      0.13     236.1    9546.1                           14597423.0000
+    6:32:29  712040.2      0.13     236.1    9546.1                           14597423.0000
+    6:32:30  712117.4      0.13     232.5    9546.1                           14600157.0000
+    6:32:30  712117.4      0.13     232.5    9546.1                           14600157.0000
+    6:32:30  712117.4      0.13     232.4    9546.1                           14600118.0000
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    6:33:05  711728.2      0.13     231.7    9546.1                           14592196.0000
+    6:34:29  706075.5      0.16     314.5    9488.9                           14426755.0000
+    6:34:33  706221.2      0.13     266.5    9446.5                           14432794.0000
+    6:34:35  706221.2      0.13     266.5    9446.5                           14432794.0000
+    6:35:24  705994.1      0.13     258.1    9446.5                           14412679.0000
+    6:35:35  705920.9      0.13     258.2    9446.5                           14409961.0000
+    6:35:40  705908.1      0.13     258.2    9446.5                           14409609.0000
+    6:35:45  705898.8      0.13     257.4    9446.5                           14409345.0000
+    6:35:50  705892.5      0.13     257.5    9446.5                           14409173.0000
+    6:35:55  705884.5      0.13     257.3    9446.5                           14408957.0000
+    6:36:31  705833.4      0.13     257.3    9446.5                           14407579.0000
+    6:38:10  705663.7      0.13     257.3    9446.5                           14403003.0000
+    6:40:01  704942.8      0.13     257.4    9446.5                           14388396.0000
+    6:41:45  704357.4      0.13     257.5    9446.5                           14373477.0000
+    6:42:16  704165.8      0.13     257.3    9445.0                           14367977.0000
+    6:42:53  704149.6      0.13     253.6    9227.3 cl[1].u_cluster/pe[0].u_pe/accumulator_reg[30]/D 14366551.0000
+    6:42:57  704299.6      0.12     237.2    9326.9 cl[10].u_cluster/pe[2].u_pe/accumulator_reg[63]/D 14372045.0000
+    6:43:00  704406.0      0.12     228.8    9326.9 cl[8].u_cluster/pe[7].u_pe/accumulator_reg[50]/D 14375671.0000
+    6:43:03  704508.5      0.11     224.8    9386.2 cl[2].u_cluster/pe[0].u_pe/accumulator_reg[14]/D 14379228.0000
+    6:43:07  704677.9      0.11     217.7    9587.5 cl[0].u_cluster/pe[6].u_pe/accumulator_reg[15]/D 14385376.0000
+    6:43:11  704804.8      0.11     213.6    9600.6 cl[3].u_cluster/pe[2].u_pe/accumulator_reg[14]/D 14389193.0000
+    6:43:14  704894.4      0.11     210.4    9661.4 cl[9].u_cluster/pe[6].u_pe/accumulator_reg[31]/D 14392185.0000
+    6:43:18  704991.8      0.10     205.3    9706.4 cl[7].u_cluster/pe[1].u_pe/accumulator_reg[54]/D 14395259.0000
+    6:43:21  705156.2      0.10     201.3    9926.1 cl[5].u_cluster/pe[2].u_pe/accumulator_reg[48]/D 14401290.0000
+    6:43:26  705315.8      0.10     197.1    9970.6 cl[4].u_cluster/pe[2].u_pe/accumulator_reg[63]/D 14406122.0000
+    6:43:30  705445.3      0.10     193.3   10139.9 cl[8].u_cluster/pe[6].u_pe/accumulator_reg[31]/D 14410844.0000
+    6:43:33  705578.8      0.10     189.3   10289.2 cl[10].u_cluster/pe[3].u_pe/accumulator_reg[63]/D 14415817.0000
+    6:43:36  705692.2      0.10     186.0   10400.2 cl[5].u_cluster/pe[7].u_pe/accumulator_reg[47]/D 14419514.0000
+    6:43:39  705808.7      0.10     182.6   10403.9 cl[3].u_cluster/pe[4].u_pe/accumulator_reg[52]/D 14422852.0000
+    6:43:42  705977.6      0.09     178.0   10607.4 cl[4].u_cluster/pe[0].u_pe/accumulator_reg[47]/D 14428624.0000
+    6:43:44  706142.2      0.09     174.4   10893.0 cl[3].u_cluster/pe[2].u_pe/accumulator_reg[31]/D 14434599.0000
+    6:43:47  706277.1      0.09     171.8   11002.2 cl[9].u_cluster/pe[2].u_pe/accumulator_reg[47]/D 14439148.0000
+    6:43:50  706394.4      0.09     168.3   11058.1 cl[1].u_cluster/pe[5].u_pe/accumulator_reg[63]/D 14442982.0000
+    6:43:53  706483.0      0.09     166.0   11146.9 cl[10].u_cluster/pe[3].u_pe/accumulator_reg[63]/D 14446234.0000
+    6:43:56  706626.9      0.09     162.1   11194.9 cl[5].u_cluster/pe[0].u_pe/accumulator_reg[31]/D 14450733.0000
+    6:43:58  706750.8      0.09     160.4   11294.3 cl[6].u_cluster/pe[2].u_pe/accumulator_reg[63]/D 14454943.0000
+    6:44:01  706879.0      0.09     157.5   11397.0 cl[8].u_cluster/pe[7].u_pe/accumulator_reg[47]/D 14458897.0000
+    6:44:04  706994.0      0.08     155.5   11502.4 cl[8].u_cluster/pe[4].u_pe/accumulator_reg[47]/D 14462723.0000
+    6:44:07  707118.4      0.08     152.9   11554.2 cl[9].u_cluster/pe[6].u_pe/accumulator_reg[40]/D 14466604.0000
+    6:44:10  707264.7      0.08     151.0   11714.1 cl[9].u_cluster/pe[1].u_pe/accumulator_reg[63]/D 14471654.0000
+    6:44:12  707379.1      0.08     148.5   11852.3 cl[8].u_cluster/pe[5].u_pe/accumulator_reg[63]/D 14475635.0000
+    6:44:15  707480.7      0.08     145.9   11897.8 cl[9].u_cluster/pe[6].u_pe/accumulator_reg[63]/D 14478888.0000
+    6:44:18  707602.0      0.08     142.7   12014.2 cl[7].u_cluster/pe[0].u_pe/accumulator_reg[63]/D 14483116.0000
+    6:44:21  707701.8      0.08     139.9   12124.6 cl[8].u_cluster/pe[1].u_pe/accumulator_reg[52]/D 14486630.0000
+    6:44:23  707768.8      0.08     138.3   12168.8 cl[0].u_cluster/pe[6].u_pe/accumulator_reg[31]/D 14488791.0000
+    6:44:26  707867.5      0.08     136.5   12286.3 cl[8].u_cluster/pe[5].u_pe/accumulator_reg[41]/D 14492277.0000
+    6:44:29  707959.5      0.08     132.1   12382.5 cl[2].u_cluster/pe[7].u_pe/accumulator_reg[47]/D 14495822.0000
+    6:44:31  708027.1      0.07     130.2   12341.1 cl[5].u_cluster/pe[7].u_pe/accumulator_reg[31]/D 14497555.0000
+    6:44:34  708142.3      0.07     127.9   12482.4 cl[10].u_cluster/pe[4].u_pe/accumulator_reg[63]/D 14501436.0000
+    6:44:36  708227.7      0.07     126.5   12534.3 cl[1].u_cluster/pe[4].u_pe/accumulator_reg[47]/D 14504004.0000
+    6:44:39  708317.0      0.07     124.2   12631.0 cl[4].u_cluster/pe[1].u_pe/accumulator_reg[47]/D 14507153.0000
+    6:44:42  708452.7      0.07     122.2   12810.9 cl[9].u_cluster/pe[2].u_pe/accumulator_reg[54]/D 14512096.0000
+    6:44:46  708560.7      0.07     120.2   12967.0 cl[5].u_cluster/pe[2].u_pe/accumulator_reg[63]/D 14515913.0000
+    6:44:48  708662.0      0.07     118.8   13055.9 cl[1].u_cluster/pe[2].u_pe/accumulator_reg[31]/D 14519161.0000
+    6:44:51  708742.9      0.07     117.3   13140.3 cl[4].u_cluster/pe[5].u_pe/accumulator_reg[43]/D 14521821.0000
+    6:44:54  708863.9      0.07     115.0   13235.6 cl[0].u_cluster/pe[4].u_pe/accumulator_reg[47]/D 14525754.0000
+    6:44:56  708954.9      0.07     112.9   13288.9 cl[4].u_cluster/pe[6].u_pe/accumulator_reg[52]/D 14528573.0000
+    6:44:59  709041.4      0.07     110.9   13333.3 cl[4].u_cluster/pe[5].u_pe/accumulator_reg[38]/D 14531098.0000
+    6:45:02  709157.3      0.07     109.7   13488.6 cl[9].u_cluster/pe[6].u_pe/accumulator_reg[45]/D 14535069.0000
+    6:45:04  709252.3      0.07     107.9   13557.5 cl[7].u_cluster/pe[0].u_pe/accumulator_reg[31]/D 14538018.0000
+    6:45:07  709373.9      0.06     106.5   13646.1 cl[5].u_cluster/pe[0].u_pe/accumulator_reg[63]/D 14541911.0000
+    6:45:10  709472.8      0.06     105.1   13706.4 cl[1].u_cluster/pe[3].u_pe/accumulator_reg[63]/D 14544927.0000
+    6:45:13  709556.9      0.06     103.8   13750.8 cl[10].u_cluster/pe[1].u_pe/accumulator_reg[63]/D 14547314.0000
+    6:45:16  709710.1      0.06     101.5   13904.6 cl[10].u_cluster/pe[1].u_pe/accumulator_reg[15]/D 14552778.0000
+    6:45:18  709804.0      0.06      99.5   13949.0 cl[2].u_cluster/pe[6].u_pe/accumulator_reg[15]/D 14555488.0000
+    6:45:21  709916.5      0.06      98.1   14045.4 cl[5].u_cluster/pe[0].u_pe/accumulator_reg[40]/D 14558919.0000
+    6:45:24  710030.1      0.06      96.7   14146.5 cl[4].u_cluster/pe[2].u_pe/accumulator_reg[54]/D 14562672.0000
+    6:45:26  710092.9      0.06      95.6   14195.7 cl[6].u_cluster/pe[3].u_pe/accumulator_reg[38]/D 14564761.0000
+    6:45:29  710152.4      0.06      93.6   14199.4 cl[10].u_cluster/pe[5].u_pe/accumulator_reg[50]/D 14566480.0000
+    6:45:31  710224.3      0.06      92.6   14213.5 cl[4].u_cluster/pe[3].u_pe/accumulator_reg[63]/D 14568460.0000
+    6:45:33  710310.4      0.06      90.8   14342.8 cl[2].u_cluster/pe[5].u_pe/accumulator_reg[43]/D 14571400.0000
+    6:45:35  710372.4      0.06      89.6   14342.8 cl[5].u_cluster/pe[1].u_pe/accumulator_reg[63]/D 14573100.0000
+    6:45:37  710457.8      0.06      88.5   14432.7 cl[4].u_cluster/pe[1].u_pe/accumulator_reg[31]/D 14575867.0000
+    6:45:39  710531.8      0.06      87.2   14494.3 cl[4].u_cluster/pe[2].u_pe/accumulator_reg[40]/D 14578100.0000
+    6:45:41  710631.0      0.06      86.1   14549.2 cl[3].u_cluster/pe[2].u_pe/accumulator_reg[63]/D 14581271.0000
+    6:45:43  710712.9      0.05      85.2   14636.9 cl[1].u_cluster/pe[6].u_pe/accumulator_reg[15]/D 14583995.0000
+    6:45:46  710786.3      0.05      84.1   14681.3 cl[2].u_cluster/pe[7].u_pe/accumulator_reg[47]/D 14586257.0000
+    6:45:48  710844.8      0.05      83.0   14681.3 cl[5].u_cluster/pe[6].u_pe/accumulator_reg[54]/D 14587724.0000
+    6:45:50  710923.0      0.05      81.9   14687.5 cl[6].u_cluster/pe[0].u_pe/accumulator_reg[51]/D 14590229.0000
+    6:45:53  711009.2      0.05      80.5   14731.9 cl[5].u_cluster/pe[0].u_pe/accumulator_reg[15]/D 14593015.0000
+    6:45:55  711081.8      0.05      79.9   14840.3 cl[2].u_cluster/pe[4].u_pe/accumulator_reg[54]/D 14595519.0000
+    6:45:58  711157.1      0.05      79.0   14873.2 cl[0].u_cluster/pe[1].u_pe/accumulator_reg[31]/D 14597768.0000
+    6:46:00  711235.1      0.05      78.0   14922.1 cl[4].u_cluster/pe[4].u_pe/accumulator_reg[31]/D 14600179.0000
+    6:46:02  711295.4      0.05      76.9   14922.1 cl[6].u_cluster/pe[0].u_pe/accumulator_reg[63]/D 14602006.0000
+    6:46:06  711340.9      0.05      74.7   14918.7 cl[8].u_cluster/pe[1].u_pe/accumulator_reg[45]/D 14603151.0000
+    6:46:08  711400.2      0.05      73.7   14919.2 cl[4].u_cluster/pe[0].u_pe/accumulator_reg[31]/D 14604625.0000
+    6:46:10  711457.4      0.05      72.9   14920.2 cl[5].u_cluster/pe[7].u_pe/accumulator_reg[63]/D 14606218.0000
+    6:46:13  711534.3      0.05      72.0   14964.6 cl[8].u_cluster/pe[6].u_pe/accumulator_reg[47]/D 14608549.0000
+    6:46:16  711617.3      0.05      71.3   15060.5 cl[10].u_cluster/pe[2].u_pe/accumulator_reg[15]/D 14611177.0000
+    6:46:18  711700.8      0.05      70.1   15164.0 cl[1].u_cluster/pe[0].u_pe/accumulator_reg[50]/D 14613918.0000
+    6:46:21  711754.6      0.05      69.2   15172.2 cl[6].u_cluster/pe[6].u_pe/accumulator_reg[45]/D 14615417.0000
+    6:46:24  711826.1      0.05      68.5   15185.5 cl[8].u_cluster/pe[3].u_pe/accumulator_reg[63]/D 14617437.0000
+    6:46:26  711908.6      0.05      67.8   15241.2 cl[7].u_cluster/pe[3].u_pe/accumulator_reg[31]/D 14619845.0000
+    6:46:29  711978.3      0.05      66.6   15241.2 cl[0].u_cluster/pe[6].u_pe/accumulator_reg[54]/D 14621965.0000
+    6:46:31  712033.9      0.05      65.5   15241.2 cl[9].u_cluster/pe[4].u_pe/accumulator_reg[31]/D 14623419.0000
+    6:46:34  712117.4      0.04      64.4   15295.3 cl[8].u_cluster/pe[6].u_pe/accumulator_reg[63]/D 14625816.0000
+    6:46:36  712217.4      0.04      62.9   15340.7 cl[4].u_cluster/pe[1].u_pe/accumulator_reg[15]/D 14628960.0000
+    6:46:39  712280.7      0.04      62.3   15396.8 cl[5].u_cluster/pe[5].u_pe/accumulator_reg[15]/D 14630888.0000
+    6:46:41  712401.5      0.04      61.5   15583.3 cl[2].u_cluster/pe[6].u_pe/accumulator_reg[40]/D 14635459.0000
+    6:46:44  712487.9      0.04      60.7   15732.4 cl[6].u_cluster/pe[3].u_pe/accumulator_reg[40]/D 14638466.0000
+    6:46:47  712559.7      0.04      59.2   15737.5 cl[6].u_cluster/pe[7].u_pe/accumulator_reg[31]/D 14640580.0000
+    6:46:50  712617.7      0.04      58.3   15738.5 cl[10].u_cluster/pe[5].u_pe/accumulator_reg[63]/D 14642153.0000
+    6:46:52  712696.7      0.04      57.3   15805.0 cl[1].u_cluster/pe[7].u_pe/accumulator_reg[63]/D 14644399.0000
+    6:46:55  712763.5      0.04      56.4   15854.7 cl[10].u_cluster/pe[1].u_pe/accumulator_reg[31]/D 14646722.0000
+    6:46:58  712821.0      0.04      55.6   15860.8 cl[1].u_cluster/pe[4].u_pe/accumulator_reg[15]/D 14648331.0000
+    6:47:00  712892.2      0.04      54.7   15878.0 cl[7].u_cluster/pe[6].u_pe/accumulator_reg[47]/D 14650141.0000
+    6:47:02  712964.3      0.04      53.7   15910.6 cl[0].u_cluster/pe[7].u_pe/accumulator_reg[14]/D 14652293.0000
+    6:47:04  713026.8      0.04      53.2   15903.2 cl[9].u_cluster/pe[7].u_pe/accumulator_reg[31]/D 14654148.0000
+    6:47:06  713093.3      0.04      52.2   15912.4 cl[10].u_cluster/pe[4].u_pe/accumulator_reg[63]/D 14656029.0000
+    6:47:09  713166.2      0.04      51.4   15956.8 cl[7].u_cluster/pe[3].u_pe/accumulator_reg[63]/D 14658256.0000
+    6:47:11  713241.2      0.04      50.7   16044.5 cl[8].u_cluster/pe[5].u_pe/accumulator_reg[15]/D 14661012.0000
+    6:47:13  713313.3      0.04      49.6   16044.5 cl[7].u_cluster/pe[1].u_pe/accumulator_reg[31]/D 14663109.0000
+    6:47:15  713367.8      0.04      49.0   16044.5 cl[0].u_cluster/pe[2].u_pe/accumulator_reg[31]/D 14664578.0000
+    6:47:17  713443.1      0.04      48.3   16109.1 cl[4].u_cluster/pe[2].u_pe/accumulator_reg[38]/D 14666845.0000
+    6:47:19  713541.5      0.04      47.4   16241.2 cl[5].u_cluster/pe[5].u_pe/accumulator_reg[54]/D 14670291.0000
+    6:47:20  713628.8      0.04      46.6   16312.6 cl[4].u_cluster/pe[1].u_pe/accumulator_reg[31]/D 14672728.0000
+    6:47:23  713680.4      0.04      45.9   16313.6 cl[3].u_cluster/pe[1].u_pe/accumulator_reg[47]/D 14674131.0000
+    6:47:25  713746.1      0.04      45.0   16313.6 cl[8].u_cluster/pe[1].u_pe/accumulator_reg[47]/D 14675931.0000
+    6:47:27  713805.4      0.04      44.2   16320.1 cl[6].u_cluster/pe[1].u_pe/accumulator_reg[31]/D 14677620.0000
+    6:47:29  713863.1      0.03      43.5   16320.3 cl[2].u_cluster/pe[6].u_pe/accumulator_reg[52]/D 14679072.0000
+    6:47:31  713924.9      0.03      43.2   16322.7 cl[2].u_cluster/pe[7].u_pe/accumulator_reg[54]/D 14680883.0000
+    6:47:34  714007.8      0.03      42.4   16483.9 cl[0].u_cluster/pe[5].u_pe/accumulator_reg[63]/D 14683868.0000
+    6:47:36  714098.8      0.03      41.7   16620.3 cl[3].u_cluster/pe[4].u_pe/accumulator_reg[48]/D 14687112.0000
+    6:47:38  714189.0      0.03      41.0   16686.0 cl[0].u_cluster/pe[1].u_pe/accumulator_reg[63]/D 14689675.0000
+    6:47:40  714244.1      0.03      40.3   16751.4 cl[8].u_cluster/pe[7].u_pe/accumulator_reg[59]/D 14691647.0000
+    6:47:42  714281.6      0.03      39.9   16759.3 cl[3].u_cluster/pe[7].u_pe/accumulator_reg[47]/D 14692716.0000
+    6:47:44  714346.2      0.03      39.2   16767.5 cl[2].u_cluster/pe[5].u_pe/accumulator_reg[63]/D 14694385.0000
+    6:47:46  714402.1      0.03      38.6   16856.3 cl[6].u_cluster/pe[7].u_pe/accumulator_reg[54]/D 14696383.0000
+    6:47:48  714465.9      0.03      38.1   16865.3 cl[1].u_cluster/pe[5].u_pe/accumulator_reg[41]/D 14698725.0000
+    6:47:51  714548.1      0.03      36.9   16873.6 cl[8].u_cluster/pe[7].u_pe/accumulator_reg[62]/D 14700967.0000
+    6:47:53  714614.9      0.03      36.0   17059.2 cl[2].u_cluster/pe[2].u_pe/accumulator_reg[63]/D 14702972.0000
+    6:47:55  714685.1      0.03      35.4   17126.1 cl[1].u_cluster/pe[2].u_pe/accumulator_reg[31]/D 14705128.0000
+    6:47:58  714769.4      0.03      34.6   17198.3 cl[2].u_cluster/pe[5].u_pe/accumulator_reg[31]/D 14707700.0000
+    6:48:00  714833.2      0.03      34.0   17198.3 cl[0].u_cluster/pe[0].u_pe/accumulator_reg[52]/D 14709464.0000
+    6:48:02  714896.3      0.03      33.5   17263.7 cl[3].u_cluster/pe[0].u_pe/accumulator_reg[47]/D 14711386.0000
+    6:48:05  714951.1      0.03      33.0   17400.6 cl[7].u_cluster/pe[4].u_pe/accumulator_reg[52]/D 14713612.0000
+    6:48:07  714998.2      0.03      32.3   17400.6 cl[8].u_cluster/pe[3].u_pe/accumulator_reg[60]/D 14714914.0000
+    6:48:09  715049.2      0.03      31.6   17413.1 cl[4].u_cluster/pe[6].u_pe/accumulator_reg[49]/D 14716261.0000
+    6:48:12  715115.5      0.03      31.2   17413.1 cl[6].u_cluster/pe[1].u_pe/accumulator_reg[15]/D 14717975.0000
+    6:48:14  715161.8      0.03      30.5   17413.1 cl[8].u_cluster/pe[5].u_pe/accumulator_reg[63]/D 14719196.0000
+    6:48:16  715204.8      0.03      29.4   17363.1 cl[3].u_cluster/pe[6].u_pe/accumulator_reg[63]/D 14720172.0000
+    6:48:19  715306.2      0.03      28.6   17477.0 cl[0].u_cluster/pe[4].u_pe/accumulator_reg[15]/D 14723453.0000
+    6:48:21  715361.0      0.03      28.0   17477.0 cl[5].u_cluster/pe[3].u_pe/accumulator_reg[48]/D 14725001.0000
+    6:48:24  715416.3      0.03      27.3   17477.0 cl[2].u_cluster/pe[0].u_pe/accumulator_reg[43]/D 14726875.0000
+    6:48:26  715469.2      0.02      26.7   17491.8 cl[1].u_cluster/pe[3].u_pe/accumulator_reg[63]/D 14728568.0000
+    6:48:29  715509.1      0.02      26.2   17491.8 cl[1].u_cluster/pe[2].u_pe/accumulator_reg[15]/D 14729576.0000
+    6:48:31  715538.9      0.02      25.9   17535.0 cl[1].u_cluster/pe[2].u_pe/accumulator_reg[31]/D 14730560.0000
+    6:48:33  715599.3      0.02      25.4   17593.9 cl[6].u_cluster/pe[7].u_pe/accumulator_reg[63]/D 14732640.0000
+    6:48:36  715636.8      0.02      24.8   17593.9 cl[6].u_cluster/pe[4].u_pe/accumulator_reg[53]/D 14733597.0000
+    6:48:38  715703.6      0.02      24.3   17593.9 cl[3].u_cluster/pe[2].u_pe/accumulator_reg[15]/D 14735395.0000
+    6:48:41  715748.0      0.02      23.7   17590.7 cl[3].u_cluster/pe[3].u_pe/accumulator_reg[39]/D 14736614.0000
+    6:48:44  715798.0      0.02      23.3   17590.7 cl[6].u_cluster/pe[5].u_pe/accumulator_reg[31]/D 14737911.0000
+    6:48:46  715905.8      0.02      22.5   17778.3 cl[6].u_cluster/pe[6].u_pe/accumulator_reg[52]/D 14741720.0000
+    6:48:49  715959.8      0.02      22.2   17825.1 cl[6].u_cluster/pe[0].u_pe/accumulator_reg[60]/D 14743398.0000
+    6:48:52  716021.5      0.02      21.5   17825.1 cl[5].u_cluster/pe[5].u_pe/accumulator_reg[47]/D 14745150.0000
+    6:48:54  716078.1      0.02      21.0   17879.1 cl[10].u_cluster/pe[1].u_pe/accumulator_reg[63]/D 14746961.0000
+    6:48:57  716134.8      0.02      20.5   17923.5 cl[5].u_cluster/pe[4].u_pe/accumulator_reg[31]/D 14748811.0000
+    6:48:59  716190.9      0.02      20.1   17996.1 cl[9].u_cluster/pe[0].u_pe/accumulator_reg[54]/D 14750599.0000
+    6:49:01  716243.3      0.02      19.7   18081.3 cl[1].u_cluster/pe[3].u_pe/accumulator_reg[63]/D 14752281.0000
+    6:49:03  716282.9      0.02      19.5   18089.9 cl[9].u_cluster/pe[2].u_pe/accumulator_reg[15]/D 14753481.0000
+    6:49:05  716353.2      0.02      19.0   18223.0 cl[7].u_cluster/pe[5].u_pe/accumulator_reg[31]/D 14756043.0000
+    6:49:06  716401.8      0.02      18.6   18267.7 cl[3].u_cluster/pe[3].u_pe/accumulator_reg[60]/D 14757600.0000
+    6:49:08  716446.8      0.02      18.2   18260.2 cl[7].u_cluster/pe[6].u_pe/accumulator_reg[15]/D 14758807.0000
+    6:49:10  716484.0      0.02      17.8   18260.2 cl[2].u_cluster/pe[1].u_pe/accumulator_reg[62]/D 14759748.0000
+    6:49:13  716526.6      0.02      17.2   18260.2 cl[4].u_cluster/pe[1].u_pe/accumulator_reg[63]/D 14760962.0000
+    6:49:14  716569.2      0.02      16.9   18267.3 cl[6].u_cluster/pe[7].u_pe/accumulator_reg[15]/D 14762262.0000
+    6:49:16  716618.9      0.02      16.4   18279.2 cl[5].u_cluster/pe[5].u_pe/accumulator_reg[52]/D 14763446.0000
+    6:49:18  716668.9      0.02      16.1   18323.6 cl[10].u_cluster/pe[0].u_pe/accumulator_reg[63]/D 14765008.0000
+    6:49:19  716743.7      0.02      15.7   18403.8 cl[5].u_cluster/pe[1].u_pe/accumulator_reg[31]/D 14767441.0000
+    6:49:21  716802.2      0.02      15.3   18470.8 cl[7].u_cluster/pe[7].u_pe/accumulator_reg[31]/D 14769330.0000
+    6:49:23  716868.4      0.02      14.9   18562.6 cl[9].u_cluster/pe[6].u_pe/accumulator_reg[63]/D 14771616.0000
+    6:49:25  716926.9      0.02      14.4   18618.8 cl[5].u_cluster/pe[6].u_pe/accumulator_reg[31]/D 14773330.0000
+    6:49:26  716999.5      0.02      13.9   18665.6 cl[9].u_cluster/pe[3].u_pe/accumulator_reg[31]/D 14775990.0000
+    6:49:29  717048.5      0.02      13.2   18671.4 cl[5].u_cluster/pe[6].u_pe/accumulator_reg[31]/D 14777385.0000
+    6:49:31  717082.3      0.02      12.8   18671.4 cl[7].u_cluster/pe[7].u_pe/accumulator_reg[57]/D 14778186.0000
+    6:49:32  717129.1      0.02      12.3   18671.4 cl[4].u_cluster/pe[2].u_pe/accumulator_reg[63]/D 14779402.0000
+    6:49:34  717192.9      0.02      12.0   18751.6 cl[8].u_cluster/pe[7].u_pe/accumulator_reg[62]/D 14781293.0000
+    6:49:36  717233.9      0.02      11.7   18751.6 cl[4].u_cluster/pe[3].u_pe/accumulator_reg[36]/D 14782331.0000
+    6:49:37  717285.8      0.01      11.3   18854.9 cl[3].u_cluster/pe[7].u_pe/accumulator_reg[63]/D 14784113.0000
+    6:49:39  717325.4      0.01      10.9   18854.9 cl[2].u_cluster/pe[4].u_pe/accumulator_reg[54]/D 14785274.0000
+    6:49:41  717370.4      0.01      10.6   18855.9 cl[2].u_cluster/pe[5].u_pe/accumulator_reg[31]/D 14786307.0000
+    6:49:43  717429.4      0.01      10.2   18900.3 cl[4].u_cluster/pe[2].u_pe/accumulator_reg[40]/D 14788080.0000
+    6:49:45  717479.4      0.01       9.8   18956.4 cl[6].u_cluster/pe[3].u_pe/accumulator_reg[63]/D 14789941.0000
+    6:49:47  717537.4      0.01       9.4   19008.3 cl[5].u_cluster/pe[4].u_pe/accumulator_reg[53]/D 14791676.0000
+    6:49:48  717603.9      0.01       8.9   19052.7 cl[4].u_cluster/pe[1].u_pe/accumulator_reg[31]/D 14793567.0000
+    6:49:50  717654.2      0.01       8.6   19097.1 cl[1].u_cluster/pe[0].u_pe/accumulator_reg[50]/D 14795419.0000
+    6:49:52  717702.9      0.01       8.3   19059.9 cl[2].u_cluster/pe[7].u_pe/accumulator_reg[63]/D 14796590.0000
+    6:49:54  717765.9      0.01       8.0   19104.3 cl[3].u_cluster/pe[4].u_pe/accumulator_reg[15]/D 14798754.0000
+    6:49:55  717821.8      0.01       7.7   19193.1 cl[2].u_cluster/pe[2].u_pe/accumulator_reg[52]/D 14800755.0000
+    6:49:57  717860.3      0.01       7.4   19237.5 cl[9].u_cluster/pe[4].u_pe/accumulator_reg[40]/D 14802002.0000
+    6:49:58  717909.8      0.01       7.1   19225.3 cl[3].u_cluster/pe[6].u_pe/accumulator_reg[52]/D 14803191.0000
+    6:50:00  717964.9      0.01       6.9   19290.5 cl[3].u_cluster/pe[0].u_pe/accumulator_reg[47]/D 14805064.0000
+    6:50:02  718002.9      0.01       6.6   19346.0 cl[3].u_cluster/pe[7].u_pe/accumulator_reg[43]/D 14806328.0000
+    6:50:03  718052.4      0.01       6.3   19416.9 cl[3].u_cluster/pe[2].u_pe/accumulator_reg[54]/D 14807901.0000
+    6:50:05  718108.0      0.01       6.0   19428.9 cl[6].u_cluster/pe[4].u_pe/accumulator_reg[63]/D 14809382.0000
+    6:50:07  718143.6      0.01       5.8   19426.6 cl[0].u_cluster/pe[6].u_pe/accumulator_reg[38]/D 14810521.0000
+    6:50:08  718213.3      0.01       5.6   19542.3 cl[10].u_cluster/pe[4].u_pe/accumulator_reg[31]/D 14812762.0000
+    6:50:11  718256.1      0.01       5.2   19542.3 cl[4].u_cluster/pe[5].u_pe/accumulator_reg[31]/D 14813870.0000
+    6:50:12  718302.4      0.01       5.0   19543.2 cl[6].u_cluster/pe[5].u_pe/accumulator_reg[62]/D 14815321.0000
+    6:50:14  718350.0      0.01       4.7   19592.4 cl[2].u_cluster/pe[7].u_pe/accumulator_reg[63]/D 14816842.0000
+    6:50:16  718397.1      0.01       4.4   19592.4 cl[1].u_cluster/pe[4].u_pe/accumulator_reg[15]/D 14818080.0000
+    6:50:17  718436.2      0.01       4.3   19598.9 cl[5].u_cluster/pe[4].u_pe/accumulator_reg[54]/D 14819144.0000
+    6:50:19  718479.0      0.01       4.1   19650.5 cl[8].u_cluster/pe[7].u_pe/accumulator_reg[62]/D 14820531.0000
+    6:50:21  718524.5      0.01       3.8   19732.1 cl[5].u_cluster/pe[3].u_pe/accumulator_reg[31]/D 14821971.0000
+    6:50:23  718568.9      0.01       3.6   19775.4 cl[8].u_cluster/pe[2].u_pe/accumulator_reg[15]/D 14823414.0000
+    6:50:25  718619.0      0.01       3.4   19864.2 cl[8].u_cluster/pe[4].u_pe/accumulator_reg[40]/D 14825103.0000
+    6:50:26  718657.8      0.01       3.2   19864.2 cl[3].u_cluster/pe[2].u_pe/accumulator_reg[62]/D 14826108.0000
+    6:50:28  718713.1      0.01       3.0   19912.6 cl[1].u_cluster/pe[0].u_pe/accumulator_reg[63]/D 14827865.0000
+    6:50:30  718792.4      0.01       2.8   20104.6 cl[5].u_cluster/pe[1].u_pe/accumulator_reg[15]/D 14830917.0000
+    6:50:32  718829.1      0.01       2.6   20115.4 cl[3].u_cluster/pe[2].u_pe/accumulator_reg[31]/D 14832043.0000
+    6:50:34  718875.1      0.01       2.4   20194.7 cl[5].u_cluster/pe[4].u_pe/accumulator_reg[53]/D 14833455.0000
+    6:50:36  718929.1      0.01       2.3   20249.4 cl[2].u_cluster/pe[5].u_pe/accumulator_reg[45]/D 14834976.0000
+    6:50:38  718968.5      0.01       2.1   20250.5 cl[4].u_cluster/pe[1].u_pe/accumulator_reg[15]/D 14835774.0000
+    6:50:39  719006.8      0.01       2.0   20300.3 cl[5].u_cluster/pe[5].u_pe/accumulator_reg[53]/D 14837055.0000
+    6:50:41  719068.5      0.00       1.8   20347.3 cl[4].u_cluster/pe[6].u_pe/accumulator_reg[41]/D 14839218.0000
+    6:50:43  719111.6      0.00       1.7   20353.8 cl[4].u_cluster/pe[7].u_pe/accumulator_reg[51]/D 14840303.0000
+    6:50:45  719128.9      0.00       1.5   20347.1 cl[0].u_cluster/pe[1].u_pe/accumulator_reg[63]/D 14840342.0000
+    6:50:46  719151.8      0.00       1.4   20265.5 cl[1].u_cluster/pe[4].u_pe/accumulator_reg[63]/D 14840733.0000
+    6:50:48  719174.1      0.00       1.2   20265.5 cl[8].u_cluster/pe[7].u_pe/accumulator_reg[62]/D 14841283.0000
+    6:50:50  719200.4      0.00       1.2   20265.5 cl[8].u_cluster/pe[1].u_pe/accumulator_reg[54]/D 14842239.0000
+    6:50:51  719225.2      0.00       1.1   20265.5 cl[2].u_cluster/pe[7].u_pe/accumulator_reg[63]/D 14842919.0000
+    6:50:53  719264.8      0.00       1.0   20317.4 cl[10].u_cluster/pe[5].u_pe/accumulator_reg[50]/D 14844326.0000
+    6:50:55  719290.6      0.00       0.8   20317.4 cl[8].u_cluster/pe[4].u_pe/accumulator_reg[49]/D 14845136.0000
+    6:50:57  719315.6      0.00       0.8   20317.3 cl[2].u_cluster/pe[7].u_pe/accumulator_reg[62]/D 14845726.0000
+    6:50:59  719362.7      0.00       0.6   20320.0 cl[9].u_cluster/pe[2].u_pe/accumulator_reg[15]/D 14847448.0000
+    6:51:01  719394.9      0.00       0.6   20402.0 cl[7].u_cluster/pe[6].u_pe/accumulator_reg[41]/D 14848569.0000
+    6:51:03  719403.4      0.00       0.5   20320.4 cl[5].u_cluster/pe[6].u_pe/accumulator_reg[54]/D 14848514.0000
+    6:51:05  719435.0      0.00       0.4   20364.8 cl[4].u_cluster/pe[7].u_pe/accumulator_reg[62]/D 14849527.0000
+    6:51:08  719454.5      0.00       0.4   20364.8 cl[8].u_cluster/pe[1].u_pe/accumulator_reg[50]/D 14850050.0000
+    6:51:11  719489.3      0.00       0.3   20409.2 cl[2].u_cluster/pe[5].u_pe/accumulator_reg[63]/D 14851044.0000
+    6:51:14  719509.8      0.00       0.3   20409.2 cl[1].u_cluster/pe[3].u_pe/accumulator_reg[63]/D 14851593.0000
+    6:51:16  719534.5      0.00       0.2   20413.1 cl[4].u_cluster/pe[2].u_pe/accumulator_reg[63]/D 14852160.0000
+    6:51:18  719577.9      0.00       0.2   20546.3 cl[2].u_cluster/pe[7].u_pe/accumulator_reg[62]/D 14853983.0000
+    6:51:19  719599.4      0.00       0.1   20590.7 cl[0].u_cluster/pe[3].u_pe/accumulator_reg[63]/D 14854798.0000
+    6:51:21  719642.5      0.00       0.1   20648.6 cl[6].u_cluster/pe[5].u_pe/accumulator_reg[41]/D 14856199.0000
+    6:51:23  719671.3      0.00       0.1   20656.7 cl[0].u_cluster/pe[2].u_pe/accumulator_reg[44]/D 14856962.0000
+    6:51:27  719671.3      0.00       0.1   20521.5 net1511474                14856527.0000
+    6:51:35  718152.4      0.00       0.1   11767.8                           14774663.0000
+    6:51:42  718102.1      0.00       0.0   11767.8                           14773832.0000
+    6:51:42  718102.1      0.00       0.0   11767.8                           14773832.0000
+    6:51:42  718102.1      0.00       0.0   11767.8                           14773832.0000
+    6:51:43  718102.1      0.00       0.0   11767.8                           14773832.0000
+    6:51:43  718103.2      0.00       0.0   11767.8                           14773924.0000
+    6:52:48  716140.9      0.00       0.0    9452.1                           14676938.0000
+Loading db file '/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Warning: Design 'top' contains 4 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+     Net 'u_instruction_memory/*Logic0*': 5601 load(s), 1 driver(s)
+     Net 'n3303': 2850 load(s), 1 driver(s)
+     Net 'cl[1].u_cluster/u_unit/clk': 9230 load(s), 1 driver(s)
+     Net 'cl[1].u_cluster/u_unit/rst_n': 9227 load(s), 1 driver(s)
+Information: State dependent leakage is now switched from off to on.
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated black box outputs. (PWR-428)
+1
+if {[info exists EFFORT] && $EFFORT == "area"} {
+    optimize_netlist -area
+}
+redirect "reports/design_report" { report_design }
+check_design
+ 
+****************************************
+check_design summary:
+Version:     S-2021.06-SP5-4
+Date:        Sun Nov 29 14:10:10 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Cells                                                               1
+    Cells do not drive (LINT-1)                                     1
+
+Designs                                                             5
+    Design has no outputs ports (LINT-25)                           1
+    Black box (LINT-55)                                             4
+--------------------------------------------------------------------------------
+
+Warning: In design 'top', cell 'u_buffer/u_output_mem' does not drive any nets. (LINT-1)
+Warning: Design 'top' does not have any output ports. (LINT-25)
+Information: Design 'array_DW2752_NW65536_AW16' does not contain any cells or nets. (LINT-55)
+Information: Design 'array_DW32_NW16384_AW14' does not contain any cells or nets. (LINT-55)
+Information: Design 'array_DW2752_NW65536_AW16_INITIALIZE_MEMORY1' does not contain any cells or nets. (LINT-55)
+Information: Design 'array_DW63_NW128_AW7' does not contain any cells or nets. (LINT-55)
+1
+redirect "reports/design_check" {check_design}
+report_area
+ 
+****************************************
+Report : area
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Sun Nov 29 14:10:11 2026
+****************************************
+
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db)
+
+Number of ports:                         1978
+Number of nets:                        482400
+Number of cells:                       398366
+Number of combinational cells:         389076
+Number of sequential cells:              9276
+Number of macros/black boxes:               0
+Number of buf/inv:                      44134
+Number of references:                      82
+
+Combinational area:             666864.396594
+Buf/Inv area:                    25400.340089
+Noncombinational area:           49276.501596
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                716140.898190
+Total area:                 undefined
+1
+redirect "reports/area_report" { report_area }
+redirect "reports/area_report_hier" { report_area -hierarchy }
+report_power
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Sun Nov 29 14:10:19 2026
+****************************************
+
+
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db)
+
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+Design        Wire Load Model            Library
+------------------------------------------------
+top                    1K_hvratio_1_4    NangateOpenCellLibrary
+
+
+Global Operating Voltage = 1.1  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+  Cell Internal Power  = 315.4594 mW   (52%)
+  Net Switching Power  = 286.4954 mW   (48%)
+                         ---------
+Total Dynamic Power    = 601.9549 mW  (100%)
+
+Cell Leakage Power     =  14.4450 mW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000        7.6204e+03            0.0000        7.6204e+03  (   1.24%)
+clock_network  2.6671e+05        2.4689e+05        1.2989e+07        5.2661e+05  (  85.44%)
+register       4.7143e+04          247.9552        7.3987e+05        4.8131e+04  (   7.81%)
+sequential         2.0285        6.4942e-02          554.8120            2.6483  (   0.00%)
+combinational  1.5409e+03        3.1699e+04        7.1553e+05        3.3952e+04  (   5.51%)
+--------------------------------------------------------------------------------------------------
+Total          3.1540e+05 uW     2.8645e+05 uW     1.4445e+07 nW     6.1632e+05 uW
+1
+redirect "reports/power_report" { report_power -analysis_effort hi }
+report_timing
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Sun Nov 29 14:14:16 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: cl[4].u_cluster/u_unit/r_val_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cl[4].u_cluster/pe[3].u_pe/accumulator_reg[62]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  top                1K_hvratio_1_4        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  cl[4].u_cluster/u_unit/r_val_reg[0]/CK (DFFR_X2)        0.00 #     0.00 r
+  cl[4].u_cluster/u_unit/r_val_reg[0]/Q (DFFR_X2)         0.15       0.15 r
+  cl[4].u_cluster/u_unit/U12/ZN (AND2_X2)                 0.07       0.22 r
+  cl[4].u_cluster/u_unit/U29/ZN (NAND2_X1)                0.04       0.26 f
+  cl[4].u_cluster/u_unit/U188/ZN (NOR2_X1)                0.06       0.32 r
+  cl[4].u_cluster/u_unit/U189/ZN (NAND2_X1)               0.04       0.35 f
+  cl[4].u_cluster/u_unit/U22/ZN (OAI21_X1)                0.05       0.41 r
+  cl[4].u_cluster/u_unit/U196/ZN (AOI21_X1)               0.04       0.44 f
+  cl[4].u_cluster/u_unit/U198/ZN (NOR2_X1)                0.05       0.49 r
+  cl[4].u_cluster/u_unit/U204/CO (HA_X1)                  0.06       0.55 r
+  cl[4].u_cluster/u_unit/U21/ZN (AND2_X1)                 0.05       0.60 r
+  cl[4].u_cluster/u_unit/U203/CO (HA_X1)                  0.06       0.66 r
+  cl[4].u_cluster/u_unit/U20/ZN (AND2_X1)                 0.05       0.70 r
+  cl[4].u_cluster/u_unit/U202/CO (HA_X1)                  0.06       0.76 r
+  cl[4].u_cluster/u_unit/U19/ZN (AND2_X1)                 0.05       0.81 r
+  cl[4].u_cluster/u_unit/U201/CO (HA_X1)                  0.06       0.87 r
+  cl[4].u_cluster/u_unit/U18/ZN (AND2_X1)                 0.05       0.92 r
+  cl[4].u_cluster/u_unit/U200/CO (HA_X1)                  0.06       0.97 r
+  cl[4].u_cluster/u_unit/U199/CO (HA_X1)                  0.06       1.03 r
+  cl[4].u_cluster/u_unit/U17/ZN (AND2_X1)                 0.05       1.08 r
+  cl[4].u_cluster/u_unit/U406/S (HA_X1)                   0.13       1.21 r
+  cl[4].u_cluster/u_unit/res_acc[62] (rare_unit_SW3_6)
+                                                          0.00       1.21 r
+  U38293/ZN (NAND2_X1)                                    0.04       1.25 f
+  U24312/ZN (NAND3_X1)                                    0.03       1.28 r
+  U24314/ZN (INV_X1)                                      0.02       1.30 f
+  U24313/ZN (NAND2_X1)                                    0.03       1.33 r
+  U24317/ZN (OR3_X2)                                      0.03       1.36 r
+  cl[4].u_cluster/pe[3].u_pe/accumulator_reg[62]/D (DFFR_X1)
+                                                          0.01       1.37 r
+  data arrival time                                                  1.37
+
+  clock clk (rise edge)                                   1.40       1.40
+  clock network delay (ideal)                             0.00       1.40
+  cl[4].u_cluster/pe[3].u_pe/accumulator_reg[62]/CK (DFFR_X1)
+                                                          0.00       1.40 r
+  library setup time                                     -0.03       1.37
+  data required time                                                 1.37
+  --------------------------------------------------------------------------
+  data required time                                                 1.37
+  data arrival time                                                 -1.37
+  --------------------------------------------------------------------------
+  slack (VIOLATED: increase significant digits)                      0.00
+
+
+1
+redirect "reports/timing_report_maxsm" { report_timing -significant_digits 4 }
+report_qor
+ 
+****************************************
+Report : qor
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Sun Nov 29 14:14:17 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:              24.00
+  Critical Path Length:          1.37
+  Critical Path Slack:           0.00
+  Critical Path Clk Period:      1.40
+  Total Negative Slack:         -0.00
+  No. of Violating Paths:       12.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:         11
+  Hierarchical Port Count:       1969
+  Leaf Cell Count:             398352
+  Buf/Inv Cell Count:           44134
+  Buf Cell Count:                5077
+  Inv Cell Count:               39057
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:    389080
+  Sequential Cell Count:         9272
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:   666864.396594
+  Noncombinational Area: 49276.501596
+  Buf/Inv Area:          25400.340089
+  Total Buffer Area:          4349.63
+  Total Inverter Area:       21050.71
+  Macro/Black Box Area:      0.000000
+  Net Area:                  0.000000
+  -----------------------------------
+  Cell Area:            716140.898190
+  Design Area:          716140.898190
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:        480431
+  Nets With Violations:            52
+  Max Trans Violations:             0
+  Max Cap Violations:              51
+  Max Fanout Violations:            1
+  -----------------------------------
+
+
+  Hostname: caddy03.stanford.edu
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                   54.00
+  Logic Optimization:              25249.68
+  Mapping Optimization:            49420.23
+  -----------------------------------------
+  Overall Compile Time:            81251.66
+  Overall Compile Wall Clock Time: 24887.90
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 12
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1
+redirect "reports/qor_report" { report_qor }
+check_error
+0
+redirect "reports/error_checking_report" { check_error }
+write -format verilog -hierarchy -output "netlist/top.mapped.v"
+Writing verilog file '/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth_full/runs/full_shared_nr_86_1p4/netlist/top.mapped.v'.
+Warning: Verilog 'assign' or 'tran' statements are written out. (VO-4)
+1
+echo "effort=$EFFORT period=$CLK_PERIOD retime=$RETIME gate_clock=$GATE_CLOCK protect_mem=$PROTECT_MEM pe_count=$PE_COUNT pe_file=$PE_FILE" >> results.txt
+sh cat reports/error_checking_report >> results.txt
+sh grep -i slack reports/timing_report_maxsm >> results.txt
+sh cat reports/power_report | grep Total >> results.txt
+sh cat reports/power_report | grep Cell | grep Leakage >> results.txt
+sh cat reports/area_report | grep Total | grep cell >> results.txt
+sh cat reports/area_report | grep "Number of sequential" >> results.txt
+sh cat reports/area_report | grep "Number of cells" >> results.txt
+sh cat reports/qor_report | grep -i "Levels of Logic" >> results.txt
+exit
+
+Memory usage for this session 1598 Mbytes.
+Memory usage for this session including child processes 3844 Mbytes.
+CPU usage for this session 81709 seconds ( 22.70 hours ).
+Elapsed time for this session 25409 seconds ( 7.06 hours ).
+
+Thank you...

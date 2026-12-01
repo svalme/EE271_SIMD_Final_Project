@@ -1,0 +1,105 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Sun Nov 29 13:27:57 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: u_controller/pe_q_valid_reg
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cl[0].u_cluster/pe[0].u_pe/accumulator_reg[60]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  top                1K_hvratio_1_4        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  u_controller/pe_q_valid_reg/CK (DFFR_X1)              0.0000 #   0.0000 r
+  u_controller/pe_q_valid_reg/QN (DFFR_X1)              0.0762     0.0762 r
+  U877/Z (MUX2_X1)                                      0.0897     0.1659 f
+  cl[0].u_cluster/pe_inst[mode][1] (pe_cluster_NP8_SW3)
+                                                        0.0000     0.1659 f
+  cl[0].u_cluster/U2907/ZN (INV_X1)                     0.0464     0.2123 r
+  cl[0].u_cluster/U2911/ZN (AND2_X2)                    0.0658     0.2781 r
+  cl[0].u_cluster/U2827/Z (BUF_X1)                      0.0403     0.3184 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/is8 (mac_core_7)     0.0000     0.3184 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U730/ZN (INV_X1)     0.0275     0.3459 f
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U839/ZN (INV_X1)     0.0527     0.3986 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U571/Z (BUF_X2)      0.0640     0.4626 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U1174/ZN (AND2_X1)   0.0712     0.5338 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U545/ZN (NOR2_X2)    0.0451     0.5789 f
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5054/Z (MUX2_X1)    0.0766     0.6555 f
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U203/ZN (NOR2_X1)    0.0620     0.7174 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5056/ZN (INV_X1)    0.0254     0.7428 f
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5058/ZN (NAND2_X1)
+                                                        0.0283     0.7711 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5060/ZN (XNOR2_X1)
+                                                        0.0643     0.8355 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5061/ZN (XNOR2_X1)
+                                                        0.0691     0.9046 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U677/ZN (XNOR2_X1)   0.0674     0.9720 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5062/ZN (INV_X1)    0.0233     0.9954 f
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U379/ZN (OAI21_X1)   0.0569     1.0523 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5089/ZN (NAND2_X1)
+                                                        0.0360     1.0883 f
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5090/ZN (NAND2_X1)
+                                                        0.0338     1.1221 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5111/Z (XOR2_X1)    0.0891     1.2112 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5112/ZN (INV_X1)    0.0223     1.2336 f
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5113/ZN (OR2_X1)    0.0551     1.2886 f
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5161/ZN (AND2_X1)   0.0436     1.3322 f
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U40/S (FA_X1)        0.1436     1.4758 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U713/ZN (OR2_X1)     0.0320     1.5079 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U456/ZN (AND2_X1)    0.0435     1.5513 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5294/ZN (NAND2_X1)
+                                                        0.0297     1.5811 f
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5295/ZN (INV_X1)    0.0235     1.6045 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U98/ZN (OR2_X1)      0.0357     1.6402 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5296/ZN (AND2_X1)   0.0528     1.6930 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U41/ZN (NOR2_X2)     0.0364     1.7293 f
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5444/ZN (NOR2_X1)   0.0716     1.8010 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U2/ZN (AND4_X2)      0.0992     1.9002 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U52/Z (BUF_X2)       0.0574     1.9575 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5726/ZN (NAND2_X1)
+                                                        0.0320     1.9895 f
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5731/ZN (OAI21_X1)
+                                                        0.0490     2.0385 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/U5733/ZN (XNOR2_X1)
+                                                        0.0581     2.0966 r
+  cl[0].u_cluster/pe[0].u_pe/u_mac/acc_next[60] (mac_core_7)
+                                                        0.0000     2.0966 r
+  cl[0].u_cluster/U2571/ZN (NAND2_X1)                   0.0266     2.1232 f
+  cl[0].u_cluster/U2570/ZN (NAND4_X1)                   0.0328     2.1560 r
+  cl[0].u_cluster/pe[0].u_pe/accumulator_reg[60]/D (DFFR_X1)
+                                                        0.0072     2.1632 r
+  data arrival time                                                2.1632
+
+  clock clk (rise edge)                                 1.4000     1.4000
+  clock network delay (ideal)                           0.0000     1.4000
+  cl[0].u_cluster/pe[0].u_pe/accumulator_reg[60]/CK (DFFR_X1)
+                                                        0.0000     1.4000 r
+  library setup time                                   -0.0350     1.3650
+  data required time                                               1.3650
+  --------------------------------------------------------------------------
+  data required time                                               1.3650
+  data arrival time                                               -2.1632
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                -0.7982
+
+
+1

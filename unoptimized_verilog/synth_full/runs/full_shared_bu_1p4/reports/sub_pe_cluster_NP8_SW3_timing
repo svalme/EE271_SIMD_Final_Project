@@ -1,0 +1,84 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : pe_cluster_NP8_SW3
+Version: S-2021.06-SP5-4
+Date   : Sun Nov 29 13:19:15 2026
+****************************************
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: pe_inst[mode][1]
+              (input port clocked by clk)
+  Endpoint: pe[4].u_pe/accumulator_reg[47]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  pe_cluster_NP8_SW3 1K_hvratio_1_4        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  input external delay                                  0.2100     0.2100 r
+  pe_inst[mode][1] (in)                                 0.0121     0.2221 r
+  U2907/ZN (INV_X1)                                     0.0286     0.2507 f
+  U2908/ZN (OR2_X2)                                     0.0669     0.3176 f
+  U2825/Z (BUF_X1)                                      0.0459     0.3635 f
+  pe[4].u_pe/u_mac/is32_BAR (mac_core_3)                0.0000     0.3635 f
+  pe[4].u_pe/u_mac/U789/ZN (INV_X1)                     0.0372     0.4007 r
+  pe[4].u_pe/u_mac/U314/Z (BUF_X2)                      0.0473     0.4481 r
+  pe[4].u_pe/u_mac/U313/ZN (INV_X1)                     0.0372     0.4852 f
+  pe[4].u_pe/u_mac/U242/ZN (OR2_X4)                     0.0917     0.5769 f
+  pe[4].u_pe/u_mac/U902/ZN (OAI21_X1)                   0.0674     0.6443 r
+  pe[4].u_pe/u_mac/U905/ZN (AND2_X1)                    0.0487     0.6930 r
+  pe[4].u_pe/u_mac/U906/ZN (XNOR2_X1)                   0.0621     0.7551 r
+  pe[4].u_pe/u_mac/U907/ZN (XNOR2_X1)                   0.0512     0.8063 f
+  pe[4].u_pe/u_mac/U2377/S (FA_X1)                      0.1526     0.9590 r
+  pe[4].u_pe/u_mac/U2378/ZN (XNOR2_X1)                  0.0645     1.0234 r
+  pe[4].u_pe/u_mac/U2379/ZN (XNOR2_X1)                  0.0625     1.0859 r
+  pe[4].u_pe/u_mac/U2380/ZN (INV_X1)                    0.0230     1.1089 f
+  pe[4].u_pe/u_mac/U81/ZN (OR2_X2)                      0.0571     1.1660 f
+  pe[4].u_pe/u_mac/U604/ZN (NAND2_X1)                   0.0290     1.1950 r
+  pe[4].u_pe/u_mac/U2381/ZN (XNOR2_X1)                  0.0468     1.2418 f
+  pe[4].u_pe/u_mac/U2770/S (FA_X1)                      0.1555     1.3973 r
+  pe[4].u_pe/u_mac/U6363/ZN (NAND2_X1)                  0.0301     1.4274 f
+  pe[4].u_pe/u_mac/U6365/ZN (NAND2_X1)                  0.0261     1.4535 r
+  pe[4].u_pe/u_mac/U6366/ZN (OAI21_X1)                  0.0348     1.4883 f
+  pe[4].u_pe/u_mac/intadd_384/U2/S (FA_X1)              0.1448     1.6331 r
+  pe[4].u_pe/u_mac/U2892/ZN (NOR2_X1)                   0.0262     1.6593 f
+  pe[4].u_pe/u_mac/U628/ZN (OR2_X2)                     0.0571     1.7164 f
+  pe[4].u_pe/u_mac/U4383/ZN (AOI21_X1)                  0.0412     1.7576 r
+  pe[4].u_pe/u_mac/U4384/ZN (OAI21_X1)                  0.0369     1.7944 f
+  pe[4].u_pe/u_mac/U694/ZN (AOI21_X1)                   0.0485     1.8429 r
+  pe[4].u_pe/u_mac/U4394/ZN (OAI21_X1)                  0.0379     1.8808 f
+  pe[4].u_pe/u_mac/U329/ZN (AOI21_X1)                   0.1064     1.9872 r
+  pe[4].u_pe/u_mac/U6369/ZN (OAI21_X1)                  0.0420     2.0292 f
+  pe[4].u_pe/u_mac/U6371/ZN (XNOR2_X1)                  0.0585     2.0877 f
+  pe[4].u_pe/u_mac/U6375/ZN (XNOR2_X1)                  0.0526     2.1403 f
+  pe[4].u_pe/u_mac/acc_next[47] (mac_core_3)            0.0000     2.1403 f
+  U3487/ZN (NAND2_X1)                                   0.0263     2.1666 r
+  U3492/ZN (NAND2_X1)                                   0.0245     2.1911 f
+  pe[4].u_pe/accumulator_reg[47]/D (DFFR_X1)            0.0069     2.1979 f
+  data arrival time                                                2.1979
+
+  clock clk (rise edge)                                 1.4000     1.4000
+  clock network delay (ideal)                           0.0000     1.4000
+  pe[4].u_pe/accumulator_reg[47]/CK (DFFR_X1)           0.0000     1.4000 r
+  library setup time                                   -0.0404     1.3596
+  data required time                                               1.3596
+  --------------------------------------------------------------------------
+  data required time                                               1.3596
+  data arrival time                                               -2.1979
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                -0.8384
+
+
+1

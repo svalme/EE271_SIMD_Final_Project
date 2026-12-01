@@ -1,0 +1,31 @@
+Warning: Design 'top' has '2' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : area
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Mon Nov 30 04:52:34 2026
+****************************************
+
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db)
+
+Number of ports:                        35554
+Number of nets:                        541076
+Number of cells:                       441309
+Number of combinational cells:         425725
+Number of sequential cells:             15453
+Number of macros/black boxes:               0
+Number of buf/inv:                      52372
+Number of references:                      55
+
+Combinational area:             642972.810566
+Buf/Inv area:                    30881.004102
+Noncombinational area:           82098.508648
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                725071.319214
+Total area:                 undefined
+1

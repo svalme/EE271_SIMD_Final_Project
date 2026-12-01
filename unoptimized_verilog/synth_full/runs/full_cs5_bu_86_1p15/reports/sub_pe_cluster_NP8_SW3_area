@@ -1,0 +1,32 @@
+ 
+****************************************
+Report : area
+Design : pe_cluster_NP8_SW3
+Version: S-2021.06-SP5-4
+Date   : Mon Nov 30 11:48:34 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'pe_cluster_NP8_SW3' contains 2 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db)
+
+Number of ports:                         3305
+Number of nets:                         49365
+Number of cells:                        40548
+Number of combinational cells:          39099
+Number of sequential cells:              1440
+Number of macros/black boxes:               0
+Number of buf/inv:                       4602
+Number of references:                      52
+
+Combinational area:              59210.536434
+Buf/Inv area:                     2656.808008
+Noncombinational area:            7662.396247
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                 66872.932682
+Total area:                 undefined
+1

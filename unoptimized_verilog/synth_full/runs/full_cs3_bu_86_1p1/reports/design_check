@@ -1,0 +1,230 @@
+Warning: Design 'top' has '2' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+check_design summary:
+Version:     S-2021.06-SP5-4
+Date:        Mon Nov 30 02:25:17 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Inputs/Outputs                                                     46
+    Unconnected ports (LINT-28)                                    46
+
+Cells                                                              80
+    Cells do not drive (LINT-1)                                     5
+    Connected to power or ground (LINT-32)                         50
+    Nets connected to multiple pins on same cell (LINT-33)         25
+
+Designs                                                             5
+    Design has no outputs ports (LINT-25)                           1
+    Black box (LINT-55)                                             4
+--------------------------------------------------------------------------------
+
+Warning: In design 'top', cell 'u_buffer/u_output_mem' does not drive any nets. (LINT-1)
+Warning: In design 'top', cell 'U79' does not drive any nets. (LINT-1)
+Warning: In design 'top', cell 'U335' does not drive any nets. (LINT-1)
+Warning: In design 'top', cell 'U337' does not drive any nets. (LINT-1)
+Warning: In design 'top', cell 'U402' does not drive any nets. (LINT-1)
+Warning: Design 'top' does not have any output ports. (LINT-25)
+Warning: In design 'pe_cluster_NP8_SW3', port 'pe_inst[mode][1]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_cluster_NP8_SW3', port 'pe_inst[mode][0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_cluster_NP6_SW3', port 'pe_inst[mode][1]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_cluster_NP6_SW3', port 'pe_inst[mode][0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_7', port 'pe_inst[mode][1]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_7', port 'pe_inst[mode][0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_7', port 'acc_c_out[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_6', port 'pe_inst[mode][1]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_6', port 'pe_inst[mode][0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_6', port 'acc_c_out[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_5', port 'pe_inst[mode][1]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_5', port 'pe_inst[mode][0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_5', port 'acc_c_out[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_4', port 'pe_inst[mode][1]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_4', port 'pe_inst[mode][0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_4', port 'acc_c_out[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_3', port 'pe_inst[mode][1]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_3', port 'pe_inst[mode][0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_3', port 'acc_c_out[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_2', port 'pe_inst[mode][1]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_2', port 'pe_inst[mode][0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_2', port 'acc_c_out[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_1', port 'pe_inst[mode][1]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_1', port 'pe_inst[mode][0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_1', port 'acc_c_out[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_0', port 'pe_inst[mode][1]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_0', port 'pe_inst[mode][0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_0', port 'acc_c_out[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_13', port 'pe_inst[mode][1]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_13', port 'pe_inst[mode][0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_13', port 'acc_c_out[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_12', port 'pe_inst[mode][1]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_12', port 'pe_inst[mode][0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_12', port 'acc_c_out[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_11', port 'pe_inst[mode][1]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_11', port 'pe_inst[mode][0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_11', port 'acc_c_out[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_10', port 'pe_inst[mode][1]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_10', port 'pe_inst[mode][0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_10', port 'acc_c_out[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_9', port 'pe_inst[mode][1]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_9', port 'pe_inst[mode][0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_9', port 'acc_c_out[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_8', port 'pe_inst[mode][1]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_8', port 'pe_inst[mode][0]' is not connected to any nets. (LINT-28)
+Warning: In design 'pe_lite_cs_8', port 'acc_c_out[0]' is not connected to any nets. (LINT-28)
+Warning: In design 'top', a pin on submodule 'cl[0].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[0].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[1].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[1].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[2].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[2].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[3].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[3].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[4].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[4].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[5].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[5].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[6].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[6].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[7].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[7].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[8].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[8].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[9].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[9].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[10].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'top', a pin on submodule 'cl[10].u_cluster' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP8_SW3', a pin on submodule 'pe[0].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP8_SW3', a pin on submodule 'pe[0].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP8_SW3', a pin on submodule 'pe[1].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP8_SW3', a pin on submodule 'pe[1].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP8_SW3', a pin on submodule 'pe[2].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP8_SW3', a pin on submodule 'pe[2].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP8_SW3', a pin on submodule 'pe[3].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP8_SW3', a pin on submodule 'pe[3].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP8_SW3', a pin on submodule 'pe[4].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP8_SW3', a pin on submodule 'pe[4].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP8_SW3', a pin on submodule 'pe[5].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP8_SW3', a pin on submodule 'pe[5].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP8_SW3', a pin on submodule 'pe[6].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP8_SW3', a pin on submodule 'pe[6].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP8_SW3', a pin on submodule 'pe[7].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP8_SW3', a pin on submodule 'pe[7].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP6_SW3', a pin on submodule 'pe[0].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP6_SW3', a pin on submodule 'pe[0].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP6_SW3', a pin on submodule 'pe[1].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP6_SW3', a pin on submodule 'pe[1].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP6_SW3', a pin on submodule 'pe[2].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP6_SW3', a pin on submodule 'pe[2].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP6_SW3', a pin on submodule 'pe[3].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP6_SW3', a pin on submodule 'pe[3].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP6_SW3', a pin on submodule 'pe[4].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP6_SW3', a pin on submodule 'pe[4].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP6_SW3', a pin on submodule 'pe[5].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][1]' is connected to logic 0. 
+Warning: In design 'pe_cluster_NP6_SW3', a pin on submodule 'pe[5].u_pe' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'pe_inst[mode][0]' is connected to logic 0. 
+Warning: In design 'top', the same net is connected to more than one pin on submodule 'cl[0].u_cluster'. (LINT-33)
+   Net 'u_instruction_memory/*Logic0*' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'top', the same net is connected to more than one pin on submodule 'cl[1].u_cluster'. (LINT-33)
+   Net 'u_instruction_memory/*Logic0*' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'top', the same net is connected to more than one pin on submodule 'cl[2].u_cluster'. (LINT-33)
+   Net 'u_instruction_memory/*Logic0*' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'top', the same net is connected to more than one pin on submodule 'cl[3].u_cluster'. (LINT-33)
+   Net 'u_instruction_memory/*Logic0*' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'top', the same net is connected to more than one pin on submodule 'cl[4].u_cluster'. (LINT-33)
+   Net 'u_instruction_memory/*Logic0*' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'top', the same net is connected to more than one pin on submodule 'cl[5].u_cluster'. (LINT-33)
+   Net 'u_instruction_memory/*Logic0*' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'top', the same net is connected to more than one pin on submodule 'cl[6].u_cluster'. (LINT-33)
+   Net 'u_instruction_memory/*Logic0*' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'top', the same net is connected to more than one pin on submodule 'cl[7].u_cluster'. (LINT-33)
+   Net 'u_instruction_memory/*Logic0*' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'top', the same net is connected to more than one pin on submodule 'cl[8].u_cluster'. (LINT-33)
+   Net 'u_instruction_memory/*Logic0*' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'top', the same net is connected to more than one pin on submodule 'cl[9].u_cluster'. (LINT-33)
+   Net 'u_instruction_memory/*Logic0*' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'top', the same net is connected to more than one pin on submodule 'cl[10].u_cluster'. (LINT-33)
+   Net 'u_instruction_memory/*Logic0*' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'pe_cluster_NP8_SW3', the same net is connected to more than one pin on submodule 'pe[0].u_pe'. (LINT-33)
+   Net 'n3380' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'pe_cluster_NP8_SW3', the same net is connected to more than one pin on submodule 'pe[1].u_pe'. (LINT-33)
+   Net 'n3380' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'pe_cluster_NP8_SW3', the same net is connected to more than one pin on submodule 'pe[2].u_pe'. (LINT-33)
+   Net 'n3380' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'pe_cluster_NP8_SW3', the same net is connected to more than one pin on submodule 'pe[3].u_pe'. (LINT-33)
+   Net 'n3380' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'pe_cluster_NP8_SW3', the same net is connected to more than one pin on submodule 'pe[4].u_pe'. (LINT-33)
+   Net 'n3380' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'pe_cluster_NP8_SW3', the same net is connected to more than one pin on submodule 'pe[5].u_pe'. (LINT-33)
+   Net 'n3380' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'pe_cluster_NP8_SW3', the same net is connected to more than one pin on submodule 'pe[6].u_pe'. (LINT-33)
+   Net 'n3380' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'pe_cluster_NP8_SW3', the same net is connected to more than one pin on submodule 'pe[7].u_pe'. (LINT-33)
+   Net 'n3380' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'pe_cluster_NP6_SW3', the same net is connected to more than one pin on submodule 'pe[0].u_pe'. (LINT-33)
+   Net 'n1820' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'pe_cluster_NP6_SW3', the same net is connected to more than one pin on submodule 'pe[1].u_pe'. (LINT-33)
+   Net 'n1820' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'pe_cluster_NP6_SW3', the same net is connected to more than one pin on submodule 'pe[2].u_pe'. (LINT-33)
+   Net 'n1820' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'pe_cluster_NP6_SW3', the same net is connected to more than one pin on submodule 'pe[3].u_pe'. (LINT-33)
+   Net 'n1820' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'pe_cluster_NP6_SW3', the same net is connected to more than one pin on submodule 'pe[4].u_pe'. (LINT-33)
+   Net 'n1820' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Warning: In design 'pe_cluster_NP6_SW3', the same net is connected to more than one pin on submodule 'pe[5].u_pe'. (LINT-33)
+   Net 'n1820' is connected to pins 'pe_inst[mode][1]', 'pe_inst[mode][0]''.
+Information: Design 'array_DW2752_NW65536_AW16' does not contain any cells or nets. (LINT-55)
+Information: Design 'array_DW32_NW16384_AW14' does not contain any cells or nets. (LINT-55)
+Information: Design 'array_DW2752_NW65536_AW16_INITIALIZE_MEMORY1' does not contain any cells or nets. (LINT-55)
+Information: Design 'array_DW63_NW128_AW7' does not contain any cells or nets. (LINT-55)
+1

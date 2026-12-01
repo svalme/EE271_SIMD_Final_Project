@@ -1,0 +1,141 @@
+Warning: Design 'top' has '2' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : area
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Mon Nov 30 12:46:43 2026
+****************************************
+
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db)
+
+Number of ports:                        35554
+Number of nets:                        536963
+Number of cells:                       437159
+Number of combinational cells:         421318
+Number of sequential cells:             15730
+Number of macros/black boxes:               0
+Number of buf/inv:                      48616
+Number of references:                      45
+
+Combinational area:             643811.242437
+Buf/Inv area:                    28437.794096
+Noncombinational area:           83551.666698
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                727362.909135
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area              Local cell area
+                                  --------------------  ------------------------------- 
+Hierarchical cell                 Absolute     Percent  Combi-       Noncombi-   Black-
+                                  Total        Total    national     national    boxes   Design
+--------------------------------  -----------  -------  -----------  ----------  ------  ------------------
+top                               727362.9091    100.0    1259.2440    904.4000  0.0000  top
+cl[0].u_cluster                    67718.8127      9.3    3052.6160    901.2080  0.0000  pe_cluster_NP8_SW3
+cl[0].u_cluster/pe[0].u_pe          7971.2221      1.1    7125.3420    845.8800  0.0000  pe_lite_cs_7
+cl[0].u_cluster/pe[1].u_pe          7960.0501      1.1    7114.1700    845.8800  0.0000  pe_lite_cs_6
+cl[0].u_cluster/pe[2].u_pe          7960.5821      1.1    7114.7020    845.8800  0.0000  pe_lite_cs_5
+cl[0].u_cluster/pe[3].u_pe          7962.9761      1.1    7117.0960    845.8800  0.0000  pe_lite_cs_4
+cl[0].u_cluster/pe[4].u_pe          7974.6801      1.1    7128.8000    845.8800  0.0000  pe_lite_cs_3
+cl[0].u_cluster/pe[5].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_2
+cl[0].u_cluster/pe[6].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_1
+cl[0].u_cluster/pe[7].u_pe          7993.5661      1.1    7147.6860    845.8800  0.0000  pe_lite_cs_0
+cl[10].u_cluster                   48011.1386      6.6    1758.5260    889.5040  0.0000  pe_cluster_NP6_SW3
+cl[10].u_cluster/pe[0].u_pe         7558.6561      1.0    6712.7761    845.8800  0.0000  pe_lite_cs_13
+cl[10].u_cluster/pe[1].u_pe         7560.7841      1.0    6714.9041    845.8800  0.0000  pe_lite_cs_12
+cl[10].u_cluster/pe[2].u_pe         7561.5821      1.0    6715.7021    845.8800  0.0000  pe_lite_cs_11
+cl[10].u_cluster/pe[3].u_pe         7560.2521      1.0    6714.3721    845.8800  0.0000  pe_lite_cs_10
+cl[10].u_cluster/pe[4].u_pe         7560.5181      1.0    6714.6381    845.8800  0.0000  pe_lite_cs_9
+cl[10].u_cluster/pe[5].u_pe         7561.3161      1.0    6715.4361    845.8800  0.0000  pe_lite_cs_8
+cl[1].u_cluster                    67718.8127      9.3    3052.6160    901.2080  0.0000  pe_cluster_NP8_SW3
+cl[1].u_cluster/pe[0].u_pe          7971.2221      1.1    7125.3420    845.8800  0.0000  pe_lite_cs_7
+cl[1].u_cluster/pe[1].u_pe          7960.0501      1.1    7114.1700    845.8800  0.0000  pe_lite_cs_6
+cl[1].u_cluster/pe[2].u_pe          7960.5821      1.1    7114.7020    845.8800  0.0000  pe_lite_cs_5
+cl[1].u_cluster/pe[3].u_pe          7962.9761      1.1    7117.0960    845.8800  0.0000  pe_lite_cs_4
+cl[1].u_cluster/pe[4].u_pe          7974.6801      1.1    7128.8000    845.8800  0.0000  pe_lite_cs_3
+cl[1].u_cluster/pe[5].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_2
+cl[1].u_cluster/pe[6].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_1
+cl[1].u_cluster/pe[7].u_pe          7993.5661      1.1    7147.6860    845.8800  0.0000  pe_lite_cs_0
+cl[2].u_cluster                    67718.8127      9.3    3052.6160    901.2080  0.0000  pe_cluster_NP8_SW3
+cl[2].u_cluster/pe[0].u_pe          7971.2221      1.1    7125.3420    845.8800  0.0000  pe_lite_cs_7
+cl[2].u_cluster/pe[1].u_pe          7960.0501      1.1    7114.1700    845.8800  0.0000  pe_lite_cs_6
+cl[2].u_cluster/pe[2].u_pe          7960.5821      1.1    7114.7020    845.8800  0.0000  pe_lite_cs_5
+cl[2].u_cluster/pe[3].u_pe          7962.9761      1.1    7117.0960    845.8800  0.0000  pe_lite_cs_4
+cl[2].u_cluster/pe[4].u_pe          7974.6801      1.1    7128.8000    845.8800  0.0000  pe_lite_cs_3
+cl[2].u_cluster/pe[5].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_2
+cl[2].u_cluster/pe[6].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_1
+cl[2].u_cluster/pe[7].u_pe          7993.5661      1.1    7147.6860    845.8800  0.0000  pe_lite_cs_0
+cl[3].u_cluster                    67718.8127      9.3    3052.6160    901.2080  0.0000  pe_cluster_NP8_SW3
+cl[3].u_cluster/pe[0].u_pe          7971.2221      1.1    7125.3420    845.8800  0.0000  pe_lite_cs_7
+cl[3].u_cluster/pe[1].u_pe          7960.0501      1.1    7114.1700    845.8800  0.0000  pe_lite_cs_6
+cl[3].u_cluster/pe[2].u_pe          7960.5821      1.1    7114.7020    845.8800  0.0000  pe_lite_cs_5
+cl[3].u_cluster/pe[3].u_pe          7962.9761      1.1    7117.0960    845.8800  0.0000  pe_lite_cs_4
+cl[3].u_cluster/pe[4].u_pe          7974.6801      1.1    7128.8000    845.8800  0.0000  pe_lite_cs_3
+cl[3].u_cluster/pe[5].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_2
+cl[3].u_cluster/pe[6].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_1
+cl[3].u_cluster/pe[7].u_pe          7993.5661      1.1    7147.6860    845.8800  0.0000  pe_lite_cs_0
+cl[4].u_cluster                    67718.8127      9.3    3052.6160    901.2080  0.0000  pe_cluster_NP8_SW3
+cl[4].u_cluster/pe[0].u_pe          7971.2221      1.1    7125.3420    845.8800  0.0000  pe_lite_cs_7
+cl[4].u_cluster/pe[1].u_pe          7960.0501      1.1    7114.1700    845.8800  0.0000  pe_lite_cs_6
+cl[4].u_cluster/pe[2].u_pe          7960.5821      1.1    7114.7020    845.8800  0.0000  pe_lite_cs_5
+cl[4].u_cluster/pe[3].u_pe          7962.9761      1.1    7117.0960    845.8800  0.0000  pe_lite_cs_4
+cl[4].u_cluster/pe[4].u_pe          7974.6801      1.1    7128.8000    845.8800  0.0000  pe_lite_cs_3
+cl[4].u_cluster/pe[5].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_2
+cl[4].u_cluster/pe[6].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_1
+cl[4].u_cluster/pe[7].u_pe          7993.5661      1.1    7147.6860    845.8800  0.0000  pe_lite_cs_0
+cl[5].u_cluster                    67718.8127      9.3    3052.6160    901.2080  0.0000  pe_cluster_NP8_SW3
+cl[5].u_cluster/pe[0].u_pe          7971.2221      1.1    7125.3420    845.8800  0.0000  pe_lite_cs_7
+cl[5].u_cluster/pe[1].u_pe          7960.0501      1.1    7114.1700    845.8800  0.0000  pe_lite_cs_6
+cl[5].u_cluster/pe[2].u_pe          7960.5821      1.1    7114.7020    845.8800  0.0000  pe_lite_cs_5
+cl[5].u_cluster/pe[3].u_pe          7962.9761      1.1    7117.0960    845.8800  0.0000  pe_lite_cs_4
+cl[5].u_cluster/pe[4].u_pe          7974.6801      1.1    7128.8000    845.8800  0.0000  pe_lite_cs_3
+cl[5].u_cluster/pe[5].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_2
+cl[5].u_cluster/pe[6].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_1
+cl[5].u_cluster/pe[7].u_pe          7993.5661      1.1    7147.6860    845.8800  0.0000  pe_lite_cs_0
+cl[6].u_cluster                    67718.8127      9.3    3052.6160    901.2080  0.0000  pe_cluster_NP8_SW3
+cl[6].u_cluster/pe[0].u_pe          7971.2221      1.1    7125.3420    845.8800  0.0000  pe_lite_cs_7
+cl[6].u_cluster/pe[1].u_pe          7960.0501      1.1    7114.1700    845.8800  0.0000  pe_lite_cs_6
+cl[6].u_cluster/pe[2].u_pe          7960.5821      1.1    7114.7020    845.8800  0.0000  pe_lite_cs_5
+cl[6].u_cluster/pe[3].u_pe          7962.9761      1.1    7117.0960    845.8800  0.0000  pe_lite_cs_4
+cl[6].u_cluster/pe[4].u_pe          7974.6801      1.1    7128.8000    845.8800  0.0000  pe_lite_cs_3
+cl[6].u_cluster/pe[5].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_2
+cl[6].u_cluster/pe[6].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_1
+cl[6].u_cluster/pe[7].u_pe          7993.5661      1.1    7147.6860    845.8800  0.0000  pe_lite_cs_0
+cl[7].u_cluster                    67718.8127      9.3    3052.6160    901.2080  0.0000  pe_cluster_NP8_SW3
+cl[7].u_cluster/pe[0].u_pe          7971.2221      1.1    7125.3420    845.8800  0.0000  pe_lite_cs_7
+cl[7].u_cluster/pe[1].u_pe          7960.0501      1.1    7114.1700    845.8800  0.0000  pe_lite_cs_6
+cl[7].u_cluster/pe[2].u_pe          7960.5821      1.1    7114.7020    845.8800  0.0000  pe_lite_cs_5
+cl[7].u_cluster/pe[3].u_pe          7962.9761      1.1    7117.0960    845.8800  0.0000  pe_lite_cs_4
+cl[7].u_cluster/pe[4].u_pe          7974.6801      1.1    7128.8000    845.8800  0.0000  pe_lite_cs_3
+cl[7].u_cluster/pe[5].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_2
+cl[7].u_cluster/pe[6].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_1
+cl[7].u_cluster/pe[7].u_pe          7993.5661      1.1    7147.6860    845.8800  0.0000  pe_lite_cs_0
+cl[8].u_cluster                    67718.8127      9.3    3052.6160    901.2080  0.0000  pe_cluster_NP8_SW3
+cl[8].u_cluster/pe[0].u_pe          7971.2221      1.1    7125.3420    845.8800  0.0000  pe_lite_cs_7
+cl[8].u_cluster/pe[1].u_pe          7960.0501      1.1    7114.1700    845.8800  0.0000  pe_lite_cs_6
+cl[8].u_cluster/pe[2].u_pe          7960.5821      1.1    7114.7020    845.8800  0.0000  pe_lite_cs_5
+cl[8].u_cluster/pe[3].u_pe          7962.9761      1.1    7117.0960    845.8800  0.0000  pe_lite_cs_4
+cl[8].u_cluster/pe[4].u_pe          7974.6801      1.1    7128.8000    845.8800  0.0000  pe_lite_cs_3
+cl[8].u_cluster/pe[5].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_2
+cl[8].u_cluster/pe[6].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_1
+cl[8].u_cluster/pe[7].u_pe          7993.5661      1.1    7147.6860    845.8800  0.0000  pe_lite_cs_0
+cl[9].u_cluster                    67718.8127      9.3    3052.6160    901.2080  0.0000  pe_cluster_NP8_SW3
+cl[9].u_cluster/pe[0].u_pe          7971.2221      1.1    7125.3420    845.8800  0.0000  pe_lite_cs_7
+cl[9].u_cluster/pe[1].u_pe          7960.0501      1.1    7114.1700    845.8800  0.0000  pe_lite_cs_6
+cl[9].u_cluster/pe[2].u_pe          7960.5821      1.1    7114.7020    845.8800  0.0000  pe_lite_cs_5
+cl[9].u_cluster/pe[3].u_pe          7962.9761      1.1    7117.0960    845.8800  0.0000  pe_lite_cs_4
+cl[9].u_cluster/pe[4].u_pe          7974.6801      1.1    7128.8000    845.8800  0.0000  pe_lite_cs_3
+cl[9].u_cluster/pe[5].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_2
+cl[9].u_cluster/pe[6].u_pe          7970.9561      1.1    7125.0760    845.8800  0.0000  pe_lite_cs_1
+cl[9].u_cluster/pe[7].u_pe          7993.5661      1.1    7147.6860    845.8800  0.0000  pe_lite_cs_0
+--------------------------------  -----------  -------  -----------  ----------  ------  ------------------
+Total                                                   643811.2424  83551.6667  0.0000
+
+1

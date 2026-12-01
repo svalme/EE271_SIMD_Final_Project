@@ -1,0 +1,11 @@
+bottom_up=1 sub=pe_cluster* effort=timing incr=0 period=1.4 retime=0 gate_clock=0 protect_mem=1 pe_count=16 pe_file=/home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/logical/processing_element.sv
+0
+  slack (MET)                                                      0.0000
+Total Dynamic Power    = 128.3261 mW  (100%)
+                 Internal         Switching           Leakage            Total
+Total          6.8790e+04 uW     5.9535e+04 uW     2.7204e+06 nW     1.3104e+05 uW
+Cell Leakage Power     =   2.7204 mW
+Total cell area:                135874.396694
+Number of sequential cells:              1881
+Number of cells:                        75655
+  Levels of Logic:              18.00

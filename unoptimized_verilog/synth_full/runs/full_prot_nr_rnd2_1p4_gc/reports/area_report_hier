@@ -1,0 +1,145 @@
+ 
+****************************************
+Report : area
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Sat Nov 28 19:40:38 2026
+****************************************
+
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db)
+
+Number of ports:                          217
+Number of nets:                        102196
+Number of cells:                        85881
+Number of combinational cells:          83936
+Number of sequential cells:              1872
+Number of macros/black boxes:               0
+Number of buf/inv:                       8540
+Number of references:                     118
+
+Combinational area:             137261.586540
+Buf/Inv area:                     4985.638016
+Noncombinational area:            9944.410331
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                147205.996871
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area             Local cell area
+                                  --------------------  ------------------------------ 
+Hierarchical cell                 Absolute     Percent  Combi-       Noncombi-  Black-
+                                  Total        Total    national     national   boxes   Design
+--------------------------------  -----------  -------  -----------  ---------  ------  --------------------------------------------
+top                               147205.9969    100.0  137261.5865  9736.9303  0.0000  top
+pe_array[0].u_pe/clk_gate_accumulator_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_15_2
+pe_array[0].u_pe/clk_gate_rnd_mode_q_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_15_0
+pe_array[0].u_pe/clk_gate_vector_output_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_15_1
+pe_array[10].u_pe/clk_gate_accumulator_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_5_2
+pe_array[10].u_pe/clk_gate_rnd_mode_q_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_5_0
+pe_array[10].u_pe/clk_gate_vector_output_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_5_1
+pe_array[11].u_pe/clk_gate_accumulator_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_4_2
+pe_array[11].u_pe/clk_gate_rnd_mode_q_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_4_0
+pe_array[11].u_pe/clk_gate_vector_output_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_4_1
+pe_array[12].u_pe/clk_gate_accumulator_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_3_2
+pe_array[12].u_pe/clk_gate_rnd_mode_q_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_3_0
+pe_array[12].u_pe/clk_gate_vector_output_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_3_1
+pe_array[13].u_pe/clk_gate_accumulator_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_2_2
+pe_array[13].u_pe/clk_gate_rnd_mode_q_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_2_0
+pe_array[13].u_pe/clk_gate_vector_output_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_2_1
+pe_array[14].u_pe/clk_gate_accumulator_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_1_2
+pe_array[14].u_pe/clk_gate_rnd_mode_q_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_1_0
+pe_array[14].u_pe/clk_gate_vector_output_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_1_1
+pe_array[15].u_pe/clk_gate_accumulator_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_0_2
+pe_array[15].u_pe/clk_gate_rnd_mode_q_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_0_0
+pe_array[15].u_pe/clk_gate_vector_output_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_0_1
+pe_array[1].u_pe/clk_gate_accumulator_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_14_2
+pe_array[1].u_pe/clk_gate_rnd_mode_q_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_14_0
+pe_array[1].u_pe/clk_gate_vector_output_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_14_1
+pe_array[2].u_pe/clk_gate_accumulator_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_13_2
+pe_array[2].u_pe/clk_gate_rnd_mode_q_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_13_0
+pe_array[2].u_pe/clk_gate_vector_output_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_13_1
+pe_array[3].u_pe/clk_gate_accumulator_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_12_2
+pe_array[3].u_pe/clk_gate_rnd_mode_q_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_12_0
+pe_array[3].u_pe/clk_gate_vector_output_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_12_1
+pe_array[4].u_pe/clk_gate_accumulator_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_11_2
+pe_array[4].u_pe/clk_gate_rnd_mode_q_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_11_0
+pe_array[4].u_pe/clk_gate_vector_output_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_11_1
+pe_array[5].u_pe/clk_gate_accumulator_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_10_2
+pe_array[5].u_pe/clk_gate_rnd_mode_q_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_10_0
+pe_array[5].u_pe/clk_gate_vector_output_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_10_1
+pe_array[6].u_pe/clk_gate_accumulator_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_9_2
+pe_array[6].u_pe/clk_gate_rnd_mode_q_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_9_0
+pe_array[6].u_pe/clk_gate_vector_output_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_9_1
+pe_array[7].u_pe/clk_gate_accumulator_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_8_2
+pe_array[7].u_pe/clk_gate_rnd_mode_q_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_8_0
+pe_array[7].u_pe/clk_gate_vector_output_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_8_1
+pe_array[8].u_pe/clk_gate_accumulator_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_7_2
+pe_array[8].u_pe/clk_gate_rnd_mode_q_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_7_0
+pe_array[8].u_pe/clk_gate_vector_output_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_7_1
+pe_array[9].u_pe/clk_gate_accumulator_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_6_2
+pe_array[9].u_pe/clk_gate_rnd_mode_q_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_6_0
+pe_array[9].u_pe/clk_gate_vector_output_reg
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_processing_element_6_1
+u_buffer/clk_gate_mode_q_reg           3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_buffer
+u_controller/clk_gate_cnt_reg          3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_controller_3
+u_controller/clk_gate_lat_buf_reg[mema_offset]
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_controller_2
+u_controller/clk_gate_lat_buf_reg[opcode]
+                                       3.9900      0.0       0.0000     3.9900  0.0000  SNPS_CLOCK_GATE_HIGH_controller_1
+--------------------------------  -----------  -------  -----------  ---------  ------  --------------------------------------------
+Total                                                   137261.5865  9944.4103  0.0000
+
+1

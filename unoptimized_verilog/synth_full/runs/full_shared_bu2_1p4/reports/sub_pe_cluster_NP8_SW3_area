@@ -1,0 +1,31 @@
+ 
+****************************************
+Report : area
+Design : pe_cluster_NP8_SW3
+Version: S-2021.06-SP5-4
+Date   : Sun Nov 29 15:14:56 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/users/svalme/Documents/EE271/simd-part2-main/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db)
+
+Number of ports:                          569
+Number of nets:                         45569
+Number of cells:                        37340
+Number of combinational cells:          36496
+Number of sequential cells:               843
+Number of macros/black boxes:               0
+Number of buf/inv:                       3479
+Number of references:                      56
+
+Combinational area:              62538.994185
+Buf/Inv area:                     2014.950007
+Noncombinational area:            4486.888144
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                 67025.882329
+Total area:                 undefined
+1
