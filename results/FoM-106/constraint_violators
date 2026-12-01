@@ -1,0 +1,71 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Mon Nov 30 20:35:34 2026
+****************************************
+
+
+   max_delay/setup ('clk' group)
+
+                             Required        Actual
+   Endpoint                 Path Delay     Path Delay        Slack
+   -----------------------------------------------------------------
+   cl[8].u_cluster/pe[0].u_pe/acc_s_reg[57]/D
+                                0.86           0.86 r         0.00  (VIOLATED: increase significant digits)
+   cl[8].u_cluster/pe[0].u_pe/acc_s_reg[59]/D
+                                0.86           0.86 r         0.00  (VIOLATED: increase significant digits)
+   cl[8].u_cluster/pe[0].u_pe/acc_s_reg[62]/D
+                                0.86           0.86 r         0.00  (VIOLATED: increase significant digits)
+   cl[2].u_cluster/pe[1].u_pe/acc_s_reg[49]/D
+                                0.85           0.85 f         0.00  (VIOLATED: increase significant digits)
+
+
+   max_fanout
+
+                             Required        Actual
+   Net                        Fanout         Fanout          Slack
+   -----------------------------------------------------------------
+   rst_n (dont_touch)           4.00       17543.00       -17539.00 (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      1               -17539.00 
+
+   max_capacitance
+
+                             Required        Actual
+   Net                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   vector_data[20]             60.58          65.42          -4.84  (VIOLATED)
+   n31177                     121.15         125.59          -4.44  (VIOLATED)
+   n27504                     121.15         125.53          -4.38  (VIOLATED)
+   vector_data[5]              60.58          64.05          -3.47  (VIOLATED)
+   vector_data[17]             60.58          64.01          -3.43  (VIOLATED)
+   vector_data[0]              60.58          63.55          -2.97  (VIOLATED)
+   vector_data[28]             60.58          63.55          -2.97  (VIOLATED)
+   vector_data[23]             60.58          63.23          -2.65  (VIOLATED)
+   vector_data[12]             60.58          63.12          -2.54  (VIOLATED)
+   n26922                     121.15         123.58          -2.43  (VIOLATED)
+   cl[2].u_cluster/sel_l[7]    60.58          62.97          -2.39  (VIOLATED)
+   cl[4].u_cluster/op_l[2]     60.58          62.85          -2.28  (VIOLATED)
+   cl[10].u_cluster/pe[2].u_pe/n3094
+                               60.73          62.87          -2.14  (VIOLATED)
+   cl[3].u_cluster/pe[1].u_pe/n1332
+                               49.13          51.27          -2.13  (VIOLATED)
+   cl[7].u_cluster/pe[1].u_pe/n2599
+                               49.13          50.78          -1.65  (VIOLATED)
+   cl[7].u_cluster/pe[7].u_pe/n2607
+                               49.13          50.78          -1.65  (VIOLATED)
+   cl[9].u_cluster/sel_l[0]    60.58          61.93          -1.35  (VIOLATED)
+   cl[3].u_cluster/op_l[2]     60.58          61.51          -0.93  (VIOLATED)
+   cl[5].u_cluster/sel_l[5]    60.58          61.28          -0.70  (VIOLATED)
+   vector_data[2]              60.58          61.22          -0.64  (VIOLATED)
+   cl[6].u_cluster/pe[6].u_pe/n2580
+                               24.60          24.68          -0.08  (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      21                -50.07  
+
+1

@@ -1,0 +1,242 @@
+ 
+****************************************
+Report : power
+        -hier
+        -analysis_effort high
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Mon Nov 30 20:35:16 2026
+****************************************
+
+
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/users/nikreddy/EE271-CS-ABCE/unoptimized_verilog/synth/runs/cs_batch_20261130_182030_NrNHb2/nwb_ABC_0.9ns_86pe/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db)
+
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+Design        Wire Load Model            Library
+------------------------------------------------
+top                    1K_hvratio_1_4    NangateOpenCellLibrary
+
+
+Global Operating Voltage = 1.1  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+--------------------------------------------------------------------------------
+                                       Switch   Int      Leak     Total
+Hierarchy                              Power    Power    Power    Power    %
+--------------------------------------------------------------------------------
+top                                    4.43e+05 5.66e+05 1.43e+07 1.02e+06 100.0
+  cl[1].u_cluster/local_control.u_control (cs_local_control_W30_8)
+                                         15.342  241.474 2.74e+03  259.561   0.0
+  cl[1].u_cluster/pe[0].u_pe (pe_lite_cs_77)
+                                       4.85e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[1].u_cluster/pe[1].u_pe (pe_lite_cs_76)
+                                       4.83e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[1].u_cluster/pe[2].u_pe (pe_lite_cs_75)
+                                       4.84e+03 6.22e+03 1.55e+05 1.12e+04   1.1
+  cl[1].u_cluster/pe[3].u_pe (pe_lite_cs_74)
+                                       4.84e+03 6.21e+03 1.55e+05 1.12e+04   1.1
+  cl[1].u_cluster/pe[4].u_pe (pe_lite_cs_73)
+                                       4.83e+03 6.21e+03 1.55e+05 1.12e+04   1.1
+  cl[1].u_cluster/pe[5].u_pe (pe_lite_cs_72)
+                                       4.84e+03 6.23e+03 1.56e+05 1.12e+04   1.1
+  cl[1].u_cluster/pe[6].u_pe (pe_lite_cs_71)
+                                       4.85e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[1].u_cluster/pe[7].u_pe (pe_lite_cs_70)
+                                       4.83e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[2].u_cluster/local_control.u_control (cs_local_control_W30_7)
+                                         15.248  241.513 2.74e+03  259.506   0.0
+  cl[2].u_cluster/pe[0].u_pe (pe_lite_cs_69)
+                                       4.86e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[2].u_cluster/pe[1].u_pe (pe_lite_cs_68)
+                                       4.86e+03 6.21e+03 1.55e+05 1.12e+04   1.1
+  cl[2].u_cluster/pe[2].u_pe (pe_lite_cs_67)
+                                       4.85e+03 6.22e+03 1.55e+05 1.12e+04   1.1
+  cl[2].u_cluster/pe[3].u_pe (pe_lite_cs_66)
+                                       4.85e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[2].u_cluster/pe[4].u_pe (pe_lite_cs_65)
+                                       4.85e+03 6.22e+03 1.55e+05 1.12e+04   1.1
+  cl[2].u_cluster/pe[5].u_pe (pe_lite_cs_64)
+                                       4.84e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[2].u_cluster/pe[6].u_pe (pe_lite_cs_63)
+                                       4.83e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[2].u_cluster/pe[7].u_pe (pe_lite_cs_62)
+                                       4.84e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[3].u_cluster/local_control.u_control (cs_local_control_W30_6)
+                                         12.499  241.552 2.53e+03  256.580   0.0
+  cl[3].u_cluster/pe[0].u_pe (pe_lite_cs_61)
+                                       4.85e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[3].u_cluster/pe[1].u_pe (pe_lite_cs_60)
+                                       4.85e+03 6.21e+03 1.55e+05 1.12e+04   1.1
+  cl[3].u_cluster/pe[2].u_pe (pe_lite_cs_59)
+                                       4.85e+03 6.21e+03 1.55e+05 1.12e+04   1.1
+  cl[3].u_cluster/pe[3].u_pe (pe_lite_cs_58)
+                                       4.84e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[3].u_cluster/pe[4].u_pe (pe_lite_cs_57)
+                                       4.86e+03 6.22e+03 1.55e+05 1.12e+04   1.1
+  cl[3].u_cluster/pe[5].u_pe (pe_lite_cs_56)
+                                       4.84e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[3].u_cluster/pe[6].u_pe (pe_lite_cs_55)
+                                       4.85e+03 6.22e+03 1.55e+05 1.12e+04   1.1
+  cl[3].u_cluster/pe[7].u_pe (pe_lite_cs_54)
+                                       4.85e+03 6.21e+03 1.55e+05 1.12e+04   1.1
+  cl[4].u_cluster/local_control.u_control (cs_local_control_W30_5)
+                                         14.530  241.510 2.66e+03  258.695   0.0
+  cl[4].u_cluster/pe[0].u_pe (pe_lite_cs_53)
+                                       4.86e+03 6.21e+03 1.55e+05 1.12e+04   1.1
+  cl[4].u_cluster/pe[1].u_pe (pe_lite_cs_52)
+                                       4.83e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[4].u_cluster/pe[2].u_pe (pe_lite_cs_51)
+                                       4.84e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[4].u_cluster/pe[3].u_pe (pe_lite_cs_50)
+                                       4.83e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[4].u_cluster/pe[4].u_pe (pe_lite_cs_49)
+                                       4.84e+03 6.21e+03 1.55e+05 1.12e+04   1.1
+  cl[4].u_cluster/pe[5].u_pe (pe_lite_cs_48)
+                                       4.85e+03 6.21e+03 1.55e+05 1.12e+04   1.1
+  cl[4].u_cluster/pe[6].u_pe (pe_lite_cs_47)
+                                       4.84e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[4].u_cluster/pe[7].u_pe (pe_lite_cs_46)
+                                       4.85e+03 6.21e+03 1.55e+05 1.12e+04   1.1
+  cl[5].u_cluster/local_control.u_control (cs_local_control_W30_4)
+                                         13.810  241.395 2.67e+03  257.878   0.0
+  cl[5].u_cluster/pe[0].u_pe (pe_lite_cs_45)
+                                       4.85e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[5].u_cluster/pe[1].u_pe (pe_lite_cs_44)
+                                       4.86e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[5].u_cluster/pe[2].u_pe (pe_lite_cs_43)
+                                       4.85e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[5].u_cluster/pe[3].u_pe (pe_lite_cs_42)
+                                       4.85e+03 6.22e+03 1.55e+05 1.12e+04   1.1
+  cl[5].u_cluster/pe[4].u_pe (pe_lite_cs_41)
+                                       4.86e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[5].u_cluster/pe[5].u_pe (pe_lite_cs_40)
+                                       4.84e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[5].u_cluster/pe[6].u_pe (pe_lite_cs_39)
+                                       4.84e+03 6.22e+03 1.55e+05 1.12e+04   1.1
+  cl[5].u_cluster/pe[7].u_pe (pe_lite_cs_38)
+                                       4.85e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[6].u_cluster/local_control.u_control (cs_local_control_W30_3)
+                                         14.605  241.435 2.69e+03  258.731   0.0
+  cl[6].u_cluster/pe[0].u_pe (pe_lite_cs_37)
+                                       4.85e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[6].u_cluster/pe[1].u_pe (pe_lite_cs_36)
+                                       4.85e+03 6.22e+03 1.55e+05 1.12e+04   1.1
+  cl[6].u_cluster/pe[2].u_pe (pe_lite_cs_35)
+                                       4.85e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[6].u_cluster/pe[3].u_pe (pe_lite_cs_34)
+                                       4.84e+03 6.20e+03 1.56e+05 1.12e+04   1.1
+  cl[6].u_cluster/pe[4].u_pe (pe_lite_cs_33)
+                                       4.86e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[6].u_cluster/pe[5].u_pe (pe_lite_cs_32)
+                                       4.85e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[6].u_cluster/pe[6].u_pe (pe_lite_cs_31)
+                                       4.86e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[6].u_cluster/pe[7].u_pe (pe_lite_cs_30)
+                                       4.85e+03 6.21e+03 1.55e+05 1.12e+04   1.1
+  cl[7].u_cluster/local_control.u_control (cs_local_control_W30_2)
+                                         15.658  241.442 2.71e+03  259.810   0.0
+  cl[7].u_cluster/pe[0].u_pe (pe_lite_cs_29)
+                                       4.86e+03 6.23e+03 1.56e+05 1.12e+04   1.1
+  cl[7].u_cluster/pe[1].u_pe (pe_lite_cs_28)
+                                       4.83e+03 6.23e+03 1.56e+05 1.12e+04   1.1
+  cl[7].u_cluster/pe[2].u_pe (pe_lite_cs_27)
+                                       4.85e+03 6.23e+03 1.55e+05 1.12e+04   1.1
+  cl[7].u_cluster/pe[3].u_pe (pe_lite_cs_26)
+                                       4.83e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[7].u_cluster/pe[4].u_pe (pe_lite_cs_25)
+                                       4.85e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[7].u_cluster/pe[5].u_pe (pe_lite_cs_24)
+                                       4.86e+03 6.23e+03 1.56e+05 1.12e+04   1.1
+  cl[7].u_cluster/pe[6].u_pe (pe_lite_cs_23)
+                                       4.84e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[7].u_cluster/pe[7].u_pe (pe_lite_cs_22)
+                                       4.84e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[8].u_cluster/local_control.u_control (cs_local_control_W30_1)
+                                         16.183  241.598 2.80e+03  260.581   0.0
+  cl[8].u_cluster/pe[0].u_pe (pe_lite_cs_21)
+                                       4.86e+03 6.23e+03 1.56e+05 1.12e+04   1.1
+  cl[8].u_cluster/pe[1].u_pe (pe_lite_cs_20)
+                                       4.85e+03 6.21e+03 1.55e+05 1.12e+04   1.1
+  cl[8].u_cluster/pe[2].u_pe (pe_lite_cs_19)
+                                       4.85e+03 6.23e+03 1.56e+05 1.12e+04   1.1
+  cl[8].u_cluster/pe[3].u_pe (pe_lite_cs_18)
+                                       4.85e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[8].u_cluster/pe[4].u_pe (pe_lite_cs_17)
+                                       4.86e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[8].u_cluster/pe[5].u_pe (pe_lite_cs_16)
+                                       4.85e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[8].u_cluster/pe[6].u_pe (pe_lite_cs_15)
+                                       4.85e+03 6.22e+03 1.55e+05 1.12e+04   1.1
+  cl[8].u_cluster/pe[7].u_pe (pe_lite_cs_14)
+                                       4.85e+03 6.21e+03 1.55e+05 1.12e+04   1.1
+  cl[9].u_cluster/local_control.u_control (cs_local_control_W30_0)
+                                         15.541  241.659 2.75e+03  259.945   0.0
+  cl[9].u_cluster/pe[0].u_pe (pe_lite_cs_13)
+                                       4.85e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[9].u_cluster/pe[1].u_pe (pe_lite_cs_12)
+                                       4.86e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[9].u_cluster/pe[2].u_pe (pe_lite_cs_11)
+                                       4.83e+03 6.21e+03 1.55e+05 1.12e+04   1.1
+  cl[9].u_cluster/pe[3].u_pe (pe_lite_cs_10)
+                                       4.86e+03 6.22e+03 1.55e+05 1.12e+04   1.1
+  cl[9].u_cluster/pe[4].u_pe (pe_lite_cs_9)
+                                       4.86e+03 6.22e+03 1.55e+05 1.12e+04   1.1
+  cl[9].u_cluster/pe[5].u_pe (pe_lite_cs_8)
+                                       4.85e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[9].u_cluster/pe[6].u_pe (pe_lite_cs_7)
+                                       4.86e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[9].u_cluster/pe[7].u_pe (pe_lite_cs_6)
+                                       4.85e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[10].u_cluster/local_control.u_control (cs_local_control_W28)
+                                         12.904  225.772 2.48e+03  241.156   0.0
+  cl[10].u_cluster/pe[0].u_pe (pe_lite_cs_5)
+                                       4.86e+03 6.21e+03 1.55e+05 1.12e+04   1.1
+  cl[10].u_cluster/pe[1].u_pe (pe_lite_cs_4)
+                                       4.85e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[10].u_cluster/pe[2].u_pe (pe_lite_cs_3)
+                                       4.85e+03 6.22e+03 1.55e+05 1.12e+04   1.1
+  cl[10].u_cluster/pe[3].u_pe (pe_lite_cs_2)
+                                       4.84e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[10].u_cluster/pe[4].u_pe (pe_lite_cs_1)
+                                       4.85e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[10].u_cluster/pe[5].u_pe (pe_lite_cs_0)
+                                       4.86e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[0].u_cluster/local_control.u_control (cs_local_control_W30_9)
+                                         15.422  241.655 2.75e+03  259.823   0.0
+  cl[0].u_cluster/pe[0].u_pe (pe_lite_cs_85)
+                                       4.86e+03 6.22e+03 1.55e+05 1.12e+04   1.1
+  cl[0].u_cluster/pe[1].u_pe (pe_lite_cs_84)
+                                       4.86e+03 6.21e+03 1.55e+05 1.12e+04   1.1
+  cl[0].u_cluster/pe[2].u_pe (pe_lite_cs_83)
+                                       4.85e+03 6.21e+03 1.55e+05 1.12e+04   1.1
+  cl[0].u_cluster/pe[3].u_pe (pe_lite_cs_82)
+                                       4.85e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[0].u_cluster/pe[4].u_pe (pe_lite_cs_81)
+                                       4.86e+03 6.22e+03 1.56e+05 1.12e+04   1.1
+  cl[0].u_cluster/pe[5].u_pe (pe_lite_cs_80)
+                                       4.85e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[0].u_cluster/pe[6].u_pe (pe_lite_cs_79)
+                                       4.85e+03 6.21e+03 1.56e+05 1.12e+04   1.1
+  cl[0].u_cluster/pe[7].u_pe (pe_lite_cs_78)
+                                       4.84e+03 6.23e+03 1.56e+05 1.12e+04   1.1
+  u_buffer/u_matrix_mem (array_DW2752_NW65536_AW16)
+                                       2.16e+04    0.000    0.000 2.16e+04   2.1
+  u_buffer/u_vector_mem (array_DW32_NW16384_AW14)
+                                         14.306    0.000    0.000   14.306   0.0
+  u_buffer/u_output_mem (array_DW2752_NW65536_AW16_INITIALIZE_MEMORY1)
+                                          0.000    0.000    0.000    0.000   0.0
+  u_instruction_memory/u_instruction_memory (array_DW63_NW128_AW7)
+                                         23.860    0.000    0.000   23.860   0.0
+1
+
