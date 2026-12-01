@@ -1,0 +1,127 @@
+ARCHITECTURE=NWB_ABCE
+PE_COUNT=86
+CLK_PERIOD=0.82
+TARGET_AREA=1000000
+CORES=8
+DC_EXIT_STATUS=0
+Total cell area:                715050.834145
+  Net Switching Power  = 476.3719 mW   (44%)
+Cell Leakage Power     =  14.7905 mW
+max=-0.00184107
+Warning: Worst timing paths might not be returned. (TIM-104)
+min=0.088107400000000002
+
+Sequential cells: 18468
+Cluster-local control banks: 11 / 11
+cl[0].u_cluster/local_control.u_control : 24 sequential cells
+cl[10].u_cluster/local_control.u_control : 22 sequential cells
+cl[9].u_cluster/local_control.u_control : 24 sequential cells
+cl[8].u_cluster/local_control.u_control : 24 sequential cells
+cl[7].u_cluster/local_control.u_control : 24 sequential cells
+cl[6].u_cluster/local_control.u_control : 24 sequential cells
+cl[5].u_cluster/local_control.u_control : 24 sequential cells
+cl[4].u_cluster/local_control.u_control : 24 sequential cells
+cl[3].u_cluster/local_control.u_control : 24 sequential cells
+cl[2].u_cluster/local_control.u_control : 24 sequential cells
+cl[1].u_cluster/local_control.u_control : 24 sequential cells
+Cluster-local control replication: YES
+Cluster-local control sequential cells: 262
+Per-PE decoded control banks: 86 / 86
+cl[0].u_cluster/pe[7].u_decoded_control : 11 sequential cells
+cl[0].u_cluster/pe[6].u_decoded_control : 11 sequential cells
+cl[0].u_cluster/pe[5].u_decoded_control : 11 sequential cells
+cl[0].u_cluster/pe[4].u_decoded_control : 11 sequential cells
+cl[0].u_cluster/pe[3].u_decoded_control : 11 sequential cells
+cl[0].u_cluster/pe[2].u_decoded_control : 11 sequential cells
+cl[0].u_cluster/pe[1].u_decoded_control : 11 sequential cells
+cl[0].u_cluster/pe[0].u_decoded_control : 11 sequential cells
+cl[10].u_cluster/pe[5].u_decoded_control : 11 sequential cells
+cl[10].u_cluster/pe[4].u_decoded_control : 11 sequential cells
+cl[10].u_cluster/pe[3].u_decoded_control : 11 sequential cells
+cl[10].u_cluster/pe[2].u_decoded_control : 11 sequential cells
+cl[10].u_cluster/pe[1].u_decoded_control : 11 sequential cells
+cl[10].u_cluster/pe[0].u_decoded_control : 11 sequential cells
+cl[9].u_cluster/pe[7].u_decoded_control : 11 sequential cells
+cl[9].u_cluster/pe[6].u_decoded_control : 11 sequential cells
+cl[9].u_cluster/pe[5].u_decoded_control : 11 sequential cells
+cl[9].u_cluster/pe[4].u_decoded_control : 11 sequential cells
+cl[9].u_cluster/pe[3].u_decoded_control : 11 sequential cells
+cl[9].u_cluster/pe[2].u_decoded_control : 11 sequential cells
+cl[9].u_cluster/pe[1].u_decoded_control : 11 sequential cells
+cl[9].u_cluster/pe[0].u_decoded_control : 11 sequential cells
+cl[8].u_cluster/pe[7].u_decoded_control : 11 sequential cells
+cl[8].u_cluster/pe[6].u_decoded_control : 11 sequential cells
+cl[8].u_cluster/pe[5].u_decoded_control : 11 sequential cells
+cl[8].u_cluster/pe[4].u_decoded_control : 11 sequential cells
+cl[8].u_cluster/pe[3].u_decoded_control : 11 sequential cells
+cl[8].u_cluster/pe[2].u_decoded_control : 11 sequential cells
+cl[8].u_cluster/pe[1].u_decoded_control : 11 sequential cells
+cl[8].u_cluster/pe[0].u_decoded_control : 11 sequential cells
+cl[7].u_cluster/pe[7].u_decoded_control : 11 sequential cells
+cl[7].u_cluster/pe[6].u_decoded_control : 11 sequential cells
+cl[7].u_cluster/pe[5].u_decoded_control : 11 sequential cells
+cl[7].u_cluster/pe[4].u_decoded_control : 11 sequential cells
+cl[7].u_cluster/pe[3].u_decoded_control : 11 sequential cells
+cl[7].u_cluster/pe[2].u_decoded_control : 11 sequential cells
+cl[7].u_cluster/pe[1].u_decoded_control : 11 sequential cells
+cl[7].u_cluster/pe[0].u_decoded_control : 11 sequential cells
+cl[6].u_cluster/pe[7].u_decoded_control : 11 sequential cells
+cl[6].u_cluster/pe[6].u_decoded_control : 11 sequential cells
+cl[6].u_cluster/pe[5].u_decoded_control : 11 sequential cells
+cl[6].u_cluster/pe[4].u_decoded_control : 11 sequential cells
+cl[6].u_cluster/pe[3].u_decoded_control : 11 sequential cells
+cl[6].u_cluster/pe[2].u_decoded_control : 11 sequential cells
+cl[6].u_cluster/pe[1].u_decoded_control : 11 sequential cells
+cl[6].u_cluster/pe[0].u_decoded_control : 11 sequential cells
+cl[5].u_cluster/pe[7].u_decoded_control : 11 sequential cells
+cl[5].u_cluster/pe[6].u_decoded_control : 11 sequential cells
+cl[5].u_cluster/pe[5].u_decoded_control : 11 sequential cells
+cl[5].u_cluster/pe[4].u_decoded_control : 11 sequential cells
+cl[5].u_cluster/pe[3].u_decoded_control : 11 sequential cells
+cl[5].u_cluster/pe[2].u_decoded_control : 11 sequential cells
+cl[5].u_cluster/pe[1].u_decoded_control : 11 sequential cells
+cl[5].u_cluster/pe[0].u_decoded_control : 11 sequential cells
+cl[4].u_cluster/pe[7].u_decoded_control : 11 sequential cells
+cl[4].u_cluster/pe[6].u_decoded_control : 11 sequential cells
+cl[4].u_cluster/pe[5].u_decoded_control : 11 sequential cells
+cl[4].u_cluster/pe[4].u_decoded_control : 11 sequential cells
+cl[4].u_cluster/pe[3].u_decoded_control : 11 sequential cells
+cl[4].u_cluster/pe[2].u_decoded_control : 11 sequential cells
+cl[4].u_cluster/pe[1].u_decoded_control : 11 sequential cells
+cl[4].u_cluster/pe[0].u_decoded_control : 11 sequential cells
+cl[3].u_cluster/pe[7].u_decoded_control : 11 sequential cells
+cl[3].u_cluster/pe[6].u_decoded_control : 11 sequential cells
+cl[3].u_cluster/pe[5].u_decoded_control : 11 sequential cells
+cl[3].u_cluster/pe[4].u_decoded_control : 11 sequential cells
+cl[3].u_cluster/pe[3].u_decoded_control : 11 sequential cells
+cl[3].u_cluster/pe[2].u_decoded_control : 11 sequential cells
+cl[3].u_cluster/pe[1].u_decoded_control : 11 sequential cells
+cl[3].u_cluster/pe[0].u_decoded_control : 11 sequential cells
+cl[2].u_cluster/pe[7].u_decoded_control : 11 sequential cells
+cl[2].u_cluster/pe[6].u_decoded_control : 11 sequential cells
+cl[2].u_cluster/pe[5].u_decoded_control : 11 sequential cells
+cl[2].u_cluster/pe[4].u_decoded_control : 11 sequential cells
+cl[2].u_cluster/pe[3].u_decoded_control : 11 sequential cells
+cl[2].u_cluster/pe[2].u_decoded_control : 11 sequential cells
+cl[2].u_cluster/pe[1].u_decoded_control : 11 sequential cells
+cl[2].u_cluster/pe[0].u_decoded_control : 11 sequential cells
+cl[1].u_cluster/pe[7].u_decoded_control : 11 sequential cells
+cl[1].u_cluster/pe[6].u_decoded_control : 11 sequential cells
+cl[1].u_cluster/pe[5].u_decoded_control : 11 sequential cells
+cl[1].u_cluster/pe[4].u_decoded_control : 11 sequential cells
+cl[1].u_cluster/pe[3].u_decoded_control : 11 sequential cells
+cl[1].u_cluster/pe[2].u_decoded_control : 11 sequential cells
+cl[1].u_cluster/pe[1].u_decoded_control : 11 sequential cells
+cl[1].u_cluster/pe[0].u_decoded_control : 11 sequential cells
+Per-PE decoded control replication: YES
+Per-PE decoded control sequential cells: 946
+Per-PE decoded control banks with 11 sequential cells: 86 / 86
+Mapped PEs with sum, carry and output state: 86 / 86
+Mapped shared OUT/RND units with resolve state: 11 / 11
+Mapped output array placeholder: 1 / 1
+E cluster decoders: 11 / 11
+  No. of Violating Paths:       80.00
+  No. of Hold Violations:        0.00
+  Design  WNS: 0.00  TNS: 0.05  Number of Violating Paths: 80
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+Electrical-rule details: reports/constraint_violators and reports/violators_*
