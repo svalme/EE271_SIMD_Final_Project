@@ -10,6 +10,7 @@ Status as of Nov 30 2026 (evening): `unoptimized_verilog/logical/` holds the par
 | File | Contents |
 |---|---|
 | `README.md` | this overview: layout, how to use the designs, how to run the tests |
+| `README_NWB_ABCE.md` | the partner's README: the adopted NWB_ABCE design, how to run its flow (root `Makefile`, `unoptimized_verilog/synth/`), their optimization history and results, and their submission checklist |
 | `RESULTS.md` | what we tried, measured results, the FoM progression, open items |
 | `DECISIONS.md` | the decisions that led to the final design, in order |
 | `unoptimized_verilog/synth_full/README.md` | how to launch, check and read synthesis runs (options, scripts, tests before a run, reproducing a run) |
