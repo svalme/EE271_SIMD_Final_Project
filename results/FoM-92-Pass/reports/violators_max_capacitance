@@ -1,0 +1,242 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+        -max_capacitance
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Tue Dec  1 04:34:59 2026
+****************************************
+
+
+   max_capacitance
+
+                             Required        Actual
+   Net                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   cl[3].u_cluster/sel_l[4]    60.58          65.31          -4.73  (VIOLATED)
+   vector_data[23]             60.58          64.98          -4.40  (VIOLATED)
+   vector_data[18]             60.58          64.10          -3.52  (VIOLATED)
+   vector_data[8]              60.58          63.84          -3.26  (VIOLATED)
+   vector_data[5]             120.70         123.64          -2.95  (VIOLATED)
+   cl[2].u_cluster/pe[5].u_pe/n2493
+                               24.60          27.17          -2.57  (VIOLATED)
+   vector_data[31]             60.58          62.95          -2.37  (VIOLATED)
+   vector_data[19]             60.58          62.68          -2.11  (VIOLATED)
+   vector_data[29]             60.58          62.31          -1.73  (VIOLATED)
+   cl[5].u_cluster/sel_l[1]    60.58          62.23          -1.65  (VIOLATED)
+   n36867                      60.73          62.37          -1.64  (VIOLATED)
+   vector_data[9]              60.58          61.47          -0.90  (VIOLATED)
+   cl[0].u_cluster/pe[0].u_pe/n2627
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[0].u_cluster/pe[1].u_pe/n2623
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[0].u_cluster/pe[2].u_pe/n2622
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[0].u_cluster/pe[3].u_pe/n2629
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[0].u_cluster/pe[5].u_pe/n2622
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[0].u_cluster/pe[6].u_pe/n2622
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[0].u_cluster/pe[7].u_pe/n2617
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[8].u_cluster/pe[0].u_pe/n2625
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[8].u_cluster/pe[1].u_pe/n2619
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[8].u_cluster/pe[3].u_pe/n2623
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[8].u_cluster/pe[4].u_pe/n2622
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[8].u_cluster/pe[5].u_pe/n2623
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[8].u_cluster/pe[6].u_pe/n2620
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[8].u_cluster/pe[7].u_pe/n2618
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[9].u_cluster/pe[0].u_pe/n2618
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[9].u_cluster/pe[2].u_pe/n2620
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[9].u_cluster/pe[4].u_pe/n2619
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[9].u_cluster/pe[6].u_pe/n2629
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[10].u_cluster/pe[0].u_pe/n2623
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[10].u_cluster/pe[1].u_pe/n2624
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[10].u_cluster/pe[2].u_pe/n2624
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[10].u_cluster/pe[3].u_pe/n2621
+                               24.60          25.00          -0.40  (VIOLATED)
+   cl[10].u_cluster/pe[5].u_pe/n2621
+                               24.60          25.00          -0.40  (VIOLATED)
+   vector_data[7]              60.58          60.72          -0.14  (VIOLATED)
+   cl[0].u_cluster/pe[0].u_pe/n1919
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[0].u_cluster/pe[1].u_pe/n1915
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[0].u_cluster/pe[2].u_pe/n1915
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[0].u_cluster/pe[3].u_pe/n1925
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[0].u_cluster/pe[5].u_pe/n1913
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[0].u_cluster/pe[7].u_pe/n1913
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[1].u_cluster/pe[0].u_pe/n1922
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[1].u_cluster/pe[2].u_pe/n1912
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[1].u_cluster/pe[3].u_pe/n1917
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[1].u_cluster/pe[4].u_pe/n1918
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[1].u_cluster/pe[5].u_pe/n1915
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[1].u_cluster/pe[6].u_pe/n1916
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[1].u_cluster/pe[7].u_pe/n1918
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[2].u_cluster/pe[0].u_pe/n1921
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[2].u_cluster/pe[1].u_pe/n1919
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[2].u_cluster/pe[2].u_pe/n1916
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[2].u_cluster/pe[3].u_pe/n1915
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[2].u_cluster/pe[4].u_pe/n1918
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[2].u_cluster/pe[5].u_pe/n1917
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[2].u_cluster/pe[6].u_pe/n1918
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[2].u_cluster/pe[7].u_pe/n1918
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[3].u_cluster/pe[0].u_pe/n1917
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[3].u_cluster/pe[1].u_pe/n1920
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[3].u_cluster/pe[2].u_pe/n1917
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[3].u_cluster/pe[4].u_pe/n1917
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[3].u_cluster/pe[5].u_pe/n1927
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[3].u_cluster/pe[6].u_pe/n1918
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[3].u_cluster/pe[7].u_pe/n1923
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[4].u_cluster/pe[0].u_pe/n1919
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[4].u_cluster/pe[1].u_pe/n1915
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[4].u_cluster/pe[2].u_pe/n1916
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[4].u_cluster/pe[5].u_pe/n1919
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[4].u_cluster/pe[6].u_pe/n1914
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[4].u_cluster/pe[7].u_pe/n1917
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[5].u_cluster/pe[0].u_pe/n1918
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[5].u_cluster/pe[1].u_pe/n1927
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[5].u_cluster/pe[2].u_pe/n1916
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[5].u_cluster/pe[3].u_pe/n1918
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[5].u_cluster/pe[4].u_pe/n1914
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[5].u_cluster/pe[5].u_pe/n1905
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[5].u_cluster/pe[7].u_pe/n1913
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[6].u_cluster/pe[0].u_pe/n1913
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[6].u_cluster/pe[1].u_pe/n1917
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[6].u_cluster/pe[2].u_pe/n1912
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[6].u_cluster/pe[3].u_pe/n1912
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[6].u_cluster/pe[4].u_pe/n1913
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[6].u_cluster/pe[5].u_pe/n1915
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[6].u_cluster/pe[7].u_pe/n1912
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[7].u_cluster/pe[0].u_pe/n1915
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[7].u_cluster/pe[1].u_pe/n1912
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[7].u_cluster/pe[2].u_pe/n1916
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[7].u_cluster/pe[3].u_pe/n1914
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[7].u_cluster/pe[4].u_pe/n1913
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[7].u_cluster/pe[6].u_pe/n1917
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[7].u_cluster/pe[7].u_pe/n1915
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[8].u_cluster/pe[1].u_pe/n1909
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[8].u_cluster/pe[3].u_pe/n1915
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[8].u_cluster/pe[6].u_pe/n1912
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[8].u_cluster/pe[7].u_pe/n1915
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[9].u_cluster/pe[0].u_pe/n1913
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[9].u_cluster/pe[2].u_pe/n1911
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[9].u_cluster/pe[3].u_pe/n1917
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[9].u_cluster/pe[4].u_pe/n1914
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[9].u_cluster/pe[5].u_pe/n1919
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[9].u_cluster/pe[6].u_pe/n1918
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[10].u_cluster/pe[0].u_pe/n1919
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[10].u_cluster/pe[2].u_pe/n1917
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[10].u_cluster/pe[3].u_pe/n1918
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[10].u_cluster/pe[4].u_pe/n1918
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[10].u_cluster/pe[5].u_pe/n1913
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[0].u_cluster/pe[4].u_pe/n1916
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[0].u_cluster/pe[6].u_pe/n1913
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[1].u_cluster/pe[1].u_pe/n1914
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[3].u_cluster/pe[3].u_pe/n1921
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[4].u_cluster/pe[4].u_pe/n1915
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[8].u_cluster/pe[0].u_pe/n1915
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[8].u_cluster/pe[2].u_pe/n1913
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[8].u_cluster/pe[4].u_pe/n1913
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[8].u_cluster/pe[5].u_pe/n1913
+                               49.13          49.26          -0.13  (VIOLATED)
+   cl[9].u_cluster/pe[1].u_pe/n1918
+                               49.13          49.26          -0.13  (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      116               -51.57  
+
+1
+

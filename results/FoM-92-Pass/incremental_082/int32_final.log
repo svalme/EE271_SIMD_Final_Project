@@ -1,0 +1,35 @@
+mkdir -p software
+cd software && ivd-mg 256 256 -5 5 --out matrix.npy --seed     0
+cd software && ivd-mg 256    1 -5 5 --out vector.npy --seed 12345
+cd software && ivd-cc matrix.npy vector.npy INT32 --out_mem0 mem0.bits --out_mem1 mem1.bits --out_asm mat_mul.asm --pe_count 86
+cd software && ivd-as mat_mul.asm --out inst.bits
+ivd-sim --instruction_bits ./software/inst.bits --mem0_bits ./software/mem0.bits --mem1_bits ./software/mem1.bits --pe_count 86
+export num_insts=$( echo $(( $(wc -l < ./software/mat_mul.asm) + 1 )) ); ./simv +INST_COUNT=$num_insts +INST_FILE=./software/inst.bits +MEM0_FILE=./software/mem0.bits +MEM1_FILE=./software/mem1.bits +TIMEOUT=10000000 +OUTPUT_FILE=result.bits +NODUMP
+Chronologic VCS simulator copyright 1991-2021
+Contains Synopsys proprietary information.
+Compiler version S-2021.09-SP1_Full64; Runtime version S-2021.09-SP1_Full64;  Nov 30 19:54 2026
+Warning : License for product VCS-BASE-RUNTIME(947) will expire within 8 days, on: 07-dec-2026.
+
+If you would like to temporarily disable this message, set 
+ the VCS_LIC_EXPIRE_WARNING environment variable to the number of days
+before expiration that you want this message to start (the minimum is 0).
+[0] tb_top: VCD/VPD DUMP OFF.
+[0] tb_top: INST_COUNT IS 13.
+[0] tb_top: OUTPUT_FILE IS result.bits.
+[0] tb_top: INST_FILE IS ./software/inst.bits.
+[0] tb_top: MEM0_FILE IS ./software/mem0.bits.
+[0] tb_top: MEM1_FILE IS ./software/mem1.bits.
+[0] tb_top: TIMEOUT IS 10000000.
+[50000] Reset released
+=== Starting Top Testbench ===
+[8385000] tb_top: Computation Complete, Dumping Output For Comparision and Ending Simulation.
+[8385000] tb_top: Computation took 838 clock cycles.
+Stopping assertion attempts at time 8385000ps: level = 0 arg = * (from inst tb_top (./testbench/tb_top.sv:135))
+$finish called from file "./testbench/tb_top.sv", line 136.
+$finish at simulation time              8387000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 8387000 ps
+CPU Time:      6.530 seconds;       Data structure size:  86.5Mb
+Mon Nov 30 19:54:24 2026
+./check_results.sh result.bits out.bits
+[32mTest PASSED![0m

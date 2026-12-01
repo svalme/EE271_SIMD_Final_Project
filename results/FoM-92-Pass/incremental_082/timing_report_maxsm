@@ -1,0 +1,66 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Tue Dec  1 10:04:25 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: cl[7].u_cluster/u_unit/round_shift_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cl[7].u_cluster/u_unit/r_inc_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  top                1K_hvratio_1_4        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.00000000 0.00000000
+  clock network delay (ideal)                         0.00000000 0.00000000
+  cl[7].u_cluster/u_unit/round_shift_reg[0]/CK (DFFR_X1)
+                                                      0.00000000 #
+                                                                 0.00000000 r
+  cl[7].u_cluster/u_unit/round_shift_reg[0]/Q (DFFR_X1)
+                                                      0.11200024 0.11200024 r
+  U8738/ZN (AND2_X1)                                  0.05872615 0.17072639 r
+  U10281/ZN (OR2_X4)                                  0.06272441 0.23345080 r
+  U10297/ZN (INV_X1)                                  0.05770844 0.29115924 f
+  U8917/Z (BUF_X2)                                    0.07105100 0.36221024 f
+  U18795/ZN (NAND2_X1)                                0.05950388 0.42171413 r
+  U12635/ZN (NAND4_X1)                                0.04495347 0.46666759 f
+  U12946/ZN (NAND2_X1)                                0.03271627 0.49938387 r
+  U12939/ZN (NAND4_X1)                                0.03986251 0.53924638 f
+  U20458/Z (MUX2_X1)                                  0.07140952 0.61065590 f
+  U20459/ZN (OAI21_X1)                                0.05627990 0.66693580 r
+  U20460/ZN (NAND4_X1)                                0.04729277 0.71422857 f
+  U13835/ZN (NAND3_X1)                                0.03409892 0.74832749 r
+  U20461/ZN (NAND2_X1)                                0.02472365 0.77305114 f
+  cl[7].u_cluster/u_unit/r_inc_reg[1]/D (DFFR_X1)     0.00687891 0.77993006 f
+  data arrival time                                              0.77993006
+
+  clock clk (rise edge)                               0.81999999 0.81999999
+  clock network delay (ideal)                         0.00000000 0.81999999
+  cl[7].u_cluster/u_unit/r_inc_reg[1]/CK (DFFR_X1)    0.00000000 0.81999999 r
+  library setup time                                  -0.04005121
+                                                                 0.77994877
+  data required time                                             0.77994877
+  --------------------------------------------------------------------------
+  data required time                                             0.77994877
+  data arrival time                                              -0.77993006
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.00001872
+
+
+1

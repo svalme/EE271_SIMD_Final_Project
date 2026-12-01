@@ -1,0 +1,46 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Tue Dec  1 10:04:51 2026
+****************************************
+
+
+   max_fanout
+
+                             Required        Actual
+   Net                        Fanout         Fanout          Slack
+   -----------------------------------------------------------------
+   rst_n (dont_touch)           4.00       18424.00       -18420.00 (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      1               -18420.00 
+
+   max_capacitance
+
+                             Required        Actual
+   Net                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   n37238                      60.73          77.02         -16.29  (VIOLATED)
+   n37227                      60.73          74.62         -13.89  (VIOLATED)
+   n37225                      60.73          71.10         -10.37  (VIOLATED)
+   n37223                      60.73          69.58          -8.85  (VIOLATED)
+   n37224                      60.73          69.25          -8.52  (VIOLATED)
+   n37237                      60.73          68.06          -7.33  (VIOLATED)
+   n37226                      60.73          67.64          -6.91  (VIOLATED)
+   n37240                      60.73          66.00          -5.27  (VIOLATED)
+   n37228                      60.73          64.81          -4.08  (VIOLATED)
+   n37222                      60.73          64.03          -3.30  (VIOLATED)
+   n36945                      60.73          63.88          -3.15  (VIOLATED)
+   n36938                      60.73          63.35          -2.62  (VIOLATED)
+   cl[3].u_cluster/sel_l[4]    60.58          62.66          -2.08  (VIOLATED)
+   n36940                      60.73          62.05          -1.32  (VIOLATED)
+   vector_data[17]             60.58          61.55          -0.97  (VIOLATED)
+   cl[6].u_cluster/pe[0].u_pe/n2622
+                               24.60          25.00          -0.40  (VIOLATED)
+   vector_data[24]             60.58          60.98          -0.40  (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      17                -95.76  

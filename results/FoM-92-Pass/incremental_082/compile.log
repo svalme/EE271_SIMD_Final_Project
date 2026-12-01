@@ -1,0 +1,717 @@
+Information: License queuing is enabled. (DCSH-18)
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+              Version S-2021.06-SP5-4 for linux64 - Aug 05, 2022 
+
+                    Copyright (c) 1988 - 2022 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+Warning: Cannot use command line editor for terminal type 'xterm-256color'.  (UI-74)
+dc_shell> /home/users/nikreddy/EE271-FINAL-082-v2/unoptimized_verilog/synth
+dc_shell> dc_shell> ./lib/NangateOpenCellLibrary.db
+dc_shell> * ./lib/NangateOpenCellLibrary.db
+dc_shell> 1
+dc_shell> dc_shell> Loading db file '/home/users/nikreddy/EE271-FINAL-082-v2/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db'
+Information: Using CCS timing libraries. (TIM-024)
+Loading db file '/cad/synopsys/syn/S-2021.06-SP5-4/libraries/syn/gtech.db'
+Loading db file '/cad/synopsys/syn/S-2021.06-SP5-4/libraries/syn/standard.sldb'
+  Loading link library 'NangateOpenCellLibrary'
+  Loading link library 'gtech'
+Reading ddc file '/home/users/nikreddy/EE271-FINAL-082-v2/unoptimized_verilog/synth/netlist/top.mapped.ddc'.
+Information: Checking out the license 'DesignWare'. (SEC-104)
+Loaded 199 designs.
+Current design is 'top'.
+top pe_nwb_e_78 cs_e_control_bank_78 cs_e_decode_10 cs_local_control_W24_9 cs_local_control_W22 pe_nwb_e_77 pe_nwb_e_76 pe_nwb_e_75 pe_nwb_e_74 pe_nwb_e_73 pe_nwb_e_72 pe_nwb_e_71 pe_nwb_e_70 pe_nwb_e_69 pe_nwb_e_68 pe_nwb_e_67 pe_nwb_e_66 pe_nwb_e_65 pe_nwb_e_64 pe_nwb_e_63 pe_nwb_e_62 pe_nwb_e_61 pe_nwb_e_60 pe_nwb_e_59 pe_nwb_e_58 pe_nwb_e_57 pe_nwb_e_56 pe_nwb_e_55 pe_nwb_e_54 pe_nwb_e_53 pe_nwb_e_52 pe_nwb_e_51 pe_nwb_e_50 pe_nwb_e_49 pe_nwb_e_48 pe_nwb_e_47 pe_nwb_e_46 pe_nwb_e_45 pe_nwb_e_44 pe_nwb_e_43 pe_nwb_e_42 pe_nwb_e_41 pe_nwb_e_40 pe_nwb_e_39 pe_nwb_e_38 pe_nwb_e_37 pe_nwb_e_36 pe_nwb_e_35 pe_nwb_e_34 pe_nwb_e_33 pe_nwb_e_32 pe_nwb_e_31 pe_nwb_e_30 pe_nwb_e_29 pe_nwb_e_28 pe_nwb_e_27 pe_nwb_e_26 pe_nwb_e_25 pe_nwb_e_24 pe_nwb_e_23 pe_nwb_e_22 pe_nwb_e_21 pe_nwb_e_20 pe_nwb_e_19 pe_nwb_e_18 pe_nwb_e_17 pe_nwb_e_16 pe_nwb_e_15 pe_nwb_e_14 pe_nwb_e_13 pe_nwb_e_12 pe_nwb_e_11 pe_nwb_e_10 pe_nwb_e_9 pe_nwb_e_8 pe_nwb_e_7 pe_nwb_e_6 pe_nwb_e_5 pe_nwb_e_4 pe_nwb_e_3 pe_nwb_e_2 pe_nwb_e_1 pe_nwb_e_0 pe_nwb_e_85 pe_nwb_e_84 pe_nwb_e_83 pe_nwb_e_82 pe_nwb_e_81 pe_nwb_e_80 pe_nwb_e_79 cs_local_control_W24_8 cs_local_control_W24_7 cs_local_control_W24_6 cs_local_control_W24_5 cs_local_control_W24_4 cs_local_control_W24_3 cs_local_control_W24_2 cs_local_control_W24_1 cs_local_control_W24_0 cs_e_control_bank_77 cs_e_control_bank_76 cs_e_control_bank_75 cs_e_control_bank_74 cs_e_control_bank_73 cs_e_control_bank_72 cs_e_control_bank_71 cs_e_control_bank_70 cs_e_control_bank_69 cs_e_control_bank_68 cs_e_control_bank_67 cs_e_control_bank_66 cs_e_control_bank_65 cs_e_control_bank_64 cs_e_control_bank_63 cs_e_control_bank_62 cs_e_control_bank_61 cs_e_control_bank_60 cs_e_control_bank_59 cs_e_control_bank_58 cs_e_control_bank_57 cs_e_control_bank_56 cs_e_control_bank_55 cs_e_control_bank_54 cs_e_control_bank_53 cs_e_control_bank_52 cs_e_control_bank_51 cs_e_control_bank_50 cs_e_control_bank_49 cs_e_control_bank_48 cs_e_control_bank_47 cs_e_control_bank_46 cs_e_control_bank_45 cs_e_control_bank_44 cs_e_control_bank_43 cs_e_control_bank_42 cs_e_control_bank_41 cs_e_control_bank_40 cs_e_control_bank_39 cs_e_control_bank_38 cs_e_control_bank_37 cs_e_control_bank_36 cs_e_control_bank_35 cs_e_control_bank_34 cs_e_control_bank_33 cs_e_control_bank_32 cs_e_control_bank_31 cs_e_control_bank_30 cs_e_control_bank_29 cs_e_control_bank_28 cs_e_control_bank_27 cs_e_control_bank_26 cs_e_control_bank_25 cs_e_control_bank_24 cs_e_control_bank_23 cs_e_control_bank_22 cs_e_control_bank_21 cs_e_control_bank_20 cs_e_control_bank_19 cs_e_control_bank_18 cs_e_control_bank_17 cs_e_control_bank_16 cs_e_control_bank_15 cs_e_control_bank_14 cs_e_control_bank_13 cs_e_control_bank_12 cs_e_control_bank_11 cs_e_control_bank_10 cs_e_control_bank_9 cs_e_control_bank_8 cs_e_control_bank_7 cs_e_control_bank_6 cs_e_control_bank_5 cs_e_control_bank_4 cs_e_control_bank_3 cs_e_control_bank_2 cs_e_control_bank_1 cs_e_control_bank_0 cs_e_control_bank_85 cs_e_control_bank_84 cs_e_control_bank_83 cs_e_control_bank_82 cs_e_control_bank_81 cs_e_control_bank_80 cs_e_control_bank_79 cs_e_decode_9 cs_e_decode_8 cs_e_decode_7 cs_e_decode_6 cs_e_decode_5 cs_e_decode_4 cs_e_decode_3 cs_e_decode_2 cs_e_decode_1 cs_e_decode_0 array_DW2752_NW65536_AW16 array_DW32_NW16384_AW14 array_DW2752_NW65536_AW16_INITIALIZE_MEMORY1 array_DW63_NW128_AW7
+dc_shell> Current design is 'top'.
+{top}
+dc_shell> Error: unknown command 'linkreport_clock' (CMD-005)
+dc_shell> Warning: Can't read link_library file 'NangateOpenCellLibrary.db'. (UID-3)
+Information: Updating design information... (UID-85)
+Warning: Design 'top' contains 4 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : qor
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Tue Dec  1 09:26:33 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:              11.00
+  Critical Path Length:          0.79
+  Critical Path Slack:           0.00
+  Critical Path Clk Period:      0.82
+  Total Negative Slack:         -0.05
+  No. of Violating Paths:       80.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:        194
+  Hierarchical Port Count:      37122
+  Leaf Cell Count:             420454
+  Buf/Inv Cell Count:           55179
+  Buf Cell Count:                3361
+  Inv Cell Count:               51818
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:    401986
+  Sequential Cell Count:        18468
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:   616862.516972
+  Noncombinational Area: 98188.317173
+  Buf/Inv Area:          31772.636112
+  Total Buffer Area:          2936.91
+  Total Inverter Area:       28835.73
+  Macro/Black Box Area:      0.000000
+  Net Area:                  0.000000
+  -----------------------------------
+  Cell Area:            715050.834145
+  Design Area:          715050.834145
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:        483046
+  Nets With Violations:           117
+  Max Trans Violations:             0
+  Max Cap Violations:             116
+  Max Fanout Violations:            1
+  -----------------------------------
+
+
+  Hostname: caddy03.stanford.edu
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                   47.03
+  Logic Optimization:                355.82
+  Mapping Optimization:             2083.29
+  -----------------------------------------
+  Overall Compile Time:             5218.02
+  Overall Compile Wall Clock Time: 13472.98
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.05  Number of Violating Paths: 80
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1
+dc_shell> Error: value 'set_app_var' for option '-significant_digits' not of type 'integer' (CMD-009)
+Error: extra positional option 'search_path' (CMD-012)
+Error: extra positional option '. /cad/synopsys/syn/S-2021.06-SP5-4/libraries/syn /cad/synopsys/syn/S-2021.06-SP5-4/dw/syn_ver /cad/synopsys/syn/S-2021.06-SP5-4/dw/sim_ver /home/users/nikreddy/EE271-FINAL-082-v2/unoptimized_verilog/synth/lib' (CMD-012)
+dc_shell> /home/users/nikreddy/EE271-FINAL-082-v2/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db
+dc_shell> * /home/users/nikreddy/EE271-FINAL-082-v2/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db
+dc_shell> Warning: Can't read link_library file 'NangateOpenCellLibrary.db'. (UID-3)
+
+  Linking design 'top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (199 designs)             /home/users/nikreddy/EE271-FINAL-082-v2/unoptimized_verilog/synth/netlist/top.mapped.ddc, etc
+  NangateOpenCellLibrary (library)
+                              /home/users/nikreddy/EE271-FINAL-082-v2/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db
+
+1
+dc_shell>  
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Tue Dec  1 09:28:02 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+--More--
+  Startpoint: u_instruction_memory/program_counter_reg[1]
+--More--
+              (rising edge-triggered flip-flop clocked by clk)
+--More--
+  Endpoint: u_controller/lat_buf_reg[memb_offset][0]
+--More--
+            (rising edge-triggered flip-flop clocked by clk)
+--More--
+  Path Group: clk
+--More--
+  Path Type: max
+--More--
+
+--More--
+  Des/Clust/Port     Wire Load Model       Library
+--More--
+  ------------------------------------------------
+--More--
+  top                1K_hvratio_1_4        NangateOpenCellLibrary
+--More--
+
+--More--
+  Point                                                   Incr       Path
+--More--
+  --------------------------------------------------------------------------
+--More--
+  clock clk (rise edge)                               0.000000   0.000000
+--More--
+  clock network delay (ideal)                         0.000000   0.000000
+--More--
+  u_instruction_memory/program_counter_reg[1]/CK (DFFR_X1)
+--More--
+                                                      0.000000 # 0.000000 r
+--More--
+  u_instruction_memory/program_counter_reg[1]/QN (DFFR_X1)
+--More--
+                                                      0.077122   0.077122 r
+--More--
+  U18501/ZN (AOI22_X1)                                0.032977   0.110100 f
+--More--
+  U13424/ZN (OAI211_X1)                               0.060514   0.170613 r
+--More--
+  U12497/ZN (AOI21_X1)                                0.031554   0.202167 f
+--More--
+  U18507/ZN (OAI21_X1)                                0.039199   0.241366 r
+--More--
+  U13549/ZN (NAND2_X1)                                0.040077   0.281444 f
+--More--
+  U12451/ZN (OR2_X1)                                  0.063786   0.345230 f
+--More--
+  U10886/ZN (NAND4_X1)                                0.035703   0.380933 r
+--More--
+  U8403/ZN (AND2_X4)                                  0.073823   0.454756 r
+--More--
+  U8402/ZN (AND2_X4)                                  0.109055   0.563811 r
+--More--
+  U82/ZN (INV_X4)                                     0.130698   0.694509 f
+--More--
+  U259/ZN (OAI211_X1)                                 0.083622   0.778131 r
+--More--
+  u_controller/lat_buf_reg[memb_offset][0]/D (DFFR_X1)
+--More--
+                                                      0.007219   0.785350 r
+--More--
+  data arrival time                                              0.785350
+--More--
+
+--More--
+  clock clk (rise edge)                               0.820000   0.820000
+--More--
+  clock network delay (ideal)                         0.000000   0.820000
+--More--
+  u_controller/lat_buf_reg[memb_offset][0]/CK (DFFR_X1)
+--More--
+                                                      0.000000   0.820000 r
+--More--
+  library setup time                                  -0.036491  0.783509
+--More--
+  data required time                                             0.783509
+--More--
+  --------------------------------------------------------------------------
+--More--
+  data required time                                             0.783509
+--More--
+  data arrival time                                              -0.785350
+--More--
+  --------------------------------------------------------------------------
+--More--
+  slack (VIOLATED)                                               -0.001841
+--More--
+
+--More--
+
+1
+dc_shell> Warning: Can't read link_library file 'NangateOpenCellLibrary.db'. (UID-3)
+Loading db file '/cad/synopsys/syn/S-2021.06-SP5-4/libraries/syn/dw_foundation.sldb'
+Warning: DesignWare synthetic library dw_foundation.sldb is added to the synthetic_library in the current command. (UISN-40)
+Warning: Can't read link_library file 'NangateOpenCellLibrary.db'. (UID-3)
+Information: Starting from 2013.12 release, constant propagation is enabled even when boundary optimization is disabled. (OPT-1318)
+Information: Performing power optimization. (PWR-850)
+Alib files are up-to-date.
+Information: Running optimization using a maximum of 8 cores. (OPT-1500)
+Warning: Can't read link_library file 'NangateOpenCellLibrary.db'. (UID-3)
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | S-2021.06-DWBB_202106.5 |     *     |
+| Licensed DW Building Blocks        | S-2021.06-DWBB_202106.5 |     *     |
+============================================================================
+
+============================================================================
+| Flow Information                                                         |
+----------------------------------------------------------------------------
+| Flow         | Design Compiler                                           |
+============================================================================
+| Design Information                                      | Value          |
+============================================================================
+| Number of Scenarios                                     | 0              |
+| Leaf Cell Count                                         | 420454         |
+| Number of User Hierarchies                              | 194            |
+| Sequential Cell Count                                   | 18468          |
+| Macro Count                                             | 0              |
+| Number of Power Domains                                 | 0              |
+| Design with UPF Data                                    | false          |
+============================================================================
+
+Information: There are 15912 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+Loaded alib file './alib-52/NangateOpenCellLibrary.db.alib'
+Information: State dependent leakage is now switched from on to off.
+
+  Beginning Pass 1 Mapping  (Incremental)
+  ------------------------
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:01:06  715050.8      0.00       0.0   18479.1                           14970643.0000
+    0:01:07  715050.8      0.00       0.0   18479.1                           14970643.0000
+    0:01:59  715050.3      0.00       0.0   18479.1                           14970628.0000
+Information: Complementing port 'acc_s_out[24]_BAR' in design 'pe_nwb_e_82'.
+	 The new name of the port is 'acc_s_out[24]'. (OPT-319)
+Information: Complementing port 'acc_s_out[26]_BAR' in design 'pe_nwb_e_82'.
+	 The new name of the port is 'acc_s_out[26]'. (OPT-319)
+Information: Complementing port 'acc_s_out[27]_BAR' in design 'pe_nwb_e_82'.
+	 The new name of the port is 'acc_s_out[27]'. (OPT-319)
+Information: Complementing port 'acc_s_out[48]_BAR' in design 'pe_nwb_e_82'.
+	 The new name of the port is 'acc_s_out[48]'. (OPT-319)
+Information: Complementing port 'acc_s_out[49]_BAR' in design 'pe_nwb_e_82'.
+	 The new name of the port is 'acc_s_out[49]'. (OPT-319)
+Information: Complementing port 'acc_c_out[20]_BAR' in design 'pe_nwb_e_32'.
+	 The new name of the port is 'acc_c_out[20]'. (OPT-319)
+    0:02:12  715047.1      0.00       0.0   18479.1                           14970542.0000
+Information: Complementing port 'acc_c_out[21]_BAR' in design 'pe_nwb_e_49'.
+	 The new name of the port is 'acc_c_out[21]'. (OPT-319)
+Information: Complementing port 'acc_c_out[18]_BAR' in design 'pe_nwb_e_56'.
+	 The new name of the port is 'acc_c_out[18]'. (OPT-319)
+Information: Complementing port 'acc_c_out[20]_BAR' in design 'pe_nwb_e_56'.
+	 The new name of the port is 'acc_c_out[20]'. (OPT-319)
+
+  Beginning Mapping Optimizations  (Ultra High effort)  (Incremental)
+  -------------------------------
+
+  Beginning Incremental Implementation Selection
+  ----------------------------------------------
+    0:02:56  715046.0      0.00       0.0   18479.1                           14970513.0000
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:02:56  715046.0      0.00       0.0   18479.1                           14970513.0000
+    0:04:08  743080.3      0.17      17.3   18479.1                           16466270.0000
+    0:05:03  716173.6      0.17      16.5   18460.0                           14994566.0000
+    0:05:06  716173.6      0.17      16.5   18460.0                           14994566.0000
+    0:05:06  716181.1      0.08       6.3   18460.0                           14994916.0000
+    0:05:06  716181.1      0.08       6.3   18460.0                           14994916.0000
+    0:05:09  716331.6      0.01       0.5   18460.0                           15001312.0000
+
+  Beginning Delay Optimization
+  ----------------------------
+    0:05:09  716331.6      0.01       0.5   18460.0                           15001312.0000
+    0:05:09  716331.6      0.01       0.5   18460.0                           15001312.0000
+    0:05:10  716331.6      0.01       0.5   18460.0                           15001312.0000
+    0:05:10  716331.6      0.01       0.5   18460.0                           15001312.0000
+    0:05:10  716331.6      0.01       0.5   18460.0                           15001312.0000
+    0:05:13  716330.6      0.01       0.5   18460.0                           15001364.0000
+
+
+  Beginning Design Rule Fixing  (max_fanout)  (max_capacitance)
+  ----------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:05:13  716330.6      0.01       0.5   18460.0                           15001364.0000
+    0:05:20  716366.7      0.01       0.3   18428.0 cl[0].u_cluster/u_unit/r_inc_reg[1]/D 15002008.0000
+    0:05:22  716391.5      0.00       0.1   18428.0 cl[1].u_cluster/u_unit/r_inc_reg[1]/D 15002469.0000
+    0:05:24  716396.3      0.00       0.0   18486.8 cl[10].u_cluster/u_unit/r_val_reg[6]/D 15002162.0000
+    0:05:31  716391.2      0.00       0.0   18424.4                           15001717.0000
+    0:06:13  716065.4      0.00       0.0   18424.4                           14982668.0000
+    0:06:16  716065.4      0.00       0.0   18424.4                           14982668.0000
+    0:06:16  716065.4      0.00       0.0   18424.4                           14982668.0000
+    0:06:16  716065.4      0.00       0.0   18424.4                           14982668.0000
+    0:06:16  716065.4      0.00       0.0   18424.4                           14982668.0000
+    0:06:16  716065.4      0.00       0.0   18424.4                           14982668.0000
+    0:06:16  716065.4      0.00       0.0   18424.4                           14982668.0000
+    0:06:16  716065.4      0.00       0.0   18424.4                           14982668.0000
+    0:06:16  716065.4      0.00       0.0   18424.4                           14982668.0000
+    0:06:19  716065.4      0.00       0.0   18424.4                           14982668.0000
+    0:07:06  716063.8      0.00       0.0   18424.4                           14982443.0000
+    0:07:08  716063.8      0.00       0.0   18424.4                           14982443.0000
+    0:07:08  716063.8      0.00       0.0   18424.4                           14982443.0000
+    0:07:09  716063.8      0.00       0.0   18424.4                           14982443.0000
+    0:07:09  716063.8      0.00       0.0   18424.4                           14982443.0000
+    0:07:09  716063.8      0.00       0.0   18424.4                           14982443.0000
+    0:07:09  716063.8      0.00       0.0   18424.4                           14982443.0000
+    0:07:09  716063.8      0.00       0.0   18424.4                           14982443.0000
+    0:07:09  716063.8      0.00       0.0   18424.4                           14982443.0000
+    0:07:23  716063.8      0.00       0.0   18424.4                           14982443.0000
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:07:26  716063.8      0.00       0.0   18424.4                           14982443.0000
+    0:08:08  716063.5      0.00       0.0   18424.4                           14982415.0000
+    0:08:18  716024.4      0.00       0.0   18424.4                           14981617.0000
+    0:08:22  715995.1      0.00       0.0   18422.4                           14981040.0000
+    0:08:29  715994.3      0.00       0.0   18422.4                           14981029.0000
+    0:08:32  715993.5      0.00       0.0   18422.4                           14981018.0000
+    0:08:44  715826.2      0.00       0.0   18422.4                           14977984.0000
+    0:08:59  715522.7      0.00       0.0   18422.4                           14971900.0000
+    0:09:18  715108.8      0.00       0.0   18422.4                           14965262.0000
+    0:09:41  715019.4      0.00       0.0   18422.4                           14963136.0000
+    0:10:09  714995.5      0.00       0.0   18422.4                           14962562.0000
+    0:10:30  714966.5      0.00       0.0   18422.4                           14961816.0000
+    0:10:49  714913.3      0.00       0.0   18422.4                           14957835.0000
+    0:11:57  714912.0      0.00       0.0   18422.8                           14957761.0000
+    0:12:03  714894.4      0.00       0.0   18422.8                           14957279.0000
+    0:12:03  714894.4      0.00       0.0   18422.8                           14957279.0000
+    0:12:03  714894.4      0.00       0.0   18422.8                           14957279.0000
+    0:12:03  714894.4      0.00       0.0   18422.8                           14957279.0000
+    0:13:36  714833.8      0.00       0.0   18529.8                           14956617.0000
+Loading db file '/home/users/nikreddy/EE271-FINAL-082-v2/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Warning: Design 'top' contains 5 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+     Net 'u_instruction_memory/*Logic0*': 2753 load(s), 1 driver(s)
+     Net 'net3638': 2848 load(s), 1 driver(s)
+     Net 'net3563': 2850 load(s), 1 driver(s)
+     Net 'cl[0].u_cluster/pe[4].u_decoded_control/clk': 18426 load(s), 1 driver(s)
+     Net 'cl[0].u_cluster/pe[4].u_decoded_control/rst_n': 18424 load(s), 1 driver(s)
+Information: State dependent leakage is now switched from off to on.
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated black box outputs. (PWR-428)
+1
+dc_shell> false
+dc_shell> Information: Updating design information... (UID-85)
+Warning: Design 'top' contains 5 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : qor
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Tue Dec  1 09:51:33 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:              13.00
+  Critical Path Length:          0.78
+  Critical Path Slack:           0.00
+  Critical Path Clk Period:      0.82
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:        194
+  Hierarchical Port Count:      37122
+  Leaf Cell Count:             420584
+  Buf/Inv Cell Count:           55354
+  Buf Cell Count:                3388
+  Inv Cell Count:               51966
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:    402116
+  Sequential Cell Count:        18468
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:   616656.898972
+  Noncombinational Area: 98176.879172
+  Buf/Inv Area:          31737.790117
+  Total Buffer Area:          2912.17
+  Total Inverter Area:       28825.62
+  Macro/Black Box Area:      0.000000
+  Net Area:                  0.000000
+  -----------------------------------
+  Cell Area:            714833.778145
+  Design Area:          714833.778145
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:        483168
+  Nets With Violations:            18
+  Max Trans Violations:             0
+  Max Cap Violations:              17
+  Max Fanout Violations:            1
+  -----------------------------------
+
+
+  Hostname: caddy03.stanford.edu
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    0.37
+  Logic Optimization:                 42.79
+  Mapping Optimization:              578.43
+  -----------------------------------------
+  Overall Compile Time:             2055.54
+  Overall Compile Wall Clock Time:   940.36
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1
+dc_shell>  
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Tue Dec  1 09:51:59 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: cl[7].u_cluster/u_unit/round_shift_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cl[7].u_cluster/u_unit/r_inc_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  top                1K_hvratio_1_4        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.00000000 0.00000000
+  clock network delay (ideal)                         0.00000000 0.00000000
+  cl[7].u_cluster/u_unit/round_shift_reg[0]/CK (DFFR_X1)
+                                                      0.00000000 #
+                                                                 0.00000000 r
+  cl[7].u_cluster/u_unit/round_shift_reg[0]/Q (DFFR_X1)
+                                                      0.11200024 0.11200024 r
+  U8738/ZN (AND2_X1)                                  0.05872615 0.17072639 r
+  U10281/ZN (OR2_X4)                                  0.06272441 0.23345080 r
+  U10297/ZN (INV_X1)                                  0.05770844 0.29115924 f
+  U8917/Z (BUF_X2)                                    0.07105100 0.36221024 f
+  U18795/ZN (NAND2_X1)                                0.05950388 0.42171413 r
+  U12635/ZN (NAND4_X1)                                0.04495347 0.46666759 f
+  U12946/ZN (NAND2_X1)                                0.03271627 0.49938387 r
+  U12939/ZN (NAND4_X1)                                0.03986251 0.53924638 f
+  U20458/Z (MUX2_X1)                                  0.07140952 0.61065590 f
+  U20459/ZN (OAI21_X1)                                0.05627990 0.66693580 r
+  U20460/ZN (NAND4_X1)                                0.04729277 0.71422857 f
+  U13835/ZN (NAND3_X1)                                0.03409892 0.74832749 r
+  U20461/ZN (NAND2_X1)                                0.02472365 0.77305114 f
+  cl[7].u_cluster/u_unit/r_inc_reg[1]/D (DFFR_X1)     0.00687891 0.77993006 f
+  data arrival time                                              0.77993006
+
+  clock clk (rise edge)                               0.81999999 0.81999999
+  clock network delay (ideal)                         0.00000000 0.81999999
+  cl[7].u_cluster/u_unit/r_inc_reg[1]/CK (DFFR_X1)    0.00000000 0.81999999 r
+  library setup time                                  -0.04005121
+                                                                 0.77994877
+  data required time                                             0.77994877
+  --------------------------------------------------------------------------
+  data required time                                             0.77994877
+  data arrival time                                              -0.77993006
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.00001872
+
+
+1
+dc_shell>  
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 1
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Tue Dec  1 09:52:08 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: cl[0].u_cluster/local_control.u_control/q_reg[5]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: cl[0].u_cluster/resolve_inst_reg[mode][0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  top                1K_hvratio_1_4        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                               0.00000000 0.00000000
+  clock network delay (ideal)                         0.00000000 0.00000000
+  cl[0].u_cluster/local_control.u_control/q_reg[5]/CK (DFFR_X1)
+                                                      0.00000000 #
+                                                                 0.00000000 r
+  cl[0].u_cluster/local_control.u_control/q_reg[5]/Q (DFFR_X1)
+                                                      0.08390622 0.08390622 f
+  cl[0].u_cluster/local_control.u_control/q[5] (cs_local_control_W24_9)
+                                                      0.00000000 0.08390622 f
+  cl[0].u_cluster/resolve_inst_reg[mode][0]/D (DFFR_X1)
+                                                      0.00687890 0.09078512 f
+  data arrival time                                              0.09078512
+
+  clock clk (rise edge)                               0.00000000 0.00000000
+  clock network delay (ideal)                         0.00000000 0.00000000
+  cl[0].u_cluster/resolve_inst_reg[mode][0]/CK (DFFR_X1)
+                                                      0.00000000 0.00000000 r
+  library hold time                                   0.00267773 0.00267773
+  data required time                                             0.00267773
+  --------------------------------------------------------------------------
+  data required time                                             0.00267773
+  data arrival time                                              -0.09078512
+  --------------------------------------------------------------------------
+  slack (MET)                                                    0.08810740
+
+
+1
+dc_shell> Information: Propagating switching activity (high effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+Warning: Design has unannotated black box outputs. (PWR-428)
+ 
+****************************************
+Report : power
+        -analysis_effort high
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Tue Dec  1 09:55:55 2026
+****************************************
+
+
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/users/nikreddy/EE271-FINAL-082-v2/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db)
+
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+Design        Wire Load Model            Library
+------------------------------------------------
+top                    1K_hvratio_1_4    NangateOpenCellLibrary
+
+
+Global Operating Voltage = 1.1  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+  Cell Internal Power  = 604.7166 mW   (56%)
+  Net Switching Power  = 476.1815 mW   (44%)
+                         ---------
+Total Dynamic Power    =   1.0809  W  (100%)
+
+Cell Leakage Power     =  14.7764 mW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000        2.3406e+04            0.0000        2.3406e+04  (   2.14%)
+clock_network  4.3330e+05        3.6688e+05        1.1699e+07        8.1189e+05  (  74.11%)
+register       1.6113e+05          757.1492        1.4710e+06        1.6336e+05  (  14.91%)
+sequential         3.7303            0.1436          554.3138            4.4282  (   0.00%)
+combinational  1.0219e+04        8.5052e+04        1.6054e+06        9.6876e+04  (   8.84%)
+--------------------------------------------------------------------------------------------------
+Total          6.0466e+05 uW     4.7609e+05 uW     1.4776e+07 nW     1.0955e+06 uW
+1
+dc_shell> dc_shell> Writing ddc file 'incremental_082/top.mapped.ddc'.
+1
+dc_shell> Writing verilog file '/home/users/nikreddy/EE271-FINAL-082-v2/unoptimized_verilog/synth/incremental_082/top.mapped.v'.
+Warning: Verilog 'assign' or 'tran' statements are written out. (VO-4)
+Warning: Verilog writer has added 11 nets to module top using SYNOPSYS_UNCONNECTED_ as prefix.  Please use the change_names command to make the correct changes before invoking the verilog writer.  (VO-11)
+1
+dc_shell> 1
+dc_shell> dc_shell> dc_shell> dc_shell> dc_shell> dc_shell> dc_shell> 

@@ -1,0 +1,53 @@
+ 
+****************************************
+Report : power
+        -analysis_effort high
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Tue Dec  1 10:04:28 2026
+****************************************
+
+
+Library(s) Used:
+
+    NangateOpenCellLibrary (File: /home/users/nikreddy/EE271-FINAL-082-v2/unoptimized_verilog/synth/lib/NangateOpenCellLibrary.db)
+
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+Design        Wire Load Model            Library
+------------------------------------------------
+top                    1K_hvratio_1_4    NangateOpenCellLibrary
+
+
+Global Operating Voltage = 1.1  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+  Cell Internal Power  = 604.7166 mW   (56%)
+  Net Switching Power  = 476.1815 mW   (44%)
+                         ---------
+Total Dynamic Power    =   1.0809  W  (100%)
+
+Cell Leakage Power     =  14.7764 mW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000        2.3406e+04            0.0000        2.3406e+04  (   2.14%)
+clock_network  4.3330e+05        3.6688e+05        1.1699e+07        8.1189e+05  (  74.11%)
+register       1.6113e+05          757.1492        1.4710e+06        1.6336e+05  (  14.91%)
+sequential         3.7303            0.1436          554.3138            4.4282  (   0.00%)
+combinational  1.0219e+04        8.5052e+04        1.6054e+06        9.6876e+04  (   8.84%)
+--------------------------------------------------------------------------------------------------
+Total          6.0466e+05 uW     4.7609e+05 uW     1.4776e+07 nW     1.0955e+06 uW
+1
