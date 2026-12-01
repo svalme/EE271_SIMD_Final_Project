@@ -1,0 +1,67 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : top
+Version: S-2021.06-SP5-4
+Date   : Mon Nov 30 22:00:18 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: typical   Library: NangateOpenCellLibrary
+Wire Load Model Mode: top
+
+  Startpoint: u_instruction_memory/program_counter_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_controller/lat_buf_reg[mema_offset][3]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  top                1K_hvratio_1_4        NangateOpenCellLibrary
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  u_instruction_memory/program_counter_reg[1]/CK (DFFR_X1)
+                                                        0.0000 #   0.0000 r
+  u_instruction_memory/program_counter_reg[1]/QN (DFFR_X1)
+                                                        0.0661     0.0661 f
+  U17511/ZN (OR2_X1)                                    0.0533     0.1194 f
+  U17512/ZN (OAI211_X1)                                 0.0337     0.1530 r
+  U13018/ZN (NAND3_X1)                                  0.0325     0.1855 f
+  U13017/ZN (NAND3_X1)                                  0.0318     0.2173 r
+  U12409/ZN (AND3_X1)                                   0.0561     0.2734 r
+  U10370/ZN (NOR2_X1)                                   0.0311     0.3044 f
+  U13455/ZN (AOI22_X2)                                  0.0620     0.3665 r
+  U8931/ZN (AOI21_X1)                                   0.0365     0.4030 f
+  U8930/ZN (OR2_X4)                                     0.0742     0.4772 f
+  U40835/ZN (INV_X1)                                    0.0565     0.5336 r
+  U12070/ZN (OR2_X4)                                    0.1219     0.6556 r
+  U18459/ZN (INV_X1)                                    0.0569     0.7124 f
+  U8361/ZN (NAND2_X1)                                   0.0290     0.7414 r
+  U8360/ZN (NAND3_X1)                                   0.0267     0.7681 f
+  u_controller/lat_buf_reg[mema_offset][3]/D (DFFR_X1)
+                                                        0.0069     0.7750 f
+  data arrival time                                                0.7750
+
+  clock clk (rise edge)                                 0.8000     0.8000
+  clock network delay (ideal)                           0.0000     0.8000
+  u_controller/lat_buf_reg[mema_offset][3]/CK (DFFR_X1)
+                                                        0.0000     0.8000 r
+  library setup time                                   -0.0414     0.7586
+  data required time                                               0.7586
+  --------------------------------------------------------------------------
+  data required time                                               0.7586
+  data arrival time                                               -0.7750
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                -0.0164
+
+
+1
