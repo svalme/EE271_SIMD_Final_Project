@@ -45,45 +45,17 @@ if {[sizeof_collection $protected_mem] != 1} {error "Expected exactly one protec
 set_dont_touch $protected_mem''', s)
 if 'FreePDK_45nm' not in s or 'report_power -analysis_effort hi' not in s or 'netlist/top.mapped.v' not in s:
     sys.exit('Staff flow missing expected library/report/netlist commands')
-s = once(r'^compile_ultra$', """if {$KEEP_LOCAL_CONTROL} {
-    set banks [get_cells -hierarchical "*" -filter {ref_name =~ cs_local_control*}]
-    if {[sizeof_collection $banks] != $EXPECTED_BANKS} {error "Unexpected cluster control bank count"}
-    set_ungroup $banks false
-    set_boundary_optimization $banks false
-}
-compile_ultra
-redirect reports/control_registers {
-    set flops [get_cells -hierarchical "*" -filter {is_hierarchical == false && is_sequential == true}]
-    puts "Sequential cells: [sizeof_collection $flops]"
-    if {$KEEP_LOCAL_CONTROL} {
-        set mapped_banks [get_cells -hierarchical "*" -filter {ref_name =~ cs_local_control*}]
-        puts "Mapped control banks: [sizeof_collection $mapped_banks] / $EXPECTED_BANKS"
-        set populated_banks 0
-        foreach_in_collection bank $mapped_banks {
-            set name [get_object_name $bank]
-            set local_count 0
-            foreach_in_collection flop $flops {
-                if {[string first "$name/" [get_object_name $flop]] == 0} {incr local_count}
-            }
-            puts "$name : $local_count sequential cells"
-            if {$local_count > 0} {incr populated_banks}
-        }
-        if {[sizeof_collection $mapped_banks] == $EXPECTED_BANKS && $populated_banks == $EXPECTED_BANKS} {
-            puts "Cluster-local register banks survived: YES"
-        } else {
-            puts "Cluster-local register banks survived: NO"
-        }
-    }
-}
-redirect reports/timing_top20 {report_timing -max_paths 20 -significant_digits 4}
-redirect reports/timing_hold {report_timing -delay_type min -max_paths 20 -significant_digits 4}
-redirect reports/constraint_violators {report_constraint -all_violators}""", s)
+s = once(r'^compile_ultra$', 'source cs_preserve.tcl\ncompile_ultra', s)
+s = once(r'^redirect "reports/timing_report_maxsm".*$', '', s)
+s = once(r'^redirect "reports/error_checking_report".*$',
+         'redirect reports/error_checking_report {puts "check_error_return=[check_error]"}', s)
+s = once(r'^(write -format verilog .*top\.mapped\.v")$', r'\1\nsource cs_reports.tcl', s)
 (batch/'staff_adapted.tcl').write_text(s)
 PYTHON
 # VARIANTS is a space-separated list such as "nwb:none nwb:A nwb:B nwb:C nwb:ABC".
 read -ra variants <<< "${VARIANTS:-pcs:none nwb:none}"
 for spec in "${variants[@]}"; do
-  [[ $spec =~ ^(pcs|nwb):(none|A|B|C|AB|AC|BC|ABC)$ ]]
+  [[ $spec =~ ^(pcs|nwb):(none|A|B|C|AB|AC|BC|ABC|BE|ABE|BCE|ABCE)$ ]]
   variant=${BASH_REMATCH[1]}
   opts=${BASH_REMATCH[2]}
   name="${variant}_${opts}_${period}ns_${count}pe"
@@ -101,51 +73,26 @@ for spec in "${variants[@]}"; do
   sed "s/FreePDK_45nm/$lib/g" "$batch/staff_adapted.tcl" > "$snap/synth/dc_synth.tcl"
   (cd "$snap/synth"; "$vg" --out defines.sv --pe_count "$count")
   printf '%s\n' "CLK_PERIOD=$period" "PE_COUNT=$count" "CORES=$cores" "TARGET_AREA=$area" 'RETIME=0' 'GATE_CLOCK=0' >> "$dir/manifest.txt"
+  cp "$here"/cs_{preserve,reports,report_helpers,timing_reports}.tcl "$snap/synth/"
   keep=0
-  if [[ $opts == *B* ]]; then keep=1; fi
-  printf '%s %s %s %s %s\n' "$name" "$period" "$area" "$keep" "$(( (count + 7) / 8 ))" >> "$batch/jobs.txt"
+  clusters=0
+  pe_banks=0
+  if [[ $opts == *B* ]]; then keep=1; clusters=$(( (count + 7) / 8 )); fi
+  if [[ $opts == *E* ]]; then pe_banks=$count; fi
+  printf '%s %s %s %s %s %s\n' "$name" "$period" "$area" "$keep" "$clusters" "$pe_banks" >> "$batch/jobs.txt"
 done
-cat > "$batch/batch.tcl" <<'TCL'
-set batch_root $::env(CS_BATCH_DIR)
-set f [open [file join $batch_root jobs.txt] r]
-set batch_jobs [split [string trim [read $f]] "\n"]
-close $f
-foreach job $batch_jobs {
-    lassign $job name period area KEEP_LOCAL_CONTROL EXPECTED_BANKS
-    cd [file join $batch_root $name unoptimized_verilog synth]
-    set DESIGN_TARGET top
-    set CLK_PERIOD $period
-    set TARGET_AREA $area
-    puts "=== BATCH BEGIN $name ==="
-    if {[catch {source -echo -verbose dc_synth.tcl} msg]} {
-        puts "BATCH ERROR $name: $msg"
-    }
-    puts "=== BATCH END $name ==="
-}
-cd $batch_root
-exit
-TCL
+cp "$here/batch_driver.tcl" "$batch/batch.tcl"
 printf 'Batch directory: %s\n' "$batch"
 if [[ $prepare == 1 ]]; then exit 0; fi
 status=0
 (cd "$batch"; "$dc" -64bit -x 'source -echo -verbose batch.tcl' 2>&1 | tee batch.log) || status=$?
-while read -r name period area keep banks; do
-  dir="$batch/$name/unoptimized_verilog/synth"
-  awk -v name="$name" '$0 == "=== BATCH BEGIN " name " ===" {on=1} on {print} $0 == "=== BATCH END " name " ===" {on=0}' "$batch/batch.log" > "$dir/compile.log"
-  if ! grep -Fxq "=== BATCH END $name ===" "$dir/compile.log" ||
-     grep -Eq '^[[:space:]]*Error:|\(SEC-50\)|BATCH ERROR|contains unmapped components' "$dir/compile.log" ||
-     ! test -s "$dir/netlist/top.mapped.v" ||
-     grep -Eq 'GTECH_|SEQGEN' "$dir/netlist/top.mapped.v" ||
-     ! awk '/Total cell area:/ {if ($NF+0>0) ok=1} END {exit !ok}' "$dir/reports/area_report" ||
-     ! grep -q 'Net Switching Power' "$dir/reports/power_report" ||
-     ! grep -q 'Cell Leakage Power' "$dir/reports/power_report" ||
-     ! grep -q 'slack' "$dir/reports/timing_report_maxsm" ||
-     ! grep -q 'Sequential cells:' "$dir/reports/control_registers"; then
-    echo "INVALID OR INCOMPLETE: $name; inspect $dir/compile.log" | tee "$dir/summary.txt"
-    status=1
-    continue
-  fi
-  { printf '\n===== %s =====\nClock period: %s ns\n' "$name" "$period"; grep 'Total cell area' "$dir/reports/area_report"; cat "$dir/reports/control_registers"; grep -E 'Net Switching Power|Cell Leakage Power' "$dir/reports/power_report"; grep -E 'Startpoint:|Endpoint:|Path Group:|slack' "$dir/reports/timing_report_maxsm"; } | tee "$dir/summary.txt"
+while read -r job_id period area keep banks pe_banks; do
+  job_dir="$batch/$job_id"
+  dir="$job_dir/unoptimized_verilog/synth"
+  awk -v id="$job_id" '$0 == "=== BATCH BEGIN " id " ===" {on=1} on {print} $0 == "=== BATCH END " id " ===" {exit}' "$batch/batch.log" > "$dir/compile.log"
+  eq_args=()
+  if [[ -n ${CS_EQ_RUN:-} ]]; then eq_args=(--equivalence "$CS_EQ_RUN"); fi
+  "$py" "$here/classify_cs.py" "$job_dir" ${eq_args[@]+"${eq_args[@]}"} | tee "$dir/summary.txt" || status=1
 done < "$batch/jobs.txt"
 printf 'All batch outputs: %s\n' "$batch"
 exit "$status"

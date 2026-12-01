@@ -32,7 +32,7 @@ def snapshot(destination, variant, flags):
 
     sources = destination / "variant_sources"
     sources.mkdir()
-    for file in ("render_cs.py", "system_cs.sv.in", "install_cs.py", f"top_cs_v3_{variant}.sv"):
+    for file in ("render_cs.py", "system_cs.sv.in", "pe_nwb_e.sv.in", "install_cs.py", f"top_cs_v3_{variant}.sv"):
         shutil.copy2(HERE / file, sources / file)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     (destination / "manifest.txt").write_text(

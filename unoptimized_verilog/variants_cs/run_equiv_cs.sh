@@ -3,7 +3,7 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd -P)
 if [[ $# != 3 ]]; then
-  echo "Usage: $0 {pcs|nwb} {none|A|B|C|AB|AC|BC|ABC} PE_COUNT" >&2
+  echo "Usage: $0 {pcs|nwb} OPTS PE_COUNT" >&2
   exit 2
 fi
 variant=$1
@@ -14,11 +14,16 @@ run=$(mktemp -d "${CS_RUN_ROOT:-${TMPDIR:-/tmp}}/cs_equiv_XXXXXX")
 run=$(cd "$run" && pwd -P)
 echo "Equivalence run: $run"
 "${PYTHON:-python3}" "$here/snapshot_cs.py" "$run/src" "$variant" --opts "$opts"
+printf 'PE_COUNT=%s\nRTL_SIM=%s\n' "$count" "${RTL_SIM:-vcs}" >> "$run/src/manifest.txt"
 inputs=${CS_EQ_INPUTS:-}
 if [[ -n $inputs ]]; then
   inputs=$(cd "$inputs" && pwd -P)
   grep -Fxq "PE_COUNT=$count" "$inputs/src/manifest.txt"
-  for mode in int8 int16 int32; do test -s "$inputs/$mode/out.bits"; done
+  for mode in int8 int16 int32; do
+    test -s "$inputs/$mode/out.bits"
+    grep -q 'Test PASSED' "$inputs/$mode.log"
+    ! grep -Eq 'Test FAILED|ERROR: Timeout' "$inputs/$mode.log" || exit 1
+  done
 fi
 cd "$run/src/equivalence_testing"
 case ${RTL_SIM:-vcs} in
@@ -59,5 +64,4 @@ for mode in int8 int16 int32; do
   cycles=$(awk '/Computation took [0-9]+ clock cycles/ {n++; c=$(NF-2)} END {if(n==1) print c; else exit 1}' "$log")
   printf '%s\t%s\n' "$mode" "$cycles" >> "$run/cycles.tsv"
 done
-printf 'PE_COUNT=%s\nRTL_SIM=%s\n' "$count" "${RTL_SIM:-vcs}" >> "$run/src/manifest.txt"
 cat "$run/cycles.tsv"

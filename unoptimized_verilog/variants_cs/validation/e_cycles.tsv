@@ -1,0 +1,10 @@
+variant	pes	simulator	int8_cycles	int16_cycles	int32_cycles	total_cycles	result
+nwb:none	16	Verilator 5.054	16664	8485	4389	29538	PASS
+nwb:ABC	16	Verilator 5.054	16665	8486	4390	29541	PASS
+nwb:ABCE	16	Verilator 5.054	16665	8486	4390	29541	PASS
+nwb:none	86	Verilator 5.054	3131	1608	840	5579	PASS
+nwb:ABC	86	Verilator 5.054	3132	1609	841	5582	PASS
+nwb:ABCE	86	Verilator 5.054	3132	1609	841	5582	PASS
+nwb:none	128	Verilator 5.054	2090	1079	567	3736	PASS
+nwb:ABC	128	Verilator 5.054	2091	1080	568	3739	PASS
+nwb:ABCE	128	Verilator 5.054	2091	1080	568	3739	PASS

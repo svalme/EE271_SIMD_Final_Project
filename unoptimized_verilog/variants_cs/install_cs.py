@@ -52,7 +52,7 @@ def adapt_controller(s):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('variant', choices=['pcs', 'nwb'])
-    p.add_argument('--opts', type=options, default='', help='none, A, B, C, AB, AC, BC or ABC')
+    p.add_argument('--opts', type=options, default='', help='none or a combination of A, B, C, E (E requires NWB and B)')
     a = p.parse_args()
     status = subprocess.check_output(['git','status','--porcelain','--','unoptimized_verilog/logical/controller.sv','unoptimized_verilog/logical/top.sv'], cwd=ROOT, text=True)
     if status:

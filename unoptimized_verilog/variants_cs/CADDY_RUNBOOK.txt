@@ -92,3 +92,113 @@ The FoM uses the sum of the three measured cycle counts, the specified clock,
 area, and net switching plus leakage power in mW. Inspect the setup and hold
 reports, constraint violations and control-bank counts before declaring a new
 configuration eligible or drawing conclusions about scalability.
+
+NWB E experiment
+================
+E requires NWB and B and is selectable as BE, ABE, BCE or ABCE. A and C remain
+independent. ABC and none still render the same source as before E.
+
+Mac (when ready to publish the reviewed changes):
+
+    git switch nr-dev-v2
+    git diff --check
+    git add -- unoptimized_verilog/variants_cs
+    git diff --cached --stat
+    git commit -m "Predecode NWB controls in per-PE register banks"
+    git push origin nr-dev-v2
+    ssh -t SUNetID@login.farmshare.stanford.edu
+
+From the FarmShare shell, or the OnDemand FarmShare shell if required:
+
+    ssh -t caddy.best.stanford.edu
+    cd /path/to/EE271_SIMD_P2-team
+    git switch nr-dev-v2
+    git pull --ff-only origin nr-dev-v2
+
+In the course module environment on Caddy, use Bash for the commands below.
+Run in separate sessions for parallel experiments. CS_SYNTH_ROOT can point to
+shared storage. Each invocation creates its own random-suffixed directory.
+
+    module load base vcs/S-2021.09-SP1 dc_shell/S-2021.06-SP5-4
+    cs="$PWD/unoptimized_verilog/variants_cs"
+    export CS_SYNTH_ROOT="$PWD/unoptimized_verilog/synth/runs"
+    command -v ivd-gv vcs dc_shell-t
+
+    PE_COUNT=16 CLK_PERIOD=0.85 TARGET_AREA=150000 VARIANTS=nwb:ABCE bash "$cs/batch_cs.sh"
+    PE_COUNT=16 CLK_PERIOD=0.80 TARGET_AREA=150000 VARIANTS=nwb:ABCE bash "$cs/batch_cs.sh"
+    PE_COUNT=86 CLK_PERIOD=0.90 TARGET_AREA=1000000 VARIANTS=nwb:ABC bash "$cs/batch_cs.sh"
+    BEST_ABCE_NS=0.85  # Set from the demonstrated timing-met 16-PE ABCE run.
+    PE_COUNT=86 CLK_PERIOD="$BEST_ABCE_NS" TARGET_AREA=1000000 VARIANTS=nwb:ABCE bash "$cs/batch_cs.sh"
+
+Add PREPARE_ONLY=1 to any line to generate the snapshot and work library
+without invoking DC. Start with 0.90 if ABCE has no demonstrated shorter
+timing-met clock yet. Apply the same clock and target area to both variants
+when measuring comparative PPA. For installed-version option checks without
+compiling, use the DC shell's man pages for the commands below:
+
+    dc_shell-t -64bit -x 'man report_timing; man get_timing_paths; man report_constraint; man report_power; man write; exit'
+
+Reproduce local checks (Verilator 5.x) and run official VCS separately:
+
+    python3 "$cs/validation/test_batch_cs.py"
+    for n in 16 86 128; do
+      bash "$cs/run_validation_cs.sh" nwb ABCE "$n" || exit 1
+      CS_REF_OPTS=ABC bash "$cs/run_validation_cs.sh" nwb ABCE "$n" || exit 1
+      RTL_SIM=verilator bash "$cs/run_equiv_cs.sh" nwb ABCE "$n" || exit 1
+      RTL_SIM=vcs bash "$cs/run_equiv_cs.sh" nwb ABCE "$n" || exit 1
+    done
+
+Use "nwb ABC" in the equivalence command for the fallback. Use the same
+CS_EQ_INPUTS directory for comparisons at a given PE count if available.
+The classifier reports synthesis, missing reports, timing, electrical rules,
+and functional status separately. To associate an exact equivalence snapshot:
+
+    python3 "$cs/classify_cs.py" /path/to/batch/nwb_ABCE_0.85ns_16pe --equivalence /path/to/cs_equiv_run
+
+Recover ABC timing paths without compiling
+----------------------------------------
+The ABC batch already requested reports/timing_top20 and reports/timing_hold.
+The old end-marker bug happened after these reports were requested. The stock
+ABC script saved mapped Verilog but did not request a DDC or SDC. An older
+job may still have a database if it was saved separately. Inspect the archive:
+
+    runs="$PWD/unoptimized_verilog/synth/runs"  # Or the original CS_SYNTH_ROOT.
+    find "$runs" -type f \( -name timing_top20 -o -name timing_hold -o -name '*.ddc' -o -name '*.sdc' \) \
+      \( -ipath '*nwb*abc*' -o -ipath '*pcs*abc*' \) -print
+    run=/absolute/path/to/nwb_ABC_0.9ns_16pe/unoptimized_verilog/synth
+    grep -c 'Startpoint:' "$run/reports/timing_top20"
+    awk '/Startpoint:|Endpoint:|slack \(/' "$run/reports/timing_top20"
+    less "$run/reports/timing_top20"
+
+Repeat the last two commands with the PCS_ABC job's synth directory. Use the
+stored setup report directly when it contains the required paths. If a DDC
+exists but a report is
+missing, open the DDC with the same DC release and library in a fresh
+directory. The re-report script also accepts a mapped Verilog netlist when
+the original SDC is available. It never compiles or writes to the source job.
+
+    export CS_VARIANT_DIR="$cs"
+    export CS_LIBRARY_DIR="$run/lib"
+    export CS_MAPPED_DESIGN="$run/netlist/top.mapped.ddc"
+    # For the Verilog alternative:
+    # export CS_MAPPED_DESIGN="$run/netlist/top.mapped.v"
+    # export CS_MAPPED_SDC="$run/netlist/top.mapped.sdc"
+    report_dir=$(mktemp -d "${TMPDIR:-/tmp}/cs_rereport_XXXXXX")
+    (cd "$report_dir" && dc_shell-t -64bit -x 'source $::env(CS_VARIANT_DIR)/rereport_cs.tcl')
+    awk '/Startpoint:|Endpoint:|slack \(/' "$report_dir/reports/timing_top20"
+
+If an old run saved only Verilog and lost its reports, exact recovery needs
+the original mapped design constraints, library and wire-load settings.
+Comparisons from a reconstructed context should be labeled as such.
+
+Bottom-up follow-up
+-------------------
+The full eight-PE cluster is a possible separately mapped block. At 86 PEs,
+also compile the six-PE remainder as a separate specialization. Derive each
+cluster's boundary input arrival, output requirements, load and drive from
+the constrained top level (or characterize it in that context). Preserve the
+cluster decoder and per-PE register banks in both mapping steps. Link the
+mapped clusters back into top and rerun the same top-level timing and power
+reports, checking paths that cross the boundary and that the banks remain
+replicated. A block timing result alone cannot establish a full-chip clock.
+No bottom-up compilation flow was added here.
